@@ -1,0 +1,822 @@
+--RRJ-95/SSJ-100
+--Program Script Name	:	FBW.lua
+--Editing Author Name :	Andrey Bogomolov, rewritten by Nikita K.
+--Revisions:
+-- DATE --	--- REV NO ---		--- DESCRIPTION ---
+--2022-05-06	0.01a				Start of Dev--
+
+
+defineProperty("ailL1", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[0]"))
+defineProperty("ailL2", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[8]"))
+defineProperty("ailL3", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[22]"))
+defineProperty("ailL4", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[23]"))
+defineProperty("ailL5", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[24]"))
+defineProperty("ailL6", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[25]"))
+defineProperty("ailL7", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[29]"))
+defineProperty("ailL8", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[30]"))
+defineProperty("ailL9", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[31]"))
+local ailL={ailL1, ailL2, ailL3, ailL4, ailL5, ailL6, ailL7, ailL8, ailL9}
+
+defineProperty("ailR1", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[1]"))
+defineProperty("ailR2", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[9]"))
+defineProperty("ailR3", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[10]"))
+defineProperty("ailR4", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[11]"))
+defineProperty("ailR5", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[12]"))
+defineProperty("ailR6", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[13]"))
+defineProperty("ailR7", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[14]"))
+defineProperty("ailR8", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[15]"))
+defineProperty("ailR9", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[19]"))
+defineProperty("ailR10", globalPropertyf("sim/flightmodel2/wing/aileron1_deg[21]"))
+local ailR={ailR1, ailR2, ailR3, ailR4, ailR5, ailR6, ailR7, ailR8, ailR9}
+
+
+defineProperty("elv1", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[0]"))
+defineProperty("elv2", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[1]"))
+defineProperty("elv31", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[8]"))
+defineProperty("elv3", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[9]"))
+defineProperty("elv4", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[10]"))
+defineProperty("elv5", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[11]"))
+defineProperty("elv6", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[14]"))
+defineProperty("elv7", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[15]"))
+defineProperty("elv8", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[19]"))
+defineProperty("elv9", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[21]"))
+defineProperty("elv10", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[24]"))
+defineProperty("elv11", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[25]"))
+defineProperty("elv12", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[29]"))
+defineProperty("elv13", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[30]"))
+defineProperty("elv14", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[31]"))
+
+local elv={elv1, elv2, elv3, elv31, elv4, elv5, elv6, elv7, elv8, elv9, elv10, elv11, elv12, elv13, elv14}
+
+defineProperty("elvS1", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[12]"))
+defineProperty("elvS2", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[13]"))
+defineProperty("elvS3", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[22]"))
+defineProperty("elvS4", globalPropertyf("sim/flightmodel2/wing/elevator1_deg[23]"))
+
+local elvS={elvS1, elvS2, elvS3, elvS4}
+
+defineProperty("rud1", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[0]"))
+defineProperty("rud2", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[8]"))
+defineProperty("rud3", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[12]"))
+defineProperty("rud4", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[13]"))
+defineProperty("rud5", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[24]"))
+defineProperty("rud6", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[25]"))
+defineProperty("rud7", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[29]"))
+defineProperty("rud8", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[30]"))
+defineProperty("rud9", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[31]"))
+
+local rud={rud1, rud2, rud3, rud4, rud5, rud6, rud7, rud8, rud9}
+
+defineProperty("rud10", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[1]"))
+defineProperty("rud11", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[9]"))
+defineProperty("rud12", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[10]"))
+defineProperty("rud13", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[11]"))
+defineProperty("rud14", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[14]"))
+defineProperty("rud15", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[15]"))
+defineProperty("rud16", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[19]"))
+defineProperty("rud17", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[21]"))
+defineProperty("rud18", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[22]"))
+defineProperty("rud19", globalPropertyf("sim/flightmodel2/wing/rudder1_deg[23]"))
+
+local rudS={rud10, rud11, rud12, rud13, rud14, rud15, rud16, rud17, rud18, rud19}
+
+defineProperty("flap1", globalPropertyf("sim/flightmodel2/wing/flap1_deg[0]"))
+defineProperty("flap2", globalPropertyf("sim/flightmodel2/wing/flap1_deg[1]"))
+defineProperty("flap3", globalPropertyf("sim/flightmodel2/wing/flap1_deg[8]"))
+defineProperty("flap4", globalPropertyf("sim/flightmodel2/wing/flap1_deg[9]"))
+defineProperty("flap5", globalPropertyf("sim/flightmodel2/wing/flap1_deg[10]"))
+defineProperty("flap6", globalPropertyf("sim/flightmodel2/wing/flap1_deg[11]"))
+defineProperty("flap7", globalPropertyf("sim/flightmodel2/wing/flap1_deg[12]"))
+defineProperty("flap8", globalPropertyf("sim/flightmodel2/wing/flap1_deg[13]"))
+defineProperty("flap9", globalPropertyf("sim/flightmodel2/wing/flap1_deg[14]"))
+defineProperty("flap10", globalPropertyf("sim/flightmodel2/wing/flap1_deg[15]"))
+defineProperty("flap11", globalPropertyf("sim/flightmodel2/wing/flap1_deg[19]"))
+defineProperty("flap12", globalPropertyf("sim/flightmodel2/wing/flap1_deg[21]"))
+defineProperty("flap13", globalPropertyf("sim/flightmodel2/wing/flap1_deg[22]"))
+defineProperty("flap14", globalPropertyf("sim/flightmodel2/wing/flap1_deg[23]"))
+defineProperty("flap15", globalPropertyf("sim/flightmodel2/wing/flap1_deg[24]"))
+defineProperty("flap16", globalPropertyf("sim/flightmodel2/wing/flap1_deg[25]"))
+defineProperty("flap17", globalPropertyf("sim/flightmodel2/wing/flap1_deg[29]"))
+defineProperty("flap18", globalPropertyf("sim/flightmodel2/wing/flap1_deg[30]"))
+defineProperty("flap19", globalPropertyf("sim/flightmodel2/wing/flap1_deg[31]"))
+
+local flaps={flap1, flap2, flap3, flap4, flap5, flap6, flap7, flap8, flap9, flap10, flap11, flap12, flap13, flap14, flap15, flap16, flap17, flap18, flap19}
+
+defineProperty("spb1", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[0]"))
+defineProperty("spb2", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[1]"))
+defineProperty("spb3", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[8]"))
+defineProperty("spb4", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[9]"))
+defineProperty("spb5", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[10]"))
+defineProperty("spb6", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[11]"))
+defineProperty("spb7", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[12]"))
+defineProperty("spb8", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[13]"))
+defineProperty("spb9", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[14]"))
+defineProperty("spb10", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[15]"))
+defineProperty("spb11", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[19]"))
+defineProperty("spb12", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[21]"))
+defineProperty("spb13", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[22]"))
+defineProperty("spb14", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[23]"))
+defineProperty("spb15", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[24]"))
+defineProperty("spb16", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[25]"))
+defineProperty("spb17", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[29]"))
+defineProperty("spb18", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[30]"))
+defineProperty("spb19", globalPropertyf("sim/flightmodel2/wing/speedbrake1_deg[31]"))
+
+local spbs={spb1, spb2, spb3, spb4, spb5, spb6, spb7, spb8, spb9, spb10, spb11, spb12, spb13, spb14, spb15, spb16, spb17, spb18, spb19}
+
+defineProperty("ground", globalPropertyf("sim/flightmodel/failures/onground_all"))
+defineProperty("groundAny", globalPropertyi("sim/flightmodel/failures/onground_any"))
+defineProperty("Atrim", globalPropertyf("sim/cockpit2/controls/aileron_trim"))
+defineProperty("Etrim", globalPropertyf("sim/cockpit2/controls/elevator_trim"))
+defineProperty("Rtrim", globalPropertyf("sim/cockpit2/controls/rudder_trim"))
+
+
+defineProperty("joystick_roll", globalPropertyf("sim/joystick/yoke_roll_ratio"))
+defineProperty("joystick_pitch", globalPropertyf("sim/joystick/yoke_pitch_ratio"))
+defineProperty("joystick_pitch1", globalPropertyf("sim/joystick/servo_pitch_ratio"))
+defineProperty("joystick1_pitch", globalPropertyf("sim/flightmodel2/controls/pitch_ratio"))
+defineProperty("joystick_yaw", globalPropertyf("sim/joystick/yoke_heading_ratio"))
+defineProperty("flap_request", globalPropertyf("flaps/req")) -- Lua-owned request from misc.lua; NOT sim/flightmodel/controls/flaprqst (sim-managed in XP12, stale, self-deploys flaps)
+defineProperty("brake_request", globalPropertyf("sim/cockpit2/controls/speedbrake_ratio"))
+defineProperty("brake_actual", globalPropertyf("sim/flightmodel2/controls/speedbrake_ratio"))
+
+defineProperty("flap_stat", globalPropertyf("sim/flightmodel2/controls/flap1_deploy_ratio"))
+
+-- X-Plane 12 flight-control failures: either elevator or speedbrake surface
+-- failing blocks manual airbrakes. Failure enum 6 means failed.
+local airbrakeFailureRefs = {
+	globalPropertyi("sim/operation/failures/rel_elv_L_jam"),
+	globalPropertyi("sim/operation/failures/rel_elv_R_jam"),
+	globalPropertyi("sim/operation/failures/rel_hstbL"),
+	globalPropertyi("sim/operation/failures/rel_hstbR"),
+}
+for _, surface in ipairs({"elev", "sbrk"}) do
+	for number=1,2 do
+		for _, side in ipairs({"lft", "rgt"}) do
+			for _, failure in ipairs({"lock", "mxdn", "mxup", "cntr", "gone"}) do
+				airbrakeFailureRefs[#airbrakeFailureRefs+1] = globalPropertyi(
+					"sim/operation/failures/rel_fcon_" .. surface .. "_" .. number .. "_" .. side .. "_" .. failure)
+			end
+		end
+	end
+end
+
+local function airbrakeControlFailed()
+	for i=1,#airbrakeFailureRefs do
+		if get(airbrakeFailureRefs[i]) == 6 then return true end
+	end
+	return false
+end
+
+defineProperty("AP", globalPropertyf("sim/cockpit/autopilot/autopilot_mode"))
+
+defineProperty("frame_time", globalPropertyf("frame_time")) -- frame time
+defineProperty("flight_time", globalPropertyf("flight_time")) -- flight time
+defineProperty("ST", globalPropertyf("xap/steering_status")) -- frame time
+defineProperty("override", globalPropertyf("override_joystick_roll"))
+defineProperty("overrideS", globalPropertyf("sim/operation/override/override_control_surfaces"))
+defineProperty("override_throttles", globalPropertyf("sim/operation/override/override_throttles"))
+defineProperty("ENGNL", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[0]"))
+defineProperty("ENGNR", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[1]"))
+
+--CLB/DES vertical mode: inputs for the controller at the end of update().
+--The mode itself is latched in AP.lua (AP/active_vert_mode), this file only flies it.
+defineProperty("vviCmd", globalPropertyf("sim/cockpit/autopilot/vertical_velocity")) -- commanded V/S, fpm
+defineProperty("vviAuto", globalPropertyf("AP/vvi_auto")) -- what we last commanded; AP.lua uses it to detect pilot V/S input
+defineProperty("thr0", globalPropertyf("sim/cockpit2/engine/actuators/throttle_ratio[0]")) -- RUD lever animation (misc.lua)
+defineProperty("thr1", globalPropertyf("sim/cockpit2/engine/actuators/throttle_ratio[1]"))
+defineProperty("thrUse0", globalPropertyf("sim/flightmodel/engine/ENGN_thro_use[0]")) -- engine throttle while override_throttles=1
+defineProperty("thrUse1", globalPropertyf("sim/flightmodel/engine/ENGN_thro_use[1]"))
+defineProperty("spdTarget", globalPropertyf("sim/cockpit/autopilot/airspeed")) -- speed target the A/T holds: KNOTS *or* MACH
+defineProperty("machNow", globalPropertyf("sim/flightmodel/misc/machno")) -- current Mach, to read the target in Mach mode
+defineProperty("activeVertMode", globalPropertyf("AP/active_vert_mode")) -- 0=VS, 1=CLB, 2=DES
+
+
+
+------ Controls
+
+
+defineProperty("alpha", globalPropertyf("sim/flightmodel/position/alpha"))
+defineProperty("beta", globalPropertyf("sim/flightmodel/position/beta"))
+defineProperty("theta", globalPropertyf("sim/flightmodel/position/theta"))
+defineProperty("psi", globalPropertyf("sim/flightmodel/position/beta"))
+defineProperty("phi", globalPropertyf("sim/flightmodel/position/phi"))
+defineProperty("Q", globalPropertyf("sim/flightmodel/position/Q"))
+defineProperty("P", globalPropertyf("sim/flightmodel/position/P"))
+defineProperty("R", globalPropertyf("sim/flightmodel/position/R"))
+defineProperty("Gload", globalPropertyf("sim/flightmodel/forces/g_nrml"))
+defineProperty("slip", globalPropertyf("sim/flightmodel/misc/slip"))
+defineProperty("TAS", globalPropertyf("sim/flightmodel/position/true_airspeed"))
+
+defineProperty("speed", globalPropertyf("sim/cockpit2/gauges/indicators/airspeed_kts_pilot"))
+defineProperty("altitude", globalPropertyf("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot"))
+
+
+defineProperty("replay", globalPropertyf("sim/operation/prefs/replay_mode"))
+defineProperty("FBW", globalPropertyf("FBW"))
+defineProperty("textt", globalPropertys("fbw/war1"))
+defineProperty("text", globalPropertys("fbw/war2"))
+
+pos={globalPropertys("sim/flightmodel/position/local_vx"),globalPropertys("sim/flightmodel/position/local_vy"),globalPropertys("sim/flightmodel/position/local_vx")}
+defineProperty("anchor", globalPropertyf("sim/cockpit2/controls/parking_brake_ratio"))
+
+defineProperty("hyd", globalPropertyf("elec/hyd/load"))
+
+defineProperty("dsp1", globalPropertyf("DSP1"))
+defineProperty("dsp2", globalPropertyf("DSP2"))
+defineProperty("dsp3", globalPropertyf("DSP3"))
+defineProperty("dsp4", globalPropertyf("DSP4"))
+defineProperty("dsp5", globalPropertyf("DSP5"))
+defineProperty("dsp6", globalPropertyf("DSP6"))
+defineProperty("galley",globalPropertyf("elec/galley"))
+defineProperty("bat1",globalPropertyf("elec/bat1"))
+defineProperty("bat2",globalPropertyf("elec/bat2"))
+defineProperty("bat3",globalPropertyf("elec/bat3"))
+defineProperty("bat4",globalPropertyf("elec/bat4"))
+defineProperty("galleyind",globalPropertyf("but/elec/galley"))
+defineProperty("autopilotik",globalPropertyi("sim/cockpit2/autopilot/autopilot_on"))
+defineProperty("exced", globalPropertyf("sim/flightmodel/engine/ENGN_thro_override"))
+defineProperty("GA", globalPropertyf("AP/ga"))
+defineProperty("RA", globalPropertyf("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot"))
+defineProperty("tyaga", globalPropertyf("sim/cockpit2/autopilot/autothrottle_enabled"))
+defineProperty("vsped", globalPropertyf("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"))
+defineProperty("enginebuttonR", globalPropertyf("but/startR"))
+defineProperty("enginebuttonL", globalPropertyf("but/startL"))
+defineProperty("autopropleoff", globalPropertyi("sim/joystick/joy_mapped_axis_avail[4]"))
+defineProperty("auto_alt", globalPropertyf("air/auto_alt"))
+defineProperty("auto_vvi", globalPropertyf("air/auto_vvi"))
+defineProperty("avionics", globalPropertyf("sim/cockpit/electrical/avionics_on"))
+
+defineProperty("vor", globalPropertyf("sim/cockpit/switches/EFIS_shows_VORs"))
+defineProperty("ndb", globalPropertyf("sim/cockpit/switches/EFIS_shows_NDBs"))
+defineProperty("apt", globalPropertyf("sim/cockpit/switches/EFIS_shows_airports"))
+defineProperty("tcas", globalPropertyf("sim/cockpit/switches/EFIS_shows_tcas"))
+defineProperty("fix", globalPropertyf("sim/cockpit/switches/EFIS_shows_waypoints"))
+defineProperty("wxr", globalPropertyf("sim/cockpit/switches/EFIS_shows_weather"))
+
+local mode = loadSample('sounds/alert/directmode.wav')
+local bell = loadSample('sounds/alert/bell.wav')
+local ptu = loadSample('sounds/alert/PTU.wav')
+local SE=0 -- pitch
+local AE=0 -- roll
+local RE=0 -- yaw
+local FE=0 -- flaps
+local BE=0 -- brakes
+local brakeBlockActive=false
+local brakeBlockFrom=0
+local brakeBlockTime=0
+local BRAKE_STOW_SECONDS=1.75
+-- Both thrust levers have a CLB detent at approximately 85% in this aircraft.
+local CLB_LEVER_RATIO=0.85
+local TE=0 -- theta control
+
+
+
+local delta_p=0
+local delta_r=0
+local delta_y=0
+local delta_g=0
+local delta_t=0
+local Ip=0
+local Ir=0
+local Iy=0
+local Ig=0
+local It=0
+local Rr=0
+local Rp=0
+local Ry=0
+local Rg=0
+local Rt=0
+
+local SSE=0 SSE_old=0
+local SSEraw=0 -- inner-loop output before the elevator stops are applied
+
+-- Approach diagnostics. Set to false once the pitch law is settled.
+local FBWDEBUG=true
+local dbgT=0
+local hydOut=0    -- seconds elec/hyd/load has been at zero (debounces the FBW cut-off)
+local fbwWasOn=1  -- previous frame's state, so a dropout is reported exactly once
+
+local delta_y_old=0
+local delta_t_old=0
+
+local flag=0
+local flag1=0
+local flag2=0
+local flag3=0
+local flag4=0
+local a1=0
+local a2=0
+local b1=0
+local b2=0
+
+--local g_old
+local temp=0
+function update()
+
+
+	local FT=get(frame_time)
+	local PHI=get(phi)
+	local THETA=get(theta)
+	local ALPHA=get(alpha)
+	local PSI=get(psi)
+	local g=get(Gload)-1
+	local s=get(speed)
+	local tas=get(TAS)
+	local alt=get(altitude)
+
+	local roll=get(joystick_roll)
+	local pitch=get(joystick_pitch)
+	local yaw=get(joystick_yaw)
+
+	local ft=get(flight_time)
+
+		if get(FBW)==0 or get(hyd)==0 then set(overrideS, 0) end
+	local over=get(overrideS)
+	local ap=get(AP)
+
+
+	if over==0 and ap==0 then set(textt, "") set(text, "")
+	elseif over==1 and ap==0 then set(textt, "FBW") set(text, "")
+	elseif over==1 and ap==1 then set(textt, "FBW") set(text, "FD")
+	elseif over==0 and ap==1 then set(textt, "") set(text, "FD")
+	elseif ap==2 then set(textt, "") set(text, "AP")
+	end
+
+	if get(galley)==1 then set(FBW,0)
+	else set(FBW,1)
+	end
+
+	if get(galley)==1 and flag <1 then
+	playSample(mode)
+	playSample(bell)
+	flag=flag+1
+	end
+
+	if get(galley)==0 then
+	flag=0
+	end
+
+	if get(bat1)==1 then
+	set(galley, 0)
+	stopSample(mode)
+	stopSample(bell)
+	end
+
+	-- elec/hyd/load is 50 x (the number of running pumps) - see the end of
+	-- hydraulic.lua - so it is QUANTISED to 0/50/100/150/200 and in normal flight it
+	-- reads EXACTLY 100, one pump per system. The test here used to be
+	-- "if get(hyd)<100", sitting right on that boundary with no margin at all, and
+	-- tripping it takes away the ENTIRE flight control law: FBW=0 also latches
+	-- galley=1, forces AP=1 and rings the bell.
+	--
+	-- hydraulic.lua drops every pump the instant BOTH engines read N1 < 5%, and its
+	-- pressure-driven pump swap can leave a single pump running for a frame, so
+	-- retarding the thrust levers on final could kill the control law a couple of
+	-- seconds before touchdown - which is exactly the reported "I set idle and it
+	-- stops responding to the yoke". Require a genuine total loss of both systems,
+	-- held for a second, so no transient can do it.
+	if get(hyd)<=0 then hydOut=hydOut+FT else hydOut=0 end
+	if hydOut>1 then
+	set(FBW,0)
+	set(galley, 1)
+	set(galleyind,0)
+	set(textt, "HYD FAIL")
+	end
+
+	if get(galley)==1 and get(FBW)==0 then
+	set(AP, 1)
+	end
+
+
+	-- A/T DISC: FBW must never re-engage the autothrottle.
+	-- The former flag1/flag3 block called set(tyaga, 1) and could cancel
+	-- a pilot disconnect depending on AP/FD state. A/T engagement is owned
+	-- by AP.lua (takeoff one-shot and AFLOOR only).
+
+	if get(tyaga)==0 and flag2 <1 then
+	playSample(bell)
+	flag2=flag2+1
+	end
+
+	if get(tyaga)==1 then
+	flag2=0
+	end
+
+	if get(enginebuttonL)==1 and flag4 <1 then
+	playSample(ptu)
+	flag4=flag4+1
+	end
+
+	if get(enginebuttonL)==0 then
+	flag4=0
+	end
+
+	if get(autopropleoff)>0 then
+	set(tyaga, 0)
+	end
+
+	auto_alt = 0
+	auto_vvi = 1
+
+	fix = 0
+
+
+
+
+
+
+
+
+
+	if FT>0 and get(replay)==0 and get(FBW)==1 then
+		if get(ground)==1 then set(Atrim, 0) set(Etrim, 0) set(Rtrim, 0) end
+
+
+		--if ft<0.5 then set(AP, 2) set(FBW, 0)
+		--elseif ft>0.5 and ft<0.7 then  set(AP, 0) end
+		if get(AP)==2 then set(overrideS, 0) Ip=0 Ir=0 Iy=0 Ig=0 It=0 else set(overrideS, 1) end
+
+		-------- Yaw
+		if s<160 then Ry=20*yaw
+		elseif s>380 then Ry=3*yaw
+		else Ry=(s^2/35120-0.267*s+53.719)*yaw
+		end
+
+		Iy=Iy+delta_y*FT
+		delta_y=Ry-get(slip)
+		Ky=0.3-0.0005*s
+		KyI=0.3-0.0005*s
+		KyD=1
+		RE=Ky*delta_y+KyI*Iy+KyD*(delta_y-delta_y_old)*FT
+
+		delta_y_old=delta_y
+
+
+		-------- Roll
+
+		local rollNeutral=math.abs(roll)<=0.03
+		if rollNeutral then
+			-- Returning the stick to centre cancels the old roll command and
+			-- commands a measured return to wings level, including below 30 deg.
+			roll=0
+			Ir=0
+			Rr=math.max(-6, math.min(6, -0.25*PHI))
+		else
+			Rr=15*roll
+			if PHI>=50 then Rr=50-PHI
+			elseif PHI>=45 and Rr>0 then Rr=Rr*math.max(50-PHI, 0)/5
+			elseif PHI<=-51 then Rr=-50-PHI
+			elseif PHI<=-45 and Rr<0 then Rr=-Rr*math.min(-50-PHI, 0)/5
+			end
+		end
+
+		if s<1 then Pn=0 else
+			Pn=1.1*9.81/tas*math.sin(THETA*3.14/180)*math.sin(-PHI*3.14/180)*180/3.14
+		end
+
+
+		delta_r=Rr-get(P)+Pn
+		Kr=math.min(14.087-0.03*s, 8)
+		KrI=math.min(6.609-0.013*s, 4)
+		-- Integrate the CURRENT error only while the ailerons have room to
+		-- move. Holding full stick against the stop must not store a delayed
+		-- command that persists after the stick returns to centre.
+		if not rollNeutral then
+			local nextIr=math.max(-3, math.min(3, Ir+delta_r*FT))
+			local nextAE=Kr*delta_r+KrI*nextIr
+			if (nextAE>-15 and nextAE<27)
+				or (nextAE>=27 and delta_r<0)
+				or (nextAE<=-15 and delta_r>0) then
+				Ir=nextIr
+			end
+		end
+		AE=Kr*delta_r+KrI*Ir
+
+
+		-------- Pitch
+		Rp=8*pitch
+
+		-- Alpha protection. Landing-configuration stall on this airframe sits at about
+		-- 10.5 deg body alpha (acf/_Vso_kts 100 together with acf/_flap1_cl 1.16, and
+		-- acf/_AShi_max_alpha says 10), so 8/9 deg as the protect/max pair is roughly
+		-- right for cruise. Three details made it a trap in the flare:
+		--   * it REPLACED the stick instead of capping it, so above 9 deg the pilot had
+		--     no authority left in either direction and the law shoved the nose down at
+		--     3 deg/s per degree of exceedance;
+		--   * the 8-9 deg fade scaled nose-DOWN commands as well, so at 8.9 deg a push
+		--     was cut to 10% - the exact opposite of what a recovery needs;
+		--   * it was inhibited only below 15 ft. At the target touchdown speed
+		--     (1.15*Vso = 115 kt) alpha is only ~6 deg, but a hold-off down to 105 kt
+		--     puts it at ~8.8 deg, so a float crosses the threshold with 20-30 ft still
+		--     to run and gets an active nose-down command one second before touchdown.
+		-- 30 ft covers the flare. Below it the pitch-attitude floor further down and the
+		-- g protection stay in force, and math.min means the pilot can always push.
+		if ALPHA>9 and alt>30 then Rp=math.min(Rp, (9-ALPHA)*1.5)
+		elseif ALPHA>=8 and alt>30 and Rp>0 then Rp=Rp*math.max(9-ALPHA, 0)
+		elseif THETA>25 then Rp=math.min((25-THETA)*2, Rp)
+		elseif THETA>=20 and Rp>0 then Rp=Rp*math.max(25-THETA, 0)/5
+		elseif THETA<-15 then Rp=math.max((-15-THETA)*2, Rp)
+		elseif THETA<=-10 and Rp<0 then Rp=-Rp*math.min(-15-THETA, 0)/5
+		elseif g>1.5 then Rp=math.min((1.5-g), Rp)
+		elseif g>0.5 and Rp>0 then Rp=Rp*math.max(1.5-g, 0)
+		elseif g<-1.5 then Rp=math.min((-1.5-g), Rp)
+		elseif g<-0.5 and Rp<0 then Rp=-Rp*math.min(-1.5-g, 0)
+		end
+
+
+
+		if alt<50 and THETA<-2 then Rp=math.max((-2-THETA)*2, Rp) end
+
+
+
+		if s<1 then Qn=0 else
+			Qn=9.81/tas*math.tan(PHI*3.14/180)*math.sin(PHI*3.14/180)*math.cos(THETA*3.14/180)*180/3.14
+		end
+
+		if s>80 then
+			-- Compute the errors BEFORE integrating them: the integrators used to be
+			-- advanced with the PREVIOUS frame's error, one frame stale.
+			delta_p=Qn+Rp-get(Q)
+			Ks=math.min(7-0.01*s, 5)
+			KsI=math.min(5.167-0.0083*s, 3.5)
+			Rg=Ks*delta_p+KsI*Ip
+
+			delta_g=Rg-(g+0.1*get(Q))
+			Kg=math.min(3.5-0.0075*s, 2)
+			KgI=math.min(3.5-0.0075*s, 2)
+			SSEraw=Kg*delta_g+KgI*Ig
+			SSE=math.max(-27, math.min(36, SSEraw)) -- the stops stabilizer() applies
+
+			-- Anti-windup. Both loops used to integrate unconditionally, including
+			-- while the elevator was already hard on its stop. This cascade saturates
+			-- almost immediately on any real input, because it turns a 4 deg/s rate
+			-- error into a ~20 g command - so on a landing flare, the biggest and
+			-- longest pull of the whole flight, Ip and Ig ran away by tens of units
+			-- per second with nothing bounding them. The surface then stayed on its
+			-- stop and the integrators had to unwind for several seconds before the
+			-- stick did anything at all: the aircraft went uncontrollable a couple of
+			-- seconds before touchdown, and moving the thrust levers changed nothing
+			-- because the lockup is in the pitch loop.
+			-- Fix: freeze integration while the command sits on a stop and the error
+			-- would push it further out. Errors that unwind it still count, so
+			-- recovery is immediate. The proportional path is deliberately left
+			-- untouched, so the response to stick stays exactly as it was.
+			local pinnedUp   = SSEraw>SSE
+			local pinnedDown = SSEraw<SSE
+			if not ((pinnedUp and delta_p>0) or (pinnedDown and delta_p<0)) then
+				Ip=Ip+delta_p*FT
+			end
+			if not ((pinnedUp and delta_g>0) or (pinnedDown and delta_g<0)) then
+				Ig=Ig+delta_g*FT
+			end
+			-- Backstop bounds. KsI is 3.5 and Kg/KgI are 2 over the normal envelope,
+			-- so these leave each integrator just enough authority to drive the
+			-- elevator to full deflection on its own (36/(Kg*KsI) and 36/KgI), and no
+			-- more.
+			Ip=math.max(-6, math.min(6, Ip))
+			Ig=math.max(-18, math.min(18, Ig))
+
+
+
+
+--чувствительность руля высоты по таблицам-
+
+			-- This used to blend the output towards Rg below 50 ft whenever the
+			-- engines were at go-around thrust (N1 sum > 200):
+			--     if alt<=30 then b1=0 b2=1 ... end
+			--     SE=SSE*b1+Rg*b2
+			-- SSE is the elevator command in DEGREES; Rg is the g command that
+			-- delta_g consumes. Mixing them is a units error. At b2=1 the output
+			-- became SE=Rg, which throws away the g feedback and the Ig trim
+			-- integrator (worth up to +-18*KgI = +-36 deg of elevator) and roughly
+			-- halves the loop gain - so applying TOGA below 30 ft produced a step
+			-- nose-down elevator command exactly when the go-around needed nose-up.
+			-- The gain schedule that actually belongs here is a1/a2 further down,
+			-- which fades the direct stick path in below 100 kt IAS.
+			SE=SSE
+		end
+
+
+
+
+
+
+
+
+
+		------- Flaps
+		local temp=get(flap_request)
+		local Fr=0
+		if temp<=0.25 then Fr=temp/0.25*5
+		elseif temp<=0.5 then Fr=temp/0.5*15
+		elseif temp<=0.75 then Fr=temp/0.75*25
+		else Fr=temp*40
+		end
+		if FE-Fr>0.01 then FE=FE-3*FT
+		elseif FE-Fr<-0.01 then FE=FE+3*FT
+		end
+
+		set(flap_stat, get(flap1)/40)
+
+		------ Speedbrakes
+		-- Keep the SPEED BRAKE handle as the pilot's request. -0.5 (ARMED)
+		-- means no manual deployment. Any gear touching the ground removes the
+		-- flight-only block so touchdown/RTO deployment stays available.
+		local Br=35*math.max(0, math.min(1, get(brake_request)))
+		local airborne=get(groundAny)==0
+		local inhibited=airborne and (
+			get(thr0)>CLB_LEVER_RATIO or get(thr1)>CLB_LEVER_RATIO
+			or get(flap_stat)>=0.98 or airbrakeControlFailed())
+		if inhibited then
+			if not brakeBlockActive then
+				brakeBlockFrom=BE
+				brakeBlockTime=0
+				brakeBlockActive=true
+			end
+			brakeBlockTime=math.min(BRAKE_STOW_SECONDS, brakeBlockTime+FT)
+			BE=math.max(0, brakeBlockFrom*(1-brakeBlockTime/BRAKE_STOW_SECONDS))
+		else
+			brakeBlockActive=false
+			-- With the block removed, follow the current handle position again.
+			BE=(BE*19+Br)/20
+		end
+		-- The wing angle carries aerodynamic force. The actual-deployment ratio
+		-- drives the external animation/ECAM without moving the cockpit handle.
+		set(brake_actual, BE/35)
+
+
+
+		------- Implementation
+
+		--if get(ground)==1 then
+			if s<80 then a1=0 a2=100 Ip=0 Ir=0 Iy=0 Ig=0 It=0
+			elseif s>100 then a1=100 a2=0
+			else a1=(s-80)*5 a2=(100-s)*5
+			end
+	--	end
+
+		-- Approach diagnostics: 5 Hz below 100 ft AGL while rolling or flying, so a
+		-- single landing shows which term actually limits the pitch command instead of
+		-- us reasoning about it from the outside. Deliberately rate-limited - a
+		-- per-frame print is what grew Log.txt to 106 MB.
+		if FBWDEBUG and alt<100 and s>40 then
+			dbgT=dbgT+FT
+			if dbgT>0.2 then
+				dbgT=0
+				print(string.format(
+					"FBW ra=%.0f ias=%.0f the=%+.1f alf=%+.1f g=%+.2f stk=%+.2f Rp=%+.2f dp=%+.2f Ip=%+.2f Rg=%+.1f dg=%+.1f Ig=%+.1f raw=%+.1f SE=%+.1f elev=%+.1f",
+					alt, s, THETA, ALPHA, g, pitch, Rp, delta_p, Ip, Rg, delta_g, Ig,
+					SSEraw, SE, (SE*a1+2*pitch*a2)/(a1+a2)))
+			end
+		end
+
+		aileron((AE*a1+5*roll*a2)/(a1+a2))
+		stabilizer((SE*a1+2*pitch*a2)/(a1+a2))
+		rudder((RE*a1+20*yaw*a2)/(a1+a2))
+		flap(FE)
+		brakes(BE)
+		fbwWasOn=1
+	else
+		-- The control law did not run this frame (FBW switched off, replay, FT==0).
+		-- aileron()/stabilizer()/rudder() are the ONLY writers of
+		-- sim/flightmodel2/wing/*_deg, so leaving override_control_surfaces at 1
+		-- FREEZES every surface at its last commanded deflection: the yoke moves and
+		-- nothing happens at all. The release at the top of update() cannot cover
+		-- this - it runs BEFORE the galley/hydraulic block that switches FBW off, so
+		-- it only reacts one frame late, and the elevator was already stuck for that
+		-- frame. Hand the surfaces back to X-Plane here, in the same frame, and drop
+		-- the integrators so the law cannot resume with a wound-up state.
+		set(overrideS, 0)
+		Ip=0 Ir=0 Iy=0 Ig=0 It=0
+		if fbwWasOn==1 then
+			fbwWasOn=0
+			print(string.format(
+				"FBW DROPPED OUT: hyd=%.0f N1=%.0f/%.0f RA=%.0f ias=%.0f galley=%.0f AP=%.0f replay=%.0f",
+				get(hyd), get(ENGNL), get(ENGNR), get(altitude), get(speed),
+				get(galley), get(AP), get(replay)))
+		end
+	end
+
+	-- CLB / DES: pitch-for-speed controller. The mode is LATCHED IN AP.lua, this
+	-- block only flies whatever AP/active_vert_mode says (0 = plain V/S, the pilot
+	-- owns the selector; 1 = CLB; 2 = DES). It must never latch itself on: it used
+	-- to activate whenever the V/S selector pointed at the selected altitude, which
+	-- is exactly what the pilot does when flying V/S by hand, so once it had run it
+	-- took the selector over every frame and V/S stayed dead until the next reload.
+	--
+	-- Thrust is fixed and the V/S is modulated with the speed error (K=80 fpm/kt),
+	-- so the speed is held with pitch:
+	--   DES: throttles -> idle; vvi = clamp(-4000, -300, -2500 + spdErr*80)
+	--   CLB: throttles -> A/T;  vvi = clamp(  300, 4000,  2500 + spdErr*80)
+	--   spdErr >0 (too fast) -> shallower descent / steeper climb, and the reverse.
+
+	if get(activeVertMode) > 0 and get(AP) == 2 then
+		-- Speed error in KNOTS.
+		-- sim/cockpit/autopilot/airspeed is documented "knots_mach": in MACH mode it
+		-- holds a Mach number (0.78), NOT knots, so plain IAS-minus-target produced a
+		-- bogus ~+250 kt "far too fast" error. That pinned the descent at its shallow
+		-- -300 fpm limit in MACH while a knots target descended at -4000, and pinned
+		-- the climb at +4000. Decide by value - a target below 10 can only be a Mach
+		-- number, whichever way airspeed_is_mach happens to be wired - and convert the
+		-- Mach error into the equivalent IAS error with the current IAS/Mach ratio
+		-- (IAS is proportional to Mach at a given altitude), so one gain fits both.
+		local ias    = get(speed)
+		local tgt    = get(spdTarget)
+		local spdErr = 0
+		if tgt >= 10 then
+			spdErr = ias - tgt
+		elseif tgt > 0.05 then
+			local m = math.max(get(machNow), 0.05)
+			spdErr = (m - tgt) * ias / m
+		end
+		spdErr = math.max(-40, math.min(40, spdErr)) -- keep transients off the stops
+
+		local vvi
+		if get(activeVertMode) == 2 then
+			-- Descent at idle, so the A/T cannot fight the profile with thrust.
+			set(override_throttles, 1)
+			set(thrUse0, 0) set(thrUse1, 0)
+			set(thr0, 0)    set(thr1, 0)
+			vvi = math.max(-4000, math.min(-300, -2500 + spdErr * 80))
+		else
+			-- Climb: leave the throttles to the autothrottle so it holds the selected
+			-- speed. The old code held override_throttles=1 with ENGN_thro_use=1.0,
+			-- i.e. permanent TOGA with the A/T cut out of the loop - which is why the
+			-- A/T looked dead in the climb and no speed was held. If the commanded V/S
+			-- turns out to be more than the engines can sustain the speed decays, the
+			-- A/T runs up to its limit and the loop below shallows out the climb.
+			set(override_throttles, 0)
+			vvi = math.max(300, math.min(4000, 2500 + spdErr * 80))
+		end
+
+		-- Round to 100 fpm: that is the resolution of the V/S selector, it stops the
+		-- MCP readout flickering every frame, and it keeps the pilot-input test in
+		-- AP.lua exact (any manual change is at least one 100 fpm step).
+		vvi = math.floor(vvi / 100 + 0.5) * 100
+		set(vviCmd, vvi)
+		set(vviAuto, get(vviCmd)) -- read back: publish what the selector really holds
+	else
+		set(override_throttles, 0)
+	end
+
+
+
+
+end
+
+--plus = findCommand("sim/flight_controls/flaps_up")
+--function plus_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
+--	if 2 == phase then
+		--set(flap_request, math.min(get(flap_request)+0.25,1))
+	--end
+--return 0
+--end
+--registerCommandHandler(plus, 0, plus_handler)
+
+--minus = findCommand("sim/flight_controls/flaps_down")
+--function minus_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
+	--if 2 == phase then
+		--set(flap_request, math.max(get(flap_request)-0.25,0))
+	--end
+--return 0
+--end
+--registerCommandHandler(minus, 0, minus_handler)
+
+
+function aileron(amount)
+	amount=math.max(math.min(amount, 27), -15)
+	for i=1,9 do set(ailL[i], amount) set(ailR[i], -amount) end
+end
+
+--Изменение зависимости
+
+function stabilizer(amount)
+	amount=math.max(math.min(amount, 36), -27)
+	for i=1,5 do set(elv[i], -amount) end
+	for i=1,1 do set(elvS[i], amount) end
+end
+
+function rudder(amount)
+	amount=math.max(math.min(amount, 27), -27)
+	for i=1,9 do set(rud[i], -amount) end
+	for i=1,10 do set(rudS[i], amount) end
+end
+
+
+function flap(amount)
+	for i=1,19 do set(flaps[i], amount) end
+end
+
+function brakes(amount)
+	for i=1,19 do set(spbs[i], amount) end
+end
+
+fbw = findCommand("shortcuts/FBW")
+function fbw_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
+	if 0 == phase then
+		set(FBW,1-get(FBW))
+	end
+return 0
+end
+registerCommandHandler(fbw, 0, fbw_handler)

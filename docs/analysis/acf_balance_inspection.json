@@ -1,0 +1,69 @@
+{
+  "body_longitudinal_extents": [
+    {
+      "body": 0,
+      "z_min_m": -9.82065869748,
+      "z_max_m": 16.6116069762624
+    },
+    {
+      "body": 2,
+      "z_min_m": -12.999714651369601,
+      "z_max_m": -9.753603488131201
+    },
+    {
+      "body": 3,
+      "z_min_m": -5.486400000000001,
+      "z_max_m": 6.096
+    },
+    {
+      "body": 21,
+      "z_min_m": -4.3385232627888,
+      "z_max_m": 2.907792e-07
+    },
+    {
+      "body": 22,
+      "z_min_m": -4.3385232627888,
+      "z_max_m": 2.907792e-07
+    }
+  ],
+  "plane_maker_strings": [
+    "+|{Insert a station here!",
+    "-station max| { This is the maximum payload weight that goes in this station.",
+    "<|{Copy this station left!",
+    ">|{Copy this station right!",
+    "A stationary framerate test is not meaningful. Therefore, an fps test must",
+    "Copy station",
+    "C|{Copy this station!",
+    "Insert Station.",
+    "JWT claim could not be found in payload",
+    "Make Up Default Stations { Just a guess if you don't feel like entering all the real stations. Be sure you have entered aircraft weight and at least general body and wing dimensions.",
+    "O|{Make this station an ellipse!",
+    "Payloads",
+    "P|{Paste this station!",
+    "Reset all stations.",
+    "Reset one station offsets.",
+    "Some 'click'chargeskeywordit willcity of(this);Andrew unique checkedor more300px; return;rsion=\"pluginswithin herselfStationFederalventurepublishsent totensionactresscome tofingersDuke ofpeople,exploitwhat isharmonya major\":\"httpin his menu\">",
+    "Split flaps lower the bottom surface of the wing, but the top surface of the wing remains stationary! This produces a high-drag 'wedge'. You get lots of lift, but tons of drag!",
+    "The but notdensityBritainChineselack oftributeIreland\" data-factorsreceivethat isLibraryhusbandin factaffairsCharlesradicalbroughtfindinglanding:lang=\"return leadersplannedpremiumpackageAmericaEdition]&quot;Messageneed tovalue=\"complexlookingstationbelievesmaller-mobilerecordswant tokind ofFirefoxyou aresimilarstudiedmaximumheadingrapidlyclimatekingdomemergedamountsfoundedpioneerformuladynastyhow to SupportrevenueeconomyResultsbrothersoldierlargelycalling.&quot;AccountEdward segmentRobert effortsPacificlearnedup withheight:we haveAngelesnations_searchappliedacquiremassivegranted: falsetreatedbiggestbenefitdrivingStudiesminimumperhapsmorningsellingis usedreversevariant role=\"missingachievepromotestudentsomeoneextremerestorebottom:evolvedall thesitemapenglishway to  AugustsymbolsCompanymattersmusicalagainstserving})();",
+    "UNSIGNED-PAYLOAD",
+    "Un-Labeled Station",
+    "WS-ENC: %s [%s%s payload=%lld/%lld]",
+    "[WS] decode payload error %d",
+    "[WS] starting new frame with negative payload length %lld",
+    "auto PONG to [PING payload=%lld/%lld]",
+    "beginning of the revealed that thetelevision series\" rel=\"nofollow\"> target=\"_blank\">claiming that thehttp%3A%2F%2Fwww.manifestations ofPrime Minister ofinfluenced by theclass=\"clearfix\">/div>",
+    "cr_ws_read, added %zu payload, len=%zu",
+    "decoded %s [%s%s payload=%lld/%lld]",
+    "empty weight|(--) { This is the weight of the aircraft when empty of fuel or payload, but with oil and other fixed weight on board.",
+    "lat station CG location|(--) { station center",
+    "long station CG location|(--) { station center",
+    "number stations|#",
+    "olreleasessubmit\" er&quot;additionsymptomsorientedresourceright\"><pleasurestationshistory.leaving  border=contentscenter\">.",
+    "passed %zu bytes payload, %zu remain",
+    "type { The first two options are passengers and cargo, which are obvious, but the INSTALLED option is different: This will ALWAYS be set to it's maximum value in X-Plane, because this payload is INSTALLED! This is different than just putting in an empty weight, because the mass will be applied AT THE LOCATION IN THE AIRCRAFT SPECIFIED HERE, changing moments of inertia! This is especially relevant for electric aircraft carrying heavy batteries, for example!",
+    "vert station CG location|(--) { station center",
+    "ws_enc_cntrl(), error added only %zu/%zu payload,",
+    "ws_enc_cntrl(), error adding payload: %d",
+    "|VOR dead-reckoning { Checking this button ON means the autopilot can fly over the cone of silence over a VOR station, without dropping out of NAV mode when the VOR indicator flags."
+  ]
+}

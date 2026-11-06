@@ -1,0 +1,5 @@
+A
+750 version
+ x   y  
+64   0	// offsets of needle center of rotation from instrument center
+88  72	// comment: tick-mark radius and numerical label radius in pixels

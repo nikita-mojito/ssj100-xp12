@@ -1,0 +1,124 @@
+### Первоисточник:
+### SSJ-100 Aircraft Checklist, english
+### for Checklister plugin
+### modified for conformance with 64-bit Xchecklist plugin
+### Andrey Bogomolov
+### -------------------------------------------------------------------
+### Английский варинт АК RedWings 
+### Андрей Богомолов, 2021 г.
+###--------------------------------------------------------------------
+
+# Colors table:
+sw_define_colour:yellow:      1.00,1.00,0.00
+sw_define_colour:sky_blue:    0.19,0.60,0.80
+sw_define_colour:cyan:        0.00,1.00,1.00
+sw_define_colour:white:       1.00,1.00,1.00
+sw_define_colour:light_green: 0.50,1.00,0.50
+sw_define_colour:orange:      1.00,0.50,0.00
+sw_define_colour:green:       0.00,1.00,0.00
+
+
+sw_checklist:PREFLIGHT
+sw_rcolsize:20
+sw_itemvoid_c:\yellow\Добро пожаловать на борт, командир!
+sw_item:COCKPIT PREP|COMPLETED
+sw_item:PINS & COVERS|REMOVED
+sw_item:WINDOWS|CLOSED
+sw_item:OXYGEN|100%
+sw_item:SIGNS|ON/ON
+sw_item:ALTIMETERS|QNH(QFE) ___
+sw_item:FUEL|(____) KGs
+sw_item:IRS|THREE NAV
+sw_item:NW STEERING|OFF
+sw_item:PARK BRAKE|ON / GREEN
+
+sw_checklist:BEFORE PUSH/START
+sw_rcolsize:20
+sw_item:MOBILES|OFF
+sw_item:DOORS|CLOSED, ARMED
+sw_item:GROSS WEIGHT|(____KGs) SET
+sw_item:TRANSPONDER|ON
+sw_item:BEACON|ON
+_________________
+sw_item:FUEL PUMPS|ON
+sw_item:APU BLEED|ON
+sw_item:THRUST LEVERS|IDLE
+
+sw_checklist:BEFORE TAXI
+sw_rcolsize:20
+sw_item:ANTI ICE|AS RQRD
+sw_item:RECALL / SYS PAGES|CHECKED
+sw_item:AUTOBRAKE|RTO ON
+sw_item:СКВ|КАК ТРЕБУЕТСЯ
+sw_item:NW STRG|ON GREEN
+sw_item:SPEED BRAKES|ARMED
+sw_item:GROUND PERS REPOR|RECEIVED
+
+sw_checklist:BEFORE TAKEOFF
+sw_rcolsize:20
+sw_item:FLT INSTRUMENTS|CHECKED
+sw_item:BRIEFING|CONFIRMED
+sw_item:FLAPS|CONFIG ___ GREEN
+sw_item:V1, VR, V2|SET
+sw_item:CONF TEST|NORMAL
+sw_item:AIR(L/R)|AS RQRD
+_________________
+sw_item:LIGHTS, STROB|ON
+sw_item:CABIN CREW|READY, ADVISED
+sw_item:RADAR|AS RQRD
+sw_item:TCAS|TA/RA, ABOVE
+
+sw_checklist:AFTER TAKE OFF / CLIMB
+sw_rcolsize:20
+sw_item:GEAR|UP
+sw_item:FLAPS|RETRACTED
+sw_item:SPEED BRAKES|DISARMED
+sw_item:APU|AS RQRD
+sw_item:AIR(L/R)|NORMAL
+
+sw_checklist:DESCEND
+sw_rcolsize:20
+sw_item:BRIEFING|CONFIRMED
+sw_item:RECALL/SYS|CHECKED
+sw_item:QNH(QFE)|(___)SET/PRESEL
+sw_item:LAND TEMPR|(___) SET
+sw_item:TRANS LEVEL|(___) SET
+sw_item:FLAPS|THREE / FULL
+sw_item:VAPP|(___) KNOTS
+sw_item:MINIMUM BARO (RADIO)|(___) SET
+sw_item:AUTOBRAKE|AS RQRD
+
+sw_checklist:APPROACH
+sw_rcolsize:20
+sw_item:ALTIMETERS|QFE(QNH)___
+sw_item:NAV RADIO|CHECKED
+sw_item:SIGNS|ON
+
+sw_checklist:LANDING
+sw_rcolsize:20
+sw_item:CABIN CREW|READY, ADVISED
+sw_item:FLAPS|CONFIG___GREEN
+sw_item:CONF TEST|NORMAL
+sw_item:GA ALT|(___)SET
+
+sw_checklist:AFTER LANDING
+sw_rcolsize:20
+sw_item:STROBE/LDG LIGHTS|OFF
+sw_item:RADAR|OFF
+sw_item:TCAS|STBY
+sw_item:FLAPS|AS RQRD
+sw_item:APU|AS RQRD
+
+sw_checklist:AFTER SHUTDOWN/PARKING
+sw_rcolsize:20
+sw_item:NW STEERING|OFF
+sw_item:ENGINES|OFF
+sw_item:PARK BRAKE|AS RQRD
+sw_item:FUEL PUMPS|OFF EXP AUX L
+sw_item:EXTERIOR LIGHTS|OFF
+___________________________
+sw_item:BEACON|OFF
+sw_item:SEAT BELTS|OFF
+sw_item:TRANSPONDER|OFF
+sw_item:PARK BRAKE/CHOCKS|AS RQRD
+sw_itemvoid_c:\yellow\До встречи на борту!

@@ -1,0 +1,26 @@
+{
+  "result": "passed",
+  "changed_acf_properties": 53,
+  "changes_confined_to": [
+    "mass/CG",
+    "nine fixed stations",
+    "five tank ratios and longitudinal arms"
+  ],
+  "empty_weight_kg": 30723.00000000003,
+  "mtow_kg": 45880.00000000007,
+  "usable_fuel_kg": 12291.99999999993,
+  "fuel_ratio_sum": 0.9999999980000001,
+  "station_names": [
+    "PAX OA",
+    "PAX OB",
+    "PAX OC",
+    "PAX OD",
+    "PAX OE",
+    "CARGO FWD",
+    "CARGO AFT",
+    "UNUSED 7",
+    "UNUSED 8"
+  ],
+  "lua_constants_match_acf_model": true,
+  "scope": "Static ACF/Lua consistency only; X-Plane runtime and flight behavior not tested."
+}

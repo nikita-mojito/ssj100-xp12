@@ -1,0 +1,683 @@
+=== number stations at 7219272 ===
+7214544: Floating window mgr
+7214568: Floating window frame
+7214592: Warning: a plugin tried to put a window into VR mode when VR is disabled.
+7214672: vr_chrome_icons.png
+7214696: vr_chrome_drag_bar.png
+7214720: vr_chrome_window.png
+7214744: Resources/fonts/DejaVuSans.ttf
+7214776: Resources/fonts/DejaVuSansMono.ttf
+7214816: Resources/fonts/Roboto-Bold.ttf
+7214848: Resources/fonts/tahomabd.ttf
+7214880: Resources/fonts/Roboto-Regular.ttf
+7214920: Resources/fonts/RobotoCondensed-Regular.ttf
+7214968: Resources/fonts/Roboto-Light.ttf
+7215004: Name
+7215012: Value
+7215020: %0.
+7215024: %0.0f%%
+7215032: delete_keyframe.png
+7215052: @1.5x
+7215060: @10x
+7215068: @9x
+7215072: @8x
+7215076: @7x
+7215080: @6x
+7215084: @5x
+7215088: @4x
+7215092: @3x
+7215096: @2x
+7215104: Resources/bitmaps/interface/
+7215136: %s%s%s.%s
+7215152: interface11/
+7215168: Missing resource: %s
+7215192: GUI
+7215200: C:/Users/Administrator/builds/eiafPmXpN/1/x-plane/design/source_code/core/GUI/GUI_utils.cpp
+7215296: Be sure to include the name of the file listed above in your report.
+7215376: Please report this to X-Plane technical support via https://x-plane.com/support.
+7215464: X-Plane is missing a required resource:
+7215504: interface/palette.png
+7215528: palette.png
+7215540: ...
+7215544: 2x.
+7215552: UI per frame
+7215568: four_arrows
+7215580: hand
+7215588: button
+7215600: rotate_small
+7215616: rotate_small_left
+7215640: rotate_small_right
+7215664: rotate_medium
+7215680: rotate_medium_left
+7215704: rotate_medium_right
+7215728: rotate_large
+7215744: rotate_large_left
+7215768: rotate_large_right
+7215792: up_down
+7215800: down
+7215816: left_right
+7215828: arrow
+7215840: add_keyframe.png
+7215864: Properties
+7215880: Resources/fonts/NotoSansCJK-SC-Regular.otf
+7216163: >33
+7216171: >333?
+7216183: ?ff
+7216479: ?test/mempool/arena
+7216504: test/mempool/available
+7216528: test/mempool/wasted
+7216552: test/mempool/wasted_large
+7216584: xdl/num_xdl_draw
+7216608: xdl/num_xdl_vert
+7216632: xdl/num_xdl_inst
+7216656: xdl/always_use_vram
+7216680: al_none
+7216688: al_blend
+7216704: al_test
+7216712: al_both
+7216720: al_night_vision
+7216736: al_replace_alpha
+7216760: al_additive_no_alpha
+7216784: points_only
+7216800: lines_only
+7216816: tris_only
+7216832: tris_and_lines
+7216928: vbo_stream/use_mbr
+7216952: legacy_flat
+7216964: NUM_TU
+7216976: ALPHA_TEST
+7216992: PHOTOMETRIC_AWARE
+7217016: IMM_GROUP0
+7217032: legacy_depth
+7217048: legacy shader2d
+7217064: legacy shader3d
+7217080: line3d
+7217088: 3d line shader
+7217136: Memory pressure changed to %s
+7217168: Entered negative memory pressure state
+7217208: MEM
+7217216: Entered heavy memory pressure state
+7217256: Entered regular memory pressure state
+7217296: minify
+7217304: MODE
+7217312: CONFIG
+7217320: USE_SUBGROUP_OPS
+7217344: C:/Users/Administrator/builds/eiafPmXpN/1/x-plane/design/source_code/core/OGL/OGL_sub_vbo.cpp
+7217440: vptr
+7217448: iptr
+7217926: Y?P
+7217942: Y?P
+7218202: Y?P
+7218234: Y?P
+7218258: Y?P
+7218290: Y?P
+7218366: XC3
+7218398: XC3
+7218422: XC3
+7218440: Copy station
+7218456: Import
+7218464: Select an aircraft to import from
+7218504: Section
+7218512: Top
+7218516: Side
+7218524: Bottom
+7218536: Front/Back
+7218552: Cross-Sections
+7218576: Cross-Sections (Double-click on a node to 'LOCK' it, preventing smoothing operations from moving that node)
+7218688: Body Setup
+7218704: Body Texture
+7219120: |-aircraft has 
+7219136: Huh??
+7219144: https://youtu.be/U4IS0vhp0kg
+7219176: Reset Editing Zoom { (arrows and +/- to change)
+7219224: Import Aircraft Body
+7219248: -part description:
+7219272: number stations|#
+7219296: number radii/side|#
+7219328: grid radius for body | (--) { This is simply the width in (--) of the grids below, which you should set to be just big enough to draw all the cross-sections of the aircraft.
+7220688: Possible Cd if this is a streamlined body: 
+7220736: , based on wetted area, fineness ratio, and estimated cruise Reynolds number.
+7220816: -copy geo from
+7220832: Copy part
+7220848: -engine 
+7220860: -gear 
+7220872: -attach to engine
+7220896: -attach to gear
+7220912: none-nacelle-nozzle or prop
+7221384: long arm|(--) { fuel tank, float, or other external body
+7221448: lat arm|(--) { fuel tank, float, or other external body
+7221504: vert arm|(--) { fuel tank, float, or other external body
+7221568: heading offset|(deg)
+7221592:   pitch offset|(deg)
+7221616:    roll offset|(deg)
+7221640: -use second aircraft texture | -for this body
+7221688: tex top|(ratio, left side of part)
+7221728: |right (ratio)
+7221744: tex bot|(ratio, left side of part)
+7221784: tex top|(ratio, right side of part)
+7221824: tex bot|(ratio, right side of part)
+7221860: Edit X
+7221872: grid point x
+7221888: Edit Y
+7221896: |grid point y (--)
+7221916: Edit Z
+7221928: { this fuselage cross section
+7221960: <|{Copy this station left!
+7221992: >|{Copy this station right!
+7222024: C|{Copy this station!
+7222048: P|{Paste this station!
+7222072: O|{Make this station an ellipse!
+7222112: +|{Insert a station here!
+7222144: Insert Station.
+7222160: Edit point.
+7222176: Reset This Section To Vertical
+7222208: Reset one station offsets.
+7222240: Reset All Sections To Vertical
+7222272: Reset all stations.
+7222296: Top Background Bitmap
+7222320: Select a background bitmap
+7222352: Left Background Bitmap
+7222376: TOP
+7222380: BOTTOM
+7222388: FRONT
+7222400: Edit vertex.
+7222423: =%I
+7222710: XC3
+7222736: Each dot is a possible loading configuration. I'm just randomly loading the plane according to the slots available in the tabs at left.
+7222906: XC3
+7223000: -2.png
+7223008: _LIT.png
+7223024: Untitled.acf
+7223040: C:\Users\Administrator\builds\eiafPmXpN\1\x-plane\design\source_code\app\Plane-Maker-f\pln_main.cpp
+7223144: Perhaps it is an old version?
+7223176: I could not open this airplane!
+7223208: Select an aircraft to open:
+7223248: Just remember, if you change the aircraft geometry, then you will need to change your textures to fit the new shape of the plane!
+7223392: The name of the ping will be 'aircraft_name_paint.png', which X-Plane will use for the paint scheme for the airplane.
+7223520: You can use these outlines as a nice starting point for the paint job for your airplane. Edit this ping in any graphics program!
+7223664: I shall now create ping files in the same folder as this airplane which will contain outlines of the various parts of this airplane.
+7223808: Re-do this whenever you change your aircraft geometry or control-surface locations or sizes!
+7223904: I will trim the edges of your current airplane textures perfectly, too.
+7223984: I will put the control-surface lines on your existing textures at the perfect places!
+7224072: I shall now touch up the aircraft textures for this aircraft.
+7224144: For this reason, you may want to reduce detail to use in custom scenery packs where you want airplanes around the airport.
+7224272: This object is 
+=== long station CG at 7512864 ===
+7508144: |-jett load is SLUNG { Use this to indicate if the jettisonable load is slung on a cable beneath the craft. This will be an extra challenge to fly, with the resulting torques pulling on the craft!
+7508352: |-jett load is PIPE { Use this to indicate if the jettisonable load is slung on a pipe beneath the craft. This will be an extra challenge to fly, with the resulting torques pulling on the craft!
+7508560: |-jett load is WATER { Use this to indicate if the jettisonable load is really water that can be scooped up by skimming a lake or ocean. Then fly over a forest fire and hit the 'r' key to release the water and put it out!
+7508784: |-jett load is FIRE RETARDANT
+7508816: long slung load / water scoop / water jettison attach|(--) { attach point
+7508896: lat slung load / water scoop / water jettison attach|(--) { attach point
+7508976: vert slung load / water scoop / water jettison attach|(--) { attach point
+7509056: long water or fire-retardant tank|(--) { carried water or fire retardant center of gravity
+7509152: lat water or fire-retardant tank|(--) { carried water or fire retardant center of gravity
+7509248: vert water or fire-retardant tank|(--) { carried water or fire retardant center of gravity
+7509984: slung load cable length|(--) { This is the slung load cable length.
+7510064: slung load pipe length|(--) { This is the slung load pipe length.
+7510624: radius of gyration in pitch|(--)
+7510664: radius of gyration in yaw|(--)
+7510696: radius of gyration in roll|(--)
+7510736: weight-shift each direction lateral|(--) { This is how much you shift left and right from center, in feet. This is the distance you can move the weight from center. Useful for Hang-Gliders.
+7510928: weight-shift each direction longitudinal|(--) { This is how much you shift fore and aft from center, in feet. This is the distance you can move the weight from center. Useful for Hang-Gliders.
+7511136: |displacement adjust ratio { This is the fraction of the total displaced weight that the buoyancy of the craft can scale across. For example, if the buoyancy control can scale from 80% to 120% of the value entered at left, then enter 0.20 here.
+7511384: vertical center of displaced air|(--) { center of buoyancy
+7511448: https://youtu.be/3KyCSdWaX1o
+7511488:  ratio | { This is the fraction of the total fuel that goes in this tank.
+7511568: -tank #
+7511584: -default ratio | { This is the tank fill ratio when the aircraft is loaded, where 0.0 is empty, 1.0 is full.
+7511696: fuel pump pressure|(psi) { Set different fuel pressures on different tanks, if you want. If you do enter different fuel pressures, then the higher-pressure tanks will empty FIRST, if they are available through the fuel selector.
+7511928: empty/full tank lat|{ fuel tank center
+7511968: |(--) { fuel tank center long CG location if full tank arm is different from empty tank arm
+7512064: empty/full tank long|{ fuel tank center
+7512104: empty/full tank vert|{ fuel tank center
+7512424: Normal-Feeder-Aux-Trim
+7512448: moves
+7512456: https://youtu.be/v7poKggHqe8
+7512496: Make Up Default Stations { Just a guess if you don't feel like entering all the real stations. Be sure you have entered aircraft weight and at least general body and wing dimensions.
+7512680: default cargo fore
+7512704: default cargo aft
+7512736: -station max| { This is the maximum payload weight that goes in this station.
+7512816: lat station CG location|(--) { station center
+7512864: long station CG location|(--) { station center
+7512912: vert station CG location|(--) { station center
+7513424: PAX-Cargo-Installed
+7513448: https://youtu.be/AHYUnqUJHjQ
+7513480: Maneuver
+7513492: Vector
+7513504: |vectored-thrust equipped { Indicate here if the craft can vector its thrust for vertical take-offs and landings. Craft like the AV-8B Harrier and V-22 Osprey do this.
+7514032: |hide all props from the airstream at vectors at or above 90 degrees (to stow cruise props for gliding) { Motorgliders use this option to stow their props.
+7514192: |hide all props from the airstream at vectors of 0 degrees (to stow hover props for cruise) { VTOLS use this option to stow their props for cruise.
+7515584: tilt rate|(deg/sec) { This is how many degrees per second the thrust vector rotates.
+7515680: vector minimum and maximum angles that the nacelle (vector arm) tilts
+7515752: |(deg)
+7515760: vector minimum and maximum angles that the thrust vector itself tilts
+7515840: min ground vector|(deg) { This is the minimum vector allowable on the ground. 60 degrees for the V-22, for example.
+7515968: vector power | forward rotors { If you enter 0.5 here, then the forward rotors will come down with the square root of the vector, causing them to come down more slowly at the beginning of the cycle, as may be desired for VTOL aircradfr in some cases.
+7516224: vector power | aft rotors { If you enter 2.0 here, then the aft rotors will come down with the square of the vector, causing them to come down more quickly at the beginning of the cycle, as may be desired for VTOL aircradfr in some cases.
+7516464: differential collective with roll input|(when in vertical thrust vector, deg) { VTOLs like the Bell 609 will alter the collective pitch (lift) of the rotor on either side to roll the craft in hover. Enter the parameter for that here.
+7516704: differential collective with yaw input|(when in horizontal thrust vector, deg) { VTOLs like the Bell 609 will alter the collective pitch (lift) of the rotor on either side to yaw the craft in forward flight (!) Enter the parameter for that here.
+7516960: differential collective with pitch input|(when in vertical thrust vector, deg) { VTOLs like the X-19 have rotor towards front and towards the back of the craft... they can adjust their collective pitch in hover to pitch the aircraft.
+7517200: differential longitudinal cyclic with yaw input|(deg, when in vertical thrust vector) { VTOLs like the Bell 609 or V-22 will tilt the rotors back and forth in opposite directions to yaw the craft in hover. Enter the parameter for that here.
+7517456: differential lateral cyclic with yaw input|(deg, when in vertical thrust vector) { Helicopters like the CH-47 tilt the rotors left and right in opposite directions to yaw the craft in hover. Enter the parameter for that here.
+7517696: co-axial rotor differential collective with yaw|(deg, for co-axial helos)
+7517776: differential throttle with roll input|(when in any thrust vector) { This is how simple Quad-rotor drone
+=== Un-Labeled Station at 7745496 ===
+7740496: vvi_hit
+7740504: _load_alt_presel_on_alt_hit
+7740536: _autopilot_logic
+7740560: _custom_autopilot
+7740584: _otto_ah_source_type
+7740608: _otto_dg_source_type
+7740632: _go_to_pitch_mode_on_alt_arm
+7740664: _TOGA_discos_servos
+7740688: _ESP_stall_discrete
+7740712: _AP_overspeed_prot
+7740736: _alt_always_armed
+7740760: _ptch_but_adjusts_alt_hold
+7740792: _vvi_but_adjusts_pitch
+7740816: _fdir_needed_to_engage_servo
+7740848: _alt_hard_locked_on_cws
+7740872: _auto_psi_for_dir_change
+7740904: _auto_engage_BC_deg
+7740928: _single_axis_ap
+7740944: _auto_ptch_axis_defaults_free
+7740976: _auto_roll_axis_defaults_free
+7741008: _integrated_approach_navigation
+7741040: _vnav_descend_auto_arm
+7741064: _vor_mode_has_dead_reckon
+7741096: _hnav_loc_only
+7741112: _require_gps_capture
+7741136: _click_step_otto_vvi
+7741160: _click_step_otto_alt
+7741184: _click_step_radio_alt
+7741208: _ott_asi_thro_per_sec
+7741232: _ott_asi_sec_into_future
+7741264: _ott_asi_kts_off_for_full_def
+7741296: _ott_gls_sec_into_future
+7741328: _ott_phi_sec_into_future
+7741360: _ott_phi_deg_off_for_full_def
+7741392: _ott_phi_sec_to_tune
+7741416: _ott_roll_rate
+7741432: _ott_roll_response
+7741456: _deg_psi_per_deg_def
+7741480: _ott_the_sec_into_future
+7741512: _ott_the_deg_off_for_full_def
+7741544: _ott_the_sec_to_tune
+7741568: _ott_the_sec_to_trim
+7741592: _deg_the_per_deg_def
+7741616: _ott_the_deg_per_kt
+7741640: _ott_psi_sec_into_future
+7741672: _ott_psi_sec_to_tune
+7741696: _ott_psi_deg_off_for_full_def
+7741728: _ott_flare_begin
+7741752: _ott_flare_end
+7741768: _ott_atr_Kp
+7741784: _ott_atr_Ki
+7741800: _ott_atr_Kd
+7741816: _yaw_crd_Kp
+7741832: _yaw_crd_Ki
+7741848: _yaw_crd_Kd
+7741864: _hov_p_Kp
+7741880: _hov_p_Ki
+7741896: _hov_p_Kd
+7741912: _hov_r_Kp
+7741928: _hov_r_Ki
+7741944: _hov_r_Kd
+7741960: _hov_h_Kp
+7741976: _hov_h_Ki
+7741992: _hov_h_Kd
+7742008: _hov_c_Kp
+7742024: _hov_c_Ki
+7742040: _hov_c_Kd
+7742056: _custom_govnr
+7742072: _govnr_del
+7742088: _govnr_dot
+7742104: _spot_angle
+7742120: _spot_size
+7742136: _spot_psi
+7742152: _spot_the
+7742168: _spot1_3d_rgb
+7742184: _spot2_3d_rgb
+7742200: _spot3_3d_rgb
+7742216: _rgb_spot1
+7742232: _rgb_spot2
+7742248: _rgb_spot3
+7742264: _spot1_3d_xyz
+7742280: _spot2_3d_xyz
+7742296: _spot3_3d_xyz
+7742312: _rgb_lite_front
+7742328: _rgb_lite_side
+7742344: _frc_ptch_ias
+7742360: _frc_spring_ptch_lb
+7742384: _frc_damp_ptch_lb
+7742408: _frc_max_ptch_lb
+7742432: _frc_roll_ias
+7742448: _frc_spring_roll_lb
+7742472: _frc_damp_roll_lb
+7742496: _frc_max_roll_lb
+7742520: _frc_hdng_ias
+7742536: _frc_spring_hdng_lb
+7742560: _frc_damp_hdng_lb
+7742584: _frc_max_hdng_lb
+7742608: _frc_spring_brak_lb
+7742632: _frc_damp_brak_lb
+7742656: _frc_max_brak_lb
+7742680: _stickshaker
+7742696: _frc_stall_freq
+7742712: _frc_stall_lb
+7742728: _frc_stickshaker_freq
+7742752: _frc_stickshaker_lb
+7742776: _no_hydro_force_mult_flcons
+7742808: _no_hydro_force_mult_brakes
+7742840: _speedbrake_size
+7742864: _lock_with_elev_EQ
+7742888: _steerdeg_castor
+7742912: _roll_co
+7742928: _brake_co
+7742944: _truck_lat_sep
+7742960: _truck_lon_sep
+7742976: _wheel_tire_s1
+7742992: _wheel_tire_t1
+7743008: _wheel_tire_s2
+7743024: _wheel_tire_t2
+7743040: _wheel_s1
+7743056: _wheel_t1
+7743072: _wheel_s2
+7743088: _wheel_t2
+7743104: _tire_s1
+7743120: _tire_t1
+7743136: _tire_s2
+7743152: _tire_t2
+7743168: _water_rud_Z
+7743184: _water_rud_area
+7743200: _water_rud_maxdef
+7743224: _anchor_xyz_acf
+7743240: _water_scoop_dep_time
+7743264: _water_drop_dep_time
+7743288: _use_cus_gear_defs
+7743312: _use_cus_gear_damping
+7743336: _additonal_gear_flatplate
+7743368: _brake_max_stopping_KTGS
+7743400: _eagle_shock_to_tire_def_rat
+7743432: _gear_warn_below_kias
+7743456: _gear_warn_below_thro_pct
+7743488: _gear_warn_above_flap_rat
+7743520: _gear_exposed_when_retracted
+7743552: _brake_to_steer_power
+7743576: _average_mac_acf
+7743600: _manual_rad_gyr
+7743616: _m_empty
+7743632: _m_fuel_max_tot
+7743648: _m_jett
+7743656: _m_displaced
+7743672: _m_max
+7743680: _m_displaced_Y
+7743696: _m_fuel_xfer_start
+7743720: _m_fuel_xfer_stop
+7743744: _disp_rat
+7743760: _Jxx_unitmass
+7743776: _Jyy_unitmass
+7743792: _Jzz_unitmass
+7743808: _h_eqlbm
+7743824: _the_eqlbm
+7743840: _rad_alt_sens_xyz
+7743864: _rad_alt_offset
+7743880: _tat_probes
+7743896: _tat_probe_aspiration
+7743920: _pitot_probes
+7743936: _slung_len
+7743952: _jett_xyz
+7743968: _wate_xyz
+7743984: _jett_is_slung
+7744000: _jett_is_pipe
+7744016: _jett_is_water
+7744032: _jett_is_ret
+7744048: _wing_frac_fuel
+7744064: _wing_frac_mass
+7744080: _wing_mid_dihed_per_g
+7744104: _wing_damp_rat
+7744120: _ball_ang_acc_deg_ss
+7744144: _ball_ang_spd_deg_s
+7744168: _ball_ang_def_deg
+7744192: _paraf_max
+7744208: _chaff_max
+7744224: _flare_max
+7744240: _paraf_vvi
+7744256: _paraf_dur
+7744272: _jato_Y
+7744280: _jato_Z
+7744288: _jato_theta
+7744304: _jato_thrust
+7744320: _jato_dur
+7744336: _jato_sfc
+7744352: _snd_kias
+7744368: _snd_rpm_prp
+7744384: _snd_rpm_eng
+7744400: _snd_N1
+7744408: _gear_pumps
+7744424: _flap_pumps
+7744440: _gear_retract_protect
+7744464: _gear_can_ret_on_ground
+7744488: _gear_extend_protect
+7744512: _flap_extend_protect
+7744536: _flap_retract_protect
+7744560: _sweep_extend_protect
+7744584: _skid_EQ
+7744600: _gear_EQ
+7744616: _flap_EQ
+7744632: _slat_EQ
+7744648: _sbrk_EQ
+7744664: _vect_EQ
+7744680: _fly_like_a_helo
+7744704: _start_on_water
+7744720: _rwy_req_pave
+7744736: _apt_req_plane
+7744752: _min_rwy_len
+7744768: _cdi_auto_crs_gps0
+7744792: _cdi_auto_crs_gps1
+7744816: _gps_has_429_output0
+7744840: _gps_has_429_output1
+7744864: _ap_crs_src
+7744880: _esys_bus_bit_add
+7744904: _esys_amperage
+7744920: _ann_triggers_caution
+7744944: _ann_triggers_warning
+7744968: _ann_wav_file
+7744984: _wiper_ang1
+7745000: _wiper_ang2
+7745016: _wiper_max_cycles_second
+7745048: _smart_tow_len
+7745064: _smart_tow_rate
+7745080: _smart_tow_gamma
+7745104: _smart_tow_seek_dis
+7745128: _smart_tow_radius
+7745152: _smart_tow_mass
+7745168: _smart_tow_span
+7745184: _smart_tow_chord
+7745208: _smart_tow_str
+7745224: _chute_x
+7745240: _chute_y
+7745256: _chute_z
+7745272: _chute_s
+7745288: _chute_line_len
+7745304: _tank_rat
+7745320: _tank_rat_def
+7745336: _tank_name
+7745352: _tank_xyz
+7745368: _tank_xyz_full
+7745384: _tank_part_en
+7745400: _tank_psi
+7745416: _tank_role
+7745432: _fixed_name
+7745448: _fixed_role
+7745464: _fixed_max
+7745480: _fixed_ref
+7745496: Un-Labeled Station
+7745520: _cg_in_mac
+7745536: _bouncer_exists
+7745552: _bouncer_can_float
+7745576: _bouncer_rotor_acc
+7745600: _bouncer_spring_k
+7745624: _bouncer_damp_k
+7745640: _bouncer_pos_limit
+7745664: _spot_name_3d
+7745680: _tail_hook_x
+7745696: _tail_hook_y
+7745712: _tail_hook_z
+7745728: _tail_hook_ang_ret
+7745752: _tail_hook_ang_ext
+7745776: _tail_hook_len
+7745792: _no_default_engine_fx
+7745816: _no_default_gear_fx
+7745840: _no_default_wing_fx
+7745864: _no_default_wash_fx
+7745888: _no_default_gun_fx
+7745912: _no_default_jato_fx
+7745936: _no_default_water_fx
+7745960: _no_default_contact_fx
+7745984: _no_default_chocks
+7746008: _callsign
+7746024: _default_livery_name
+7746048: _part_descrip
+7746064: _gear
+7746072: _sbrk
+7746080: _slid
+7746088: _engn
+7746096: _prop
+7746104: _wing
+7746112: _part
+7746120: _blad
+7746128: _body
+7746136: _wpna
+7746144: _obja
+7746152: _cockpit_obj_flags
+7746176: _cockpit_obj_lit
+7746200: _cockpit.obj
+7746216: _cockpit_inn.obj
+7746240: _cockpit_out.obj
+7746260: _lite
+7746272: _lite_equip
+7746288: _starter_torque_rat
+7746312: _starter_max_rpm_rat
+7746336: k_count
+7746345: m54h
+7746379: 333
+7746409: MiA
+7746418: XC3
+7746432: veh_class::veh_post_scan_auto_sync #
+7746478: X@L
+7746498: XC3
+7747040: veh_class::veh_write_and_read #
+7747072: ACF
+7747080: PROPERTIES_BEGIN
+7747104: PROPERTIES_END
+7747120: PANEL_2D_BEGIN
+7747136: PANEL_2D_END
+7747152: PANEL_3D_BEGIN
+7747168: PANEL_3D_END
+7747184: C:\Users\Administrator\builds\eiafPmXpN\1\x-plane\design\source_code\engine\veh\read\veh_4_read_write_alert.cpp
+7747296: PROPERTIES_BEGIN
+7747320: PROPERTIES_END
+7747336: PANEL_2D_BEGIN
+7747352: PANEL_2D_END
+7747368: PANEL_3D_BEGIN
+7747384: PANEL_3D_END
+7747400: Unable to open weapon file '%s' - it may be corrupted.
+7747456: X-Plane was unable to load the object file "%s" that should be attached to this airplane. The file could be missing or unreadable.
+7747600: This aircraft has two interior cockpit objects; %d will be used and %d will be skipped.
+7747696: This aircraft has two exterior cockpit objects; %d will be used and %d will be skipped.
+7747792: lib/chocks/chock_large.obj
+7747824: lib/chocks/chock_medium.obj
+7747856: lib/chocks/chock_small.obj
+7747888: lib/chocks/chock_extra_small.obj
+7747936: I CAN READ AND WRITE THE FILE, but you must fix this before you can fly this aircraft properly in X-Plane! 
+7748048: Go to the Author window and choose which types of flights your aircraft will support.
+7748144: This will prevent the aircraft from ever being displayed at all in X-Plane.
+7748224: You indicated that your aircraft cannot be flown either by users or AI aircraft.
+7748320: You need to change this or the plane will over-stress just sitting there!
+7748400: You entered a Vne of zero!
+7748432: Please do not defy the immutable laws of physics!
+7748488: This defies the immutable laws of physics!
+7748536: You have entered an empty weight of zero!
+7748584: You have entered a maximum weight of zero!
+7748640: I know some planes cannot carry much, but this is out of control!
+7748720: You have selected an empty weight that is greater than the maximum weight for this airplane!
+7748816: Fuel temperature calculation will not work.
+7748864: We don't know where the MAC is.
+7748896: This airplane doesn't have any wing area in the wings 1 through 4.
+7748976: We won't get much reverse thrust when the maximum allowable throttle while in reverse is zero percent!
+7749088: But there is a problem: The max throttle available for reverse thrust, as configured in the Engines screen, is zero percent!
+7749216: This aircraft has reverse-thrust capability, as configured in Plane Maker's Engines screen.
+7749312: If you are trying to make a glider, enter a number of engines of zero.
+7749384: Fix this in the Engines screen in Plane Maker.
+7749440: Problem: The max throttle available, as configured in Plane Maker, is zero percent!
+7749536: This is not good. To fly a glider, enter a number of engines of ZERO.
+7749616: You requested a rocket engine in the ENGINES screen, but have entered an engine thrust of zero!
+7749712: This is not good. To fly a glider, enter a number of engines of ZERO. To fly a prop plane, enter that as the engine type.
+7749840: You requested a jet engine in the ENGINES screen, but have entered an engine thrust of zero!
+7749936: This is not good. To fly a glider, enter a number of engines of ZERO. To fly a jet, enter that as the engine type.
+7750064: You requested a reciprocating or turbine engine in the ENGINES screen, but have entered an engine power of zero!
+7750192: Enter a correct maximum manifold pressure in the ENGINES screen... probably 29.92 for normally-aspirated engines.
+7750320: It is not possible for a reciprocating engine to operate at full power with zero manifold pressure!
+7750432: You have entered a maximum manifold pressure in the ENGINES screen of 0!
+=== station max at 7512737 ===
+7507737: er tanks, if the fuel transfer pumps are on AUTO. Enter 0 for both value to just keep the feeders full.
+7508144: |-jett load is SLUNG { Use this to indicate if the jettisonable load is slung on a cable beneath the craft. This will be an extra challenge to fly, with the resulting torques pulling on the craft!
+7508352: |-jett load is PIPE { Use this to indicate if the jettisonable load is slung on a pipe beneath the craft. This will be an extra challenge to fly, with the resulting torques pulling on the craft!
+7508560: |-jett load is WATER { Use this to indicate if the jettisonable load is really water that can be scooped up by skimming a lake or ocean. Then fly over a forest fire and hit the 'r' key to release the water and put it out!
+7508784: |-jett load is FIRE RETARDANT
+7508816: long slung load / water scoop / water jettison attach|(--) { attach point
+7508896: lat slung load / water scoop / water jettison attach|(--) { attach point
+7508976: vert slung load / water scoop / water jettison attach|(--) { attach point
+7509056: long water or fire-retardant tank|(--) { carried water or fire retardant center of gravity
+7509152: lat water or fire-retardant tank|(--) { carried water or fire retardant center of gravity
+7509248: vert water or fire-retardant tank|(--) { carried water or fire retardant center of gravity
+7509984: slung load cable length|(--) { This is the slung load cable length.
+7510064: slung load pipe length|(--) { This is the slung load pipe length.
+7510624: radius of gyration in pitch|(--)
+7510664: radius of gyration in yaw|(--)
+7510696: radius of gyration in roll|(--)
+7510736: weight-shift each direction lateral|(--) { This is how much you shift left and right from center, in feet. This is the distance you can move the weight from center. Useful for Hang-Gliders.
+7510928: weight-shift each direction longitudinal|(--) { This is how much you shift fore and aft from center, in feet. This is the distance you can move the weight from center. Useful for Hang-Gliders.
+7511136: |displacement adjust ratio { This is the fraction of the total displaced weight that the buoyancy of the craft can scale across. For example, if the buoyancy control can scale from 80% to 120% of the value entered at left, then enter 0.20 here.
+7511384: vertical center of displaced air|(--) { center of buoyancy
+7511448: https://youtu.be/3KyCSdWaX1o
+7511488:  ratio | { This is the fraction of the total fuel that goes in this tank.
+7511568: -tank #
+7511584: -default ratio | { This is the tank fill ratio when the aircraft is loaded, where 0.0 is empty, 1.0 is full.
+7511696: fuel pump pressure|(psi) { Set different fuel pressures on different tanks, if you want. If you do enter different fuel pressures, then the higher-pressure tanks will empty FIRST, if they are available through the fuel selector.
+7511928: empty/full tank lat|{ fuel tank center
+7511968: |(--) { fuel tank center long CG location if full tank arm is different from empty tank arm
+7512064: empty/full tank long|{ fuel tank center
+7512104: empty/full tank vert|{ fuel tank center
+7512424: Normal-Feeder-Aux-Trim
+7512448: moves
+7512456: https://youtu.be/v7poKggHqe8
+7512496: Make Up Default Stations { Just a guess if you don't feel like entering all the real stations. Be sure you have entered aircraft weight and at least general body and wing dimensions.
+7512680: default cargo fore
+7512704: default cargo aft
+7512736: -station max| { This is the maximum payload weight that goes in this station.
+7512816: lat station CG location|(--) { station center
+7512864: long station CG location|(--) { station center
+7512912: vert station CG location|(--) { station center
+7513424: PAX-Cargo-Installed
+7513448: https://youtu.be/AHYUnqUJHjQ
+7513480: Maneuver
+7513492: Vector
+7513504: |vectored-thrust equipped { Indicate here if the craft can vector its thrust for vertical take-offs and landings. Craft like the AV-8B Harrier and V-22 Osprey do this.
+7514032: |hide all props from the airstream at vectors at or above 90 degrees (to stow cruise props for gliding) { Motorgliders use this option to stow their props.
+7514192: |hide all props from the airstream at vectors of 0 degrees (to stow hover props for cruise) { VTOLS use this option to stow their props for cruise.
+7515584: tilt rate|(deg/sec) { This is how many degrees per second the thrust vector rotates.
+7515680: vector minimum and maximum angles that the nacelle (vector arm) tilts
+7515752: |(deg)
+7515760: vector minimum and maximum angles that the thrust vector itself tilts
+7515840: min ground vector|(deg) { This is the minimum vector allowable on the ground. 60 degrees for the V-22, for example.
+7515968: vector power | forward rotors { If you enter 0.5 here, then the forward rotors will come down with the square root of the vector, causing them to come down more slowly at the beginning of the cycle, as may be desired for VTOL aircradfr in some cases.
+7516224: vector power | aft rotors { If you enter 2.0 here, then the aft rotors will come down with the square of the vector, causing them to come down more quickly at the beginning of the cycle, as may be desired for VTOL aircradfr in some cases.
+7516464: differential collective with roll input|(when in vertical thrust vector, deg) { VTOLs like the Bell 609 will alter the collective pitch (lift) of the rotor on either side to roll the craft in hover. Enter the parameter for that here.
+7516704: differential collective with yaw input|(when in horizontal thrust vector, deg) { VTOLs like the Bell 609 will alter the collective pitch (lift) of the rotor on either side to yaw the craft in forward flight (!) Enter the parameter for that here.
+7516960: differential collective with pitch input|(when in vertical thrust vector, deg) { VTOLs like the X-19 have rotor towards front and towards the back of the craft... they can adjust their collective pitch in hover to pitch the aircraft.
+7517200: differential longitudinal cyclic with yaw input|(deg, when in vertical thrust vector) { VTOLs like the Bell 609 or V-22 will tilt the rotors back and forth in opposite directions to yaw the craft in hover. Enter the parameter for that here.
+7517456: differential lateral cyclic with yaw input|(deg, when in vertical thrust vector) { Helicopters like the CH-47 tilt the rotors left and right in opposite directions to yaw the craft in hover. Enter the parameter for that here.
+7517696: co-axial rotor differential collective with yaw|(deg

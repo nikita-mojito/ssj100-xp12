@@ -1,0 +1,305 @@
+defineProperty("frame_time", globalPropertyf("frame_time")) -- frame time
+defineProperty("apu_status", globalPropertyf("sim/cockpit2/electrical/APU_running"))
+defineProperty("gpu", globalPropertyf("elec/gpu1"))
+defineProperty("gpu2", globalPropertyf("elec/gpu2"))
+defineProperty("GPU", globalPropertyf("sim/cockpit/electrical/gpu_on"))
+defineProperty("batt", globalPropertyf("sim/cockpit/electrical/battery_on"))
+defineProperty("ENGNL", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[0]"))
+defineProperty("ENGNR", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[1]"))
+defineProperty("ENGNA", globalPropertyf("sim/cockpit2/electrical/APU_N1_percent"))
+ENGN={ENGNL, ENGNR, ENGNA}
+
+defineProperty("power", globalPropertyf("power"))
+defineProperty("load0", globalPropertyf("elec/load"))
+defineProperty("load1", globalPropertyf("elec/lighting/load"))
+defineProperty("load2", globalPropertyf("elec/aircond/load"))
+defineProperty("load3", globalPropertyf("elec/AP/load"))
+defineProperty("load4", globalPropertyf("elec/apu/load"))
+defineProperty("load5", globalPropertyf("elec/fuel/load"))
+defineProperty("load6", globalPropertyf("elec/hyd/load"))
+local load={load2, load3, load4, load5, load6}
+
+defineProperty("AClV", globalPropertyf("elec/AClV"))
+defineProperty("ACrV", globalPropertyf("elec/ACrV"))
+defineProperty("DClV", globalPropertyf("elec/DClV"))
+defineProperty("DCrV", globalPropertyf("elec/DCrV"))
+
+
+defineProperty("AClA", globalPropertyf("elec/AClA"))
+defineProperty("ACrA", globalPropertyf("elec/ACrA"))
+defineProperty("DClA", globalPropertyf("elec/DClA"))
+defineProperty("DCrA", globalPropertyf("elec/DCrA"))
+
+defineProperty("apuS", globalPropertyf("apu/start"))
+defineProperty("bapuS", globalPropertyf("but/apu/start"))
+defineProperty("apuW", globalPropertyf("apu/sw"))
+defineProperty("p2", globalPropertyf("sim/cockpit2/fuel/fuel_tank_pump_on[2]"))
+defineProperty("R1", globalPropertyf("fuel/butR1"))
+defineProperty("L1", globalPropertyf("fuel/butL1"))
+defineProperty("apu_switch", globalPropertyf("sim/cockpit/engine/APU_switch"))
+defineProperty("ext2", globalPropertyf("sim/cockpit2/engine/actuators/fire_extinguisher_on[2]"))
+
+defineProperty("bat1",globalPropertyf("elec/bat1"))
+defineProperty("bat2",globalPropertyf("elec/bat2"))
+defineProperty("bat3",globalPropertyf("elec/bat3"))
+defineProperty("bat4",globalPropertyf("elec/bat4"))
+defineProperty("genL",globalPropertyf("elec/genL"))
+defineProperty("genR",globalPropertyf("elec/genR"))
+defineProperty("genA",globalPropertyf("elec/genA"))
+defineProperty("galley",globalPropertyf("elec/galley"))
+defineProperty("ext",globalPropertyf("elec/ext"))
+defineProperty("disc1",globalPropertyf("elec/disc1"))
+defineProperty("disc2",globalPropertyf("elec/disc2"))
+defineProperty("disc3",globalPropertyf("elec/disc3"))
+local bat={bat1, bat2, bat3, bat4}
+local gen={genL, genR, genA}
+local genDisc={disc1, disc2, disc3}
+
+defineProperty("B1",globalPropertyf("sim/cockpit2/electrical/battery_on[0]"))
+defineProperty("B2",globalPropertyf("sim/cockpit2/electrical/battery_on[1]"))
+defineProperty("B3",globalPropertyf("sim/cockpit2/electrical/battery_on[2]"))
+defineProperty("B4",globalPropertyf("sim/cockpit2/electrical/battery_on[3]"))
+local B={B1, B2, B3, B4}
+
+defineProperty("avionics", globalPropertyf("sim/cockpit2/switches/avionics_power_on"))
+defineProperty("tie", globalPropertyf("sim/cockpit2/electrical/cross_tie"))
+
+defineProperty("biv1", globalPropertyf("elec/bat1v"))
+defineProperty("biv2", globalPropertyf("elec/bat2v"))
+defineProperty("biv3", globalPropertyf("elec/bat3v"))
+defineProperty("biv4", globalPropertyf("elec/bat4v"))
+local BV={biv1, biv2, biv3, biv4}
+
+defineProperty("ba1", globalPropertyf("elec/bat1load"))
+defineProperty("ba2", globalPropertyf("elec/bat2load"))
+defineProperty("ba3", globalPropertyf("elec/bat3load"))
+defineProperty("ba4", globalPropertyf("elec/bat4load"))
+local BA={ba1, ba2, ba3, ba4}
+
+defineProperty("bc1", globalPropertyf("elec/batcap1"))
+defineProperty("bc2", globalPropertyf("elec/batcap2"))
+defineProperty("bc3", globalPropertyf("elec/batcap3"))
+defineProperty("bc4", globalPropertyf("elec/batcap4"))
+
+local BC={bc1, bc2, bc3, bc4}
+
+defineProperty("BL0", globalPropertyf("sim/cockpit2/electrical/bus_load_amps[0]"))
+defineProperty("BL1", globalPropertyf("sim/cockpit2/electrical/bus_load_amps[1]"))
+local BL={BL0, BL1}
+
+defineProperty("fail1", globalPropertyf("sim/operation/failures/rel_esys"))
+defineProperty("fail2", globalPropertyf("sim/operation/failures/rel_esys2"))
+
+defineProperty("GA", globalPropertyf("sim/cockpit/electrical/generator_apu_on"))
+defineProperty("GL", globalPropertyf("sim/cockpit/electrical/generator_on[0]"))
+defineProperty("GR", globalPropertyf("sim/cockpit/electrical/generator_on[1]"))
+local generators={GL, GR, GA}
+
+defineProperty("failL", globalPropertyf("elec/genfailL"))
+defineProperty("failR", globalPropertyf("elec/genfailR"))
+defineProperty("failA", globalPropertyf("elec/genfailA"))
+local genfail={failL, failR, failA}
+
+defineProperty("rfailL", globalPropertyf("sim/operation/failures/rel_genera0"))
+defineProperty("rfailR", globalPropertyf("sim/operation/failures/rel_genera1"))
+defineProperty("rfailA", globalPropertyf("sim/operation/failures/rel_genera2"))
+local rfail={rfailL, rfailR, rfailA}
+
+defineProperty("genlV", globalPropertyf("elec/genlV"))
+defineProperty("genrV", globalPropertyf("elec/genrV"))
+defineProperty("genaV", globalPropertyf("elec/genaV"))
+local genV={genlV, genrV, genaV}
+
+defineProperty("genlP", globalPropertyf("elec/genlP"))
+defineProperty("genrP", globalPropertyf("elec/genrP"))
+defineProperty("genaP", globalPropertyf("elec/genaP"))
+local genPer={genlP, genrP, genaP}
+
+defineProperty("genlF", globalPropertyf("elec/genlF"))
+defineProperty("genrF", globalPropertyf("elec/genrF"))
+defineProperty("genaF", globalPropertyf("elec/genaF"))
+local genHz={genlF, genrF, genaF}
+
+defineProperty("voltmeter", globalPropertyf("misc/voltmeter"))
+defineProperty("volt", globalPropertyf("misc/volt"))
+
+defineProperty("genE", globalPropertyf("elec/genE"))
+defineProperty("geneV", globalPropertyf("elec/geneV"))
+defineProperty("geneP", globalPropertyf("elec/geneP"))
+
+defineProperty("inverter", globalPropertyf("sim/cockpit2/electrical/inverter_on[0]"))
+
+
+
+defineProperty("dsp1", globalPropertyf("DSP1"))
+defineProperty("dsp2", globalPropertyf("DSP2"))
+defineProperty("dsp3", globalPropertyf("DSP3"))
+defineProperty("dsp4", globalPropertyf("DSP4"))
+defineProperty("dsp5", globalPropertyf("DSP5"))
+defineProperty("dsp6", globalPropertyf("DSP6"))
+defineProperty("lock3", globalPropertyf("prep/lock3"))
+
+local inverterStartupInitialized=false
+function update()
+	if not inverterStartupInitialized then
+		inverterStartupInitialized=true
+		set(inverter, 1)
+	end
+	local gennON=0
+	local FT=get(frame_time)
+	local a=get(apu_status)
+	local g=get(gpu)
+
+	if get(ENGN[1])<1 and get(ENGN[2])<1 and a==0 and get(B[1])+get(B[2])+get(B[3])+get(B[4])==0 then set(power, 0)
+	else set(power, 1)
+	end
+
+	if get(ext)==0 then set(gpu, 0) end
+	set(GPU, get(gpu))
+
+
+	--- APU
+	if get(apuW)==0 or get(R1)==0 or get(L1)==0 or get(p2)==0 or get(lock3)==1 then
+	set(apu_switch, 0) set(bapuS, 0)
+	else set(apu_switch, math.max(get(apuS)+1, 1))
+	end
+
+	if get(ext2)==1 then set(apu_switch, 0)  set(bapuS, 0) end
+
+
+	-- Batteries
+
+	for i=1,4 do
+		if get(BC[i])>0.5 then set(B[i], 1-get(bat[i]))
+		else set(B[i], 0) set(BC[i], 0) end
+	end
+	if get(B[3])+get(B[4])>0 then set(tie, 1) end
+
+	local TL=0
+	local ac=0
+	local dc=0
+	for i=1,5 do TL=TL+get(load[i]) end
+	set(load0, TL+get(BL[1])+get(BL[2])+(1-get(galley))*37)
+
+	--- Bus load in Watt
+	ac=get(load0)*27 --- AC load Watt
+	dc=get(load1)*27--- DC load Watt
+
+
+	--- Generation
+
+	if get(power)==1 then
+		for i=1,2 do
+			if get(rfail[i])==0 and get(ENGN[i])>30 then set(generators[i], 1-get(gen[i])) else set(generators[i], 0) end
+			if get(rfail[i])==6 or (get(ENGN[i])<30 and get(gen[i])==0) then set(genfail[i], 1) else set(genfail[i], 0) end
+		end
+		if get(rfail[3])==0 and get(ENGN[3])>30 then set(generators[3], get(gen[3])) else set(generators[3], 0) end
+		if get(rfail[3])==6 or (get(ENGN[3])<30 and get(gen[3])==1) then set(genfail[3], 1) else set(genfail[3], 0) end
+
+		gennON=get(generators[1])+get(generators[2])+get(generators[3])
+		for i=1,3 do
+			if get(generators[i])==1 then
+				set(genV[i], 120*(1-2.73^(-0.15*get(ENGN[i]))))
+				set(genPer[i], ((ac+dc)/gennON)/400)
+				set(genHz[i], 400*(1-2.73^(-0.15*get(ENGN[i]))))
+			else set(genV[i], 0) set(genHz[i], 0) 	set(genPer[i], 0)
+			end
+		end
+	end
+
+	-- Emergiency generator
+	if get(rfail[1])==6 and get(rfail[2])==6 and get(generators[3])==0 and get(disc2)==0 and get(ENGN[1])>30 then
+		set(genE, 1)
+		set(geneP, (ac+dc)/200)
+		set(geneV, 120*(1-2.73^(-0.15*get(ENGN[1]))))
+	else set(genE, 0) set(geneP, 0) set(geneV, 0)
+	end
+
+
+	local genON=math.min(gennON,1)
+	--- Battery load in Watt
+	local BloadWt={0, 0, 0, 0}
+	local numbat=0
+	for i=1,4 do numbat=numbat+get(B[i]) end
+	for i=1,4 do if get(B[i])==1 then BloadWt[i]=(ac+dc)/numbat end end
+
+	--- Battery voltage
+	for i=1,4 do if get(B[i])==1 then set(BV[i], 27*(1-2.73^(-0.4*get(BC[i])))) else set(BV[i], 0) end end
+
+	--- Battery amperage
+	if genON+get(genE)+get(gpu)==0 then
+		for i=1,4 do if get(B[i])==1 then set(BA[i], -BloadWt[i]/get(BV[i])) else set(BA[i], 0) end end
+
+		--- Battery capacity (minus)
+		for i=1,4 do set(BC[i], math.min(get(BC[i])+(get(BA[i])+2*get(genE)*get(ENGN[1]))*FT/3600, 35)) end
+	else
+		for i=1,4 do if get(B[i])==1 then set(BA[i], BloadWt[i]/get(BV[i])) else set(BA[i], 0) end end
+		--- Battery capacity (minus)
+		for i=1,4 do set(BC[i], math.min(get(BC[i])+(-get(BA[i])+2*get(genE)*get(ENGN[1])+200*gennON+150*get(gpu))*FT/3600, 35)) end
+	end
+
+
+
+	--- Bus voltage
+	if get(B[3])+get(B[4])==0 then
+		set(AClV, 120/27*(get(BV[1])+get(BV[2]))/(get(B[1])+get(B[2])))
+		set(ACrV, 0)
+		set(DClV, (get(BV[1])+get(BV[2]))/(get(B[1])+get(B[2])))
+		set(DCrV, 0)
+	else
+		set(AClV, 120/27*(get(BV[1])+get(BV[2]))/(get(B[1])+get(B[2])))
+		set(ACrV, 120/27*(get(BV[3])+get(BV[4]))/(get(B[3])+get(B[4])))
+		set(DClV, (get(BV[1])+get(BV[2]))/(get(B[1])+get(B[2])))
+		set(DCrV, (get(BV[3])+get(BV[4]))/(get(B[3])+get(B[4])))
+	end
+
+	-- Bus amperage
+	if get(B[3])+get(B[4])==0 then
+		set(AClA, ac/get(AClV))
+		set(ACrA, 0)
+		set(DClA, dc/get(DClV))
+		set(DCrA, 0)
+	else
+		set(AClA, ac/(get(AClV)+get(ACrV)))
+		set(ACrA, ac/(get(AClV)+get(ACrV)))
+		set(DClA, dc/(get(DClV)+get(DCrV)))
+		set(DCrA, dc/(get(DClV)+get(DCrV)))
+	end
+
+	-- Failures
+
+	if get(BC[1])+get(BC[2])<0.1 then set(fail1, 6) else set(fail1, 0) end
+	if get(BC[3])+get(BC[4])<0.1 then set(fail2, 6) else set(fail2, 0)end
+
+	-- Voltmeter
+
+	local V=get(voltmeter)
+	for i=1,4 do if V==i then set(volt, get(BV[i])) end end
+
+
+	--set(dsp1, dc/27)
+	--set(dsp2, get(BC[1]))
+	--set(dsp3, get(load3))
+	--set(dsp4, get(load4))
+	--set(dsp5, get(load5))
+	--set(dsp6, get(load6))
+
+
+	--if
+	--get(GPU)==1 or get(GA)==1 then set(bc1, 35) set(bc2, 35)  set(bc3, 35)  set(bc4, 35)
+	--end
+
+	set(bc1, 35) set(bc2, 35)  set(bc3, 35)  set(bc4, 35)
+
+	if get(gpu)==1 then
+	gpu2=1
+	end
+
+
+
+
+
+
+
+
+end

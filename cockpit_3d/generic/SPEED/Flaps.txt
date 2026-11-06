@@ -1,0 +1,7 @@
+sim/cockpit2/controls/flap_ratio 1/>0.25
+sim/cockpit2/controls/flap_ratio 2/>0.50
+sim/cockpit2/controls/flap_ratio 3/>0.75
+sim/cockpit2/controls/flap_ratio FULL/=1
+
+
+sim/flightmodel/weight/m_total

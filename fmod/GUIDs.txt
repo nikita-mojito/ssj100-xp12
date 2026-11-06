@@ -1,0 +1,53 @@
+{a78bfdac-cb71-40ff-9e17-c94ae50566af} event:/OUT_engines/Engine (2) (2)
+{1774078b-cd96-4e01-a293-2787c953fa14} event:/OUT_engines/Engine (3) (2)
+{1cad4774-89e8-452a-9969-a6e377748be0} event:/OUT_engines/Engine (2) (2)N2
+{f9af94a5-07cd-4efe-a6e7-b30b203f9a58} event:/OUT_engines/Engine (3) (2)N2
+{aa30994e-fca3-4c05-8d82-9f92757008a9} event:/OUT_engines/APU
+{bb34bf83-1f46-4675-ac91-eede583fdcc6} event:/Air
+{98e65577-e291-4e9c-94e2-80ad61879680} event:/ALT
+{c5199418-58b8-427d-b955-b8048eb8ddac} event:/BT
+{fe2905e2-ed17-412f-98d5-0b0e880b064d} event:/Button
+{681d6154-082b-4828-af57-ba4dee40a0a1} event:/CVR
+{e1ac3ec0-126d-4457-8e9d-1e7b6c654747} event:/CVR2
+{0273c0ec-6467-452d-9ad5-8319021e585f} event:/ECAM
+{afd493a3-63a6-447e-984d-7d24d006dc56} event:/Elec
+{597a5723-eed0-4c81-b057-2d69d96d7edd} event:/Engine (2)
+{4c84f453-49aa-4a3a-a8f0-dd441ba5d311} event:/Engine (3)
+{48f0aaaf-ccb5-4c78-a31b-ca2f1e70b28a} event:/Flaps
+{924def40-65f1-4bc5-a477-69752e3d88c1} event:/Flaps01
+{8d51f69c-2979-4286-965a-0283e550749d} event:/Flaps12
+{f10a7f0d-9737-4ca9-9c56-36d3e56f37ca} event:/Flaps23
+{84f4bbce-ce8c-437c-b795-394f236a8eda} event:/Flaps34
+{20d1f711-503f-431e-a912-374eded07617} event:/Gal
+{a330db69-6650-474d-b707-f967f9bfe195} event:/Gal2
+{de2079c5-6979-4483-854b-7db9241a301a} event:/Gal3
+{1ed193fe-bf80-40e2-a4e5-4c387c37ac3f} event:/Gear
+{9a6b649c-fb25-4173-908e-5f9ed61cfd33} event:/HDG
+{f6a0fdfa-ef43-49bb-8faa-2823ce47533c} event:/K1
+{378c5012-189a-4be4-8144-fcf99b8292fb} event:/K2
+{c2a38619-721e-4272-8c8d-d5c644cc11a4} event:/K3
+{d7c26b87-1e79-4da3-9679-23081e86dd3b} event:/KK
+{c1ed3acb-f4ff-452f-86b1-4f3b9440a91b} event:/MAP
+{097e0229-80d6-434d-8c57-43a8ab5a6836} event:/NWS
+{7ca8de56-5738-48d8-a90e-818a9ca8c97b} event:/PB
+{56358a8f-f2a6-46de-9f65-973be6311a3d} event:/RUD
+{90849b30-4f3f-4d3f-8088-792f97e49b82} event:/SPD
+{88269957-8512-4342-ac93-a79efc835ae0} event:/START
+{e72040ca-ce6d-4263-9d79-7a739bcf3838} event:/T1
+{e0709dd6-cfc6-4c65-a9ae-751152915a08} event:/T2
+{44f11d8d-d296-4211-9ac7-df15c5f4038d} event:/T3
+{db5fcd07-ed42-4bf3-bcc0-9f7296c34938} event:/T4
+{a840a3b4-dca6-464b-8d38-cc2963a0697f} event:/TM
+{9caa4200-0ff5-4560-b061-fb9786070edc} event:/IGN
+{9f08114d-36ec-44cc-b8bf-b2babda09f9e} bus:/
+{7f7c05a4-e05a-4d44-94fe-d4691147a9b7} bus:/Master
+{e3492bec-f854-4fbb-b2bc-23586269032e} bus:/Master/Copilot
+{a5a85a81-afd5-4425-9dc2-6e50f7776e6a} bus:/Master/Exterior Processed
+{06db5351-0b2f-4648-b97a-a33b40a00e11} bus:/Master/Exterior Processed/Aircraft
+{b6c156f1-9861-405c-a622-92b2ab8010a7} bus:/Master/Exterior Processed/Environment
+{8dbbc9d7-a954-4ed0-b1f1-f8111b03cbd1} bus:/Master/Exterior Unprocessed
+{751f5066-4651-4afb-a410-4cb9db0894c9} bus:/Master/Interior
+{d8526059-b27c-4eae-9b14-a1ee1cb3dfa1} bus:/Master/Radios
+{77575f3b-b9cd-4bff-9056-637cff744a14} bus:/Master/UI
+{e2603a25-1eb6-4073-afb9-0c6163eef87d} snapshot:/in_cockpit
+{ebce9119-2565-4fd9-92c6-f2a7fbe54631} bank:/Master Bank

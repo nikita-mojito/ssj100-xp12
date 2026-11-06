@@ -1,0 +1,74 @@
+I
+800
+OBJ
+
+TEXTURE 
+POINT_COUNTS 0 0 0 0
+ANIM_begin
+ANIM_trans 0.000000 0.000000 0.000000 0.020000 -0.020000 0.000000 0.000000 1.000000 sim/aircraft/parts/acf_gear_deploy[0]
+ANIM_end
+ANIM_begin
+ANIM_trans 0.000000 0.000000 0.000000 -0.020000 -0.019900 -0.001999 0.000000 1.000000 sim/aircraft/parts/acf_gear_deploy[0]
+ANIM_end
+ANIM_begin
+ANIM_hide 1.000000 1.000000 3d/rem1
+ANIM_begin
+ANIM_begin
+ANIM_begin
+ANIM_hide 1.000000 1.000000 blades/hide1
+ANIM_end
+ANIM_end
+ANIM_end
+ANIM_begin
+ANIM_end
+ANIM_end
+ANIM_begin
+ANIM_hide 1.000000 1.000000 3d/rem0
+ANIM_begin
+ANIM_begin
+ANIM_begin
+ANIM_trans 0.000000 0.000000 0.000000 0.000000 0.200000 0.000000 0.000000 1.000000 anim/deflection0
+ANIM_end
+ANIM_end
+ANIM_end
+ANIM_end
+ANIM_begin
+ANIM_hide 1.000000 1.000000 3d/rem1
+ANIM_begin
+ANIM_trans 1.222500 -1.388100 2.607700 1.222500 -1.388100 2.607700 0.000000 0.000000 none
+ANIM_rotate_begin 0.000000 0.000000 -1.000000 sim/flightmodel2/wing/wing_tip_deflection_deg[0]
+ANIM_rotate_key 0.000000 1.000000
+ANIM_rotate_end
+ANIM_trans -1.222500 1.388100 -2.607700 -1.222500 1.388100 -2.607700 0.000000 0.000000 none
+ANIM_trans 1.222500 -1.388100 2.607700 1.222500 -1.388100 2.607700 0.000000 0.000000 none
+ANIM_rotate_begin 0.000000 0.000000 -1.000000 sim/flightmodel2/wing/wing_tip_deflection_deg[0]
+ANIM_rotate_key -8.000000 1.500000
+ANIM_rotate_key -4.000000 1.500000
+ANIM_rotate_key -2.000000 0.000000
+ANIM_rotate_key 0.000000 -1.500000
+ANIM_rotate_key 3.000000 -2.000000
+ANIM_rotate_key 8.000000 -2.000000
+ANIM_rotate_end
+ANIM_trans -1.222500 1.388100 -2.607700 -1.222500 1.388100 -2.607700 0.000000 0.000000 none
+ANIM_end
+ANIM_begin
+ANIM_trans -1.222600 -1.388100 2.607700 -1.222600 -1.388100 2.607700 0.000000 0.000000 none
+ANIM_rotate_begin 0.000000 0.000000 1.000000 sim/flightmodel2/wing/wing_tip_deflection_deg[0]
+ANIM_rotate_key -8.000000 1.500000
+ANIM_rotate_key -4.000000 1.500000
+ANIM_rotate_key -2.000000 0.000000
+ANIM_rotate_key 0.000000 -1.500000
+ANIM_rotate_key 3.000000 -2.000000
+ANIM_rotate_key 8.000000 -2.000000
+ANIM_rotate_end
+ANIM_trans 1.222600 1.388100 -2.607700 1.222600 1.388100 -2.607700 0.000000 0.000000 none
+ANIM_trans -1.222600 -1.388100 2.607700 -1.222600 -1.388100 2.607700 0.000000 0.000000 none
+ANIM_rotate_begin 0.000000 0.000000 1.000000 sim/flightmodel2/wing/wing_tip_deflection_deg[0]
+ANIM_rotate_key 0.000000 1.000000
+ANIM_rotate_end
+ANIM_trans 1.222600 1.388100 -2.607700 1.222600 1.388100 -2.607700 0.000000 0.000000 none
+ANIM_end
+ANIM_end
+ANIM_begin
+ANIM_hide 1.000000 1.000000 3d/rem0
+ANIM_end

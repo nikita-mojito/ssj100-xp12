@@ -1,0 +1,9 @@
+{
+    "panel": {
+        "left":     1300,
+        "bottom":   900,
+        "width":    700,
+        "height":   700,
+        "enabled": true
+    }
+}

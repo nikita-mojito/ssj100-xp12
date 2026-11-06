@@ -1,0 +1,319 @@
+Exception C0000005 at 0000000000000000, RIP 0000000000000000
+
+SymInit: Symbol-SearchPath: '.;D:\Steam\steamapps\common\X-Plane 11', symOptions: 534, UserName: 'User'
+OS-Version: 6.2.9200 () 0x100-0x1
+D:\Steam\steamapps\common\X-Plane 11\X-Plane.exe:X-Plane.exe (00007FF612E30000), size: 61718528 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\X-Plane.exe', fileVersion: 11.0.52.0
+C:\WINDOWS\SYSTEM32\ntdll.dll:ntdll.dll (00007FFC278B0000), size: 2056192 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\ntdll.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\KERNEL32.DLL:KERNEL32.DLL (00007FFC27120000), size: 774144 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\KERNEL32.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\KERNELBASE.dll:KERNELBASE.dll (00007FFC25130000), size: 2916352 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\KERNELBASE.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\apphelp.dll:apphelp.dll (00007FFC22920000), size: 589824 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\apphelp.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\AcGenral.DLL:AcGenral.DLL (00007FFC0DA10000), size: 393216 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\AcGenral.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\msvcrt.dll:msvcrt.dll (00007FFC267B0000), size: 647168 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\msvcrt.dll', fileVersion: 7.0.19041.546
+C:\WINDOWS\System32\sechost.dll:sechost.dll (00007FFC25D90000), size: 634880 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\sechost.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\RPCRT4.dll:RPCRT4.dll (00007FFC27650000), size: 1196032 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\RPCRT4.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\SHLWAPI.dll:SHLWAPI.dll (00007FFC26570000), size: 348160 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\SHLWAPI.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\USER32.dll:USER32.dll (00007FFC27330000), size: 1703936 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\USER32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\win32u.dll:win32u.dll (00007FFC258F0000), size: 139264 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\win32u.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\System32\GDI32.dll:GDI32.dll (00007FFC26540000), size: 172032 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\GDI32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\gdi32full.dll:gdi32full.dll (00007FFC25460000), size: 1085440 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\gdi32full.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\System32\msvcp_win.dll:msvcp_win.dll (00007FFC255A0000), size: 643072 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\msvcp_win.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\ucrtbase.dll:ucrtbase.dll (00007FFC257F0000), size: 1048576 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\ucrtbase.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\ole32.dll:ole32.dll (00007FFC265D0000), size: 1220608 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\ole32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\combase.dll:combase.dll (00007FFC26180000), size: 3493888 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\combase.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\System32\SHELL32.dll:SHELL32.dll (00007FFC26900000), size: 7602176 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\SHELL32.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\System32\ADVAPI32.dll:ADVAPI32.dll (00007FFC26850000), size: 696320 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\ADVAPI32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\USERENV.dll:USERENV.dll (00007FFC24EB0000), size: 188416 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\USERENV.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\MPR.dll:MPR.dll (00007FFC0BEE0000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\MPR.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\SspiCli.dll:SspiCli.dll (00007FFC24EE0000), size: 245760 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\SspiCli.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\IMM32.DLL:IMM32.DLL (00007FFC25E30000), size: 196608 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\IMM32.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\SETUPAPI.dll:SETUPAPI.dll (00007FFC25920000), size: 4616192 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\SETUPAPI.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\cfgmgr32.dll:cfgmgr32.dll (00007FFC257A0000), size: 319488 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\cfgmgr32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\OPENGL32.dll:OPENGL32.dll (00007FFBF7F40000), size: 1200128 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\OPENGL32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\GLU32.dll:GLU32.dll (00007FFC0C670000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\GLU32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL:IPHLPAPI.DLL (00007FFC24490000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\IPHLPAPI.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\bcrypt.dll:bcrypt.dll (00007FFC25570000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\bcrypt.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\WS2_32.dll:WS2_32.dll (00007FFC27050000), size: 438272 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\WS2_32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\dxgi.dll:dxgi.dll (00007FFC23950000), size: 995328 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dxgi.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\WLDAP32.dll:WLDAP32.dll (00007FFC270C0000), size: 352256 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\WLDAP32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\HID.DLL:HID.DLL (00007FFC23910000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\HID.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\Normaliz.dll:Normaliz.dll (00007FFC271E0000), size: 32768 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\Normaliz.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\COMDLG32.dll:COMDLG32.dll (00007FFC25E60000), size: 892928 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\COMDLG32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\shcore.dll:shcore.dll (00007FFC271F0000), size: 712704 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\shcore.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\steam_api64.dll:steam_api64.dll (0000000075E80000), size: 262144 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\steam_api64.dll', fileVersion: 3.75.32.7
+C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.19041.488_none_4238de57f6b64d28\COMCTL32.dll:COMCTL32.dll (00007FFC03AF0000), size: 720896 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_5.82.19041.488_none_4238de57f6b64d28\COMCTL32.dll', fileVersion: 5.82.19041.488
+D:\Steam\gameoverlayrenderer64.dll:gameoverlayrenderer64.dll (00007FFBF6C40000), size: 2007040 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\gameoverlayrenderer64.dll', fileVersion: 6.36.74.20
+C:\WINDOWS\System32\PSAPI.DLL:PSAPI.DLL (00007FFC272A0000), size: 32768 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\PSAPI.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\WINMM.dll:WINMM.dll (00007FFC1BDC0000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\WINMM.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamclient64.dll:steamclient64.dll (00007FFBD1E20000), size: 20549632 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamclient64.dll', fileVersion: 6.36.74.20
+C:\WINDOWS\System32\OLEAUT32.dll:OLEAUT32.dll (00007FFC277A0000), size: 839680 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\OLEAUT32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\CRYPT32.dll:CRYPT32.dll (00007FFC25640000), size: 1429504 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\CRYPT32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\imagehlp.dll:imagehlp.dll (00007FFC27780000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\imagehlp.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\MSWSOCK.dll:MSWSOCK.dll (00007FFC247F0000), size: 434176 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\MSWSOCK.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\VERSION.dll:VERSION.dll (00007FFC1ED50000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\VERSION.dll', fileVersion: 6.2.19041.546
+D:\Steam\tier0_s64.dll:tier0_s64.dll (00007FFBECE00000), size: 3661824 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\tier0_s64.dll', fileVersion: 6.36.74.20
+D:\Steam\vstdlib_s64.dll:vstdlib_s64.dll (00007FFC05FB0000), size: 507904 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\vstdlib_s64.dll', fileVersion: 6.36.74.20
+C:\WINDOWS\SYSTEM32\Secur32.dll:Secur32.dll (00007FFC092D0000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\Secur32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\CRYPTBASE.DLL:CRYPTBASE.DLL (00007FFC249E0000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\CRYPTBASE.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\bcryptPrimitives.dll:bcryptPrimitives.dll (000001B7AFCB0000), size: 520192 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\bcryptPrimitives.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\windows.storage.dll:windows.storage.dll (000001B7AFE90000), size: 7946240 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\windows.storage.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\Wldp.dll:Wldp.dll (00007FFC24A70000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\Wldp.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\dbghelp.dll:dbghelp.dll (00007FFC11250000), size: 1982464 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dbghelp.dll', fileVersion: 6.2.19041.488
+C:\WINDOWS\SYSTEM32\dbgcore.DLL:dbgcore.DLL (00007FFC11030000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dbgcore.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\DEVOBJ.dll:DEVOBJ.dll (00007FFC24DB0000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\DEVOBJ.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\WINTRUST.dll:WINTRUST.dll (00007FFC25400000), size: 393216 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\WINTRUST.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\MSASN1.dll:MSASN1.dll (00007FFC24BF0000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\MSASN1.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\nvapi64.dll:nvapi64.dll (00007FFC1A420000), size: 7278592 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\system32\nvapi64.dll', fileVersion: 27.21.14.6140
+C:\WINDOWS\SYSTEM32\cryptnet.dll:cryptnet.dll (00007FFC1ED10000), size: 200704 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\cryptnet.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\uxtheme.dll:uxtheme.dll (00007FFC22AB0000), size: 651264 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\system32\uxtheme.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\MSCTF.dll:MSCTF.dll (00007FFC274D0000), size: 1134592 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\MSCTF.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\kernel.appcore.dll:kernel.appcore.dll (00007FFC22F70000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\kernel.appcore.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\clbcatq.dll:clbcatq.dll (00007FFC26700000), size: 692224 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\clbcatq.dll', fileVersion: 2001.12.10941.16384
+C:\WINDOWS\System32\DriverStore\FileRepository\nv_dispi.inf_amd64_aba80042aca9c3c9\nvoglv64.dll:nvoglv64.dll (00007FFBDF9A0000), size: 43581440 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\DriverStore\FileRepository\nv_dispi.inf_amd64_aba80042aca9c3c9\nvoglv64.dll', fileVersion: 27.21.14.6140
+C:\WINDOWS\SYSTEM32\WTSAPI32.dll:WTSAPI32.dll (00007FFC20DC0000), size: 81920 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\WTSAPI32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\ntmarta.dll:ntmarta.dll (00007FFC23D40000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\ntmarta.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\dxcore.dll:dxcore.dll (00007FFC1ECD0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dxcore.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\nvspcap64.dll:nvspcap64.dll (00007FFC01030000), size: 2854912 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\system32\nvspcap64.dll', fileVersion: 3.20.5.70
+C:\WINDOWS\SYSTEM32\profapi.dll:profapi.dll (00007FFC24F30000), size: 155648 (result: 0), SymType: '-nosymbols-', PDB: 'C:\WINDOWS\SYSTEM32\profapi.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\dwmapi.dll:dwmapi.dll (00007FFC22D90000), size: 192512 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dwmapi.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\powrprof.dll:powrprof.dll (00007FFC24600000), size: 307200 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\powrprof.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\UMPDC.dll:UMPDC.dll (00007FFC24470000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\UMPDC.dll'
+C:\WINDOWS\SYSTEM32\WINSTA.dll:WINSTA.dll (00007FFC23E40000), size: 368640 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\WINSTA.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\vulkan-1.dll:vulkan-1.dll (00007FFBF6FB0000), size: 1110016 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\vulkan-1.dll', fileVersion: 1.2.162.0
+D:\Steam\VkLayer_steam_fossilize64.dll:VkLayer_steam_fossilize64.dll (00007FFBF82F0000), size: 679936 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\VkLayer_steam_fossilize64.dll'
+D:\Steam\SteamOverlayVulkanLayer64.dll:SteamOverlayVulkanLayer64.dll (00007FFC0C380000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\SteamOverlayVulkanLayer64.dll'
+C:\ProgramData\obs-studio-hook\graphics-hook64.dll:graphics-hook64.dll (00007FFC07F50000), size: 237568 (result: 0), SymType: '-exported-', PDB: 'C:\ProgramData\obs-studio-hook\graphics-hook64.dll', fileVersion: 1.2.1.0
+C:\WINDOWS\System32\CRYPTSP.dll:CRYPTSP.dll (00007FFC249C0000), size: 98304 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\CRYPTSP.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\rsaenh.dll:rsaenh.dll (00007FFC24110000), size: 212992 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\system32\rsaenh.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\gpapi.dll:gpapi.dll (00007FFC23920000), size: 143360 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\gpapi.dll', fileVersion: 6.2.19041.572
+C:\Program Files\NVIDIA Corporation\Ansel\NvCameraAllowlisting64.dll:NvCameraAllowlisting64.dll (00007FFBF53B0000), size: 708608 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\NVIDIA Corporation\Ansel\NvCameraAllowlisting64.dll', fileVersion: 7.1.677.0
+C:\WINDOWS\SYSTEM32\textinputframework.dll:textinputframework.dll (00007FFC17AA0000), size: 1032192 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\textinputframework.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\CoreUIComponents.dll:CoreUIComponents.dll (00007FFC22270000), size: 3530752 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\CoreUIComponents.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\CoreMessaging.dll:CoreMessaging.dll (00007FFC225D0000), size: 991232 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\CoreMessaging.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\wintypes.dll:wintypes.dll (00007FFC20F10000), size: 1400832 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\wintypes.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\rometadata.dll:rometadata.dll (00007FFC03BA0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\rometadata.dll', fileVersion: 4.8.3673.0
+C:\Windows\System32\DispBroker.dll:DispBroker.dll (00007FFC1EB80000), size: 389120 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DispBroker.dll', fileVersion: 6.2.19041.1
+C:\Windows\System32\Windows.Graphics.dll:Windows.Graphics.dll (00007FFC1EA10000), size: 577536 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.Graphics.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Resources\dlls\64\fmodstudio64.dll:fmodstudio64.dll (00007FFBEDE30000), size: 1871872 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\dlls\64\fmodstudio64.dll', fileVersion: 0.1.8.30
+D:\Steam\steamapps\common\X-Plane 11\Resources\dlls\64\fmod64.dll:fmod64.dll (00007FFBE9ED0000), size: 1986560 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\dlls\64\fmod64.dll', fileVersion: 0.1.8.30
+C:\WINDOWS\SYSTEM32\MSACM32.dll:MSACM32.dll (00007FFC00C80000), size: 122880 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\MSACM32.dll', fileVersion: 6.2.19041.1
+C:\WINDOWS\SYSTEM32\winmmbase.dll:winmmbase.dll (00007FFC07FD0000), size: 155648 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\winmmbase.dll', fileVersion: 6.2.19041.1
+C:\WINDOWS\System32\MMDevApi.dll:MMDevApi.dll (00007FFC1F2D0000), size: 544768 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\MMDevApi.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\wdmaud.drv:wdmaud.drv (00007FFBFBF30000), size: 286720 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\wdmaud.drv', fileVersion: 6.2.19041.1
+C:\WINDOWS\SYSTEM32\ksuser.dll:ksuser.dll (00007FFC17BA0000), size: 36864 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\ksuser.dll', fileVersion: 6.2.19041.1
+C:\WINDOWS\SYSTEM32\AVRT.dll:AVRT.dll (00007FFC20040000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\AVRT.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\AUDIOSES.DLL:AUDIOSES.DLL (00007FFC1F3C0000), size: 1576960 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\AUDIOSES.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\msacm32.drv:msacm32.drv (00007FFC09730000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\msacm32.drv', fileVersion: 6.2.19041.488
+C:\WINDOWS\SYSTEM32\midimap.dll:midimap.dll (00007FFC08F90000), size: 45056 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\midimap.dll', fileVersion: 6.2.19041.488
+C:\WINDOWS\SYSTEM32\resourcepolicyclient.dll:resourcepolicyclient.dll (00007FFC22B90000), size: 81920 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\resourcepolicyclient.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Resources\dlls\64\openal32.dll:openal32.dll (00007FFBF6390000), size: 684032 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\dlls\64\openal32.dll'
+C:\WINDOWS\SYSTEM32\dsound.dll:dsound.dll (00007FFBF8450000), size: 638976 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dsound.dll', fileVersion: 6.2.19041.1
+C:\WINDOWS\System32\Speech\Common\sapi.dll:sapi.dll (00007FFBECC70000), size: 1589248 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\Speech\Common\sapi.dll', fileVersion: 5.3.24603.0
+C:\WINDOWS\SYSTEM32\msdmo.dll:msdmo.dll (00007FFC12120000), size: 45056 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\msdmo.dll', fileVersion: 6.2.19041.1
+C:\Windows\System32\speech_onecore\engines\tts\MSTTSEngine_OneCore.dll:MSTTSEngine_OneCore.dll (00007FFBE93C0000), size: 2125824 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\speech_onecore\engines\tts\MSTTSEngine_OneCore.dll', fileVersion: 10.3.21207.0
+C:\WINDOWS\SYSTEM32\msvcp110_win.dll:msvcp110_win.dll (00007FFC241B0000), size: 565248 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\msvcp110_win.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\Speech_OneCore\Common\sapi_onecore.dll:sapi_onecore.dll (00007FFBFFEA0000), size: 5185536 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\Speech_OneCore\Common\sapi_onecore.dll', fileVersion: 5.3.19041.423
+C:\WINDOWS\SYSTEM32\urlmon.dll:urlmon.dll (00007FFC1BA70000), size: 2019328 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\urlmon.dll', fileVersion: 11.0.19041.546
+C:\WINDOWS\SYSTEM32\WINHTTP.dll:WINHTTP.dll (00007FFC185F0000), size: 1048576 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\WINHTTP.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\PROPSYS.dll:PROPSYS.dll (00007FFC20C60000), size: 1011712 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\PROPSYS.dll', fileVersion: 7.0.19041.546
+C:\WINDOWS\SYSTEM32\iertutil.dll:iertutil.dll (00007FFC1BDF0000), size: 2818048 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\iertutil.dll', fileVersion: 11.0.19041.546
+C:\Windows\System32\Windows.ApplicationModel.dll:Windows.ApplicationModel.dll (00007FFC0DF20000), size: 946176 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.ApplicationModel.dll', fileVersion: 6.2.19041.546
+C:\Windows\System32\twinapi.appcore.dll:twinapi.appcore.dll (00007FFC1F930000), size: 2129920 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\twinapi.appcore.dll', fileVersion: 6.2.19041.546
+C:\Windows\System32\speech_onecore\engines\tts\MSTTSLoc_OneCore.DLL:MSTTSLoc_OneCore.DLL (00007FFBF4C70000), size: 790528 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\speech_onecore\engines\tts\MSTTSLoc_OneCore.DLL', fileVersion: 10.3.21207.0
+C:\WINDOWS\SYSTEM32\DNSAPI.dll:DNSAPI.dll (00007FFC244E0000), size: 831488 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\DNSAPI.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\NSI.dll:NSI.dll (00007FFC27040000), size: 36864 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\NSI.dll', fileVersion: 6.2.19041.546
+C:\Windows\System32\rasadhlp.dll:rasadhlp.dll (00007FFC1ECC0000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\rasadhlp.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\fwpuclnt.dll:fwpuclnt.dll (00007FFC18470000), size: 520192 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\System32\fwpuclnt.dll', fileVersion: 6.2.19041.546
+C:\Windows\System32\Windows.UI.dll:Windows.UI.dll (00007FFC17690000), size: 1359872 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.UI.dll', fileVersion: 6.2.19041.546
+C:\Windows\System32\WindowManagementAPI.dll:WindowManagementAPI.dll (00007FFC1FB50000), size: 667648 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WindowManagementAPI.dll'
+C:\Windows\System32\InputHost.dll:InputHost.dll (00007FFC17940000), size: 1384448 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\InputHost.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\XPLM_64.dll:XPLM_64.dll (00007FFC05D60000), size: 319488 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\XPLM_64.dll'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\XPWidgets_64.dll:XPWidgets_64.dll (00007FFC03260000), size: 184320 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\XPWidgets_64.dll'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\PluginAdmin\64\win.xpl:win.xpl (00007FFC095D0000), size: 106496 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\PluginAdmin\64\win.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\Airport-Navigator v1.4.9\64\win.xpl:win.xpl (000000002A010000), size: 1232896 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\Airport-Navigator v1.4.9\64\win.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\AutoGate\64\win.xpl:win.xpl (0000000180000000), size: 200704 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\AutoGate\64\win.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\AviTab\win_x64\AviTab.xpl:AviTab.xpl (000000002A140000), size: 9986048 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\AviTab\win_x64\AviTab.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\BetterPushback\64\win.xpl:win.xpl (0000000074B40000), size: 7094272 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\BetterPushback\64\win.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\win.xpl:win.xpl (00007FFC031E0000), size: 188416 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\win.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\d3dcompiler_47.dll:d3dcompiler_47.dll (00007FFBE2420000), size: 4345856 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\d3dcompiler_47.dll', fileVersion: 10.0.16299.15
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\libGLESv2.dll:libGLESv2.dll (00007FFBD6670000), size: 4247552 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\libGLESv2.dll', fileVersion: 2.1.0.0
+C:\WINDOWS\SYSTEM32\d3d9.dll:d3d9.dll (00007FFC07700000), size: 1892352 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\d3d9.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\libEGL.dll:libEGL.dll (00007FFC05C50000), size: 106496 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\libEGL.dll', fileVersion: 2.1.0.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\chrome_elf.dll:chrome_elf.dll (00007FFBED6E0000), size: 614400 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\chrome_elf.dll', fileVersion: 63.0.3239.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\libcef.dll:libcef.dll (00007FFBB0130000), size: 97284096 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\libcef.dll', fileVersion: 3.3239.1688.0
+C:\WINDOWS\SYSTEM32\NETAPI32.dll:NETAPI32.dll (00007FFC17920000), size: 98304 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\NETAPI32.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\OLEACC.dll:OLEACC.dll (00007FFC083F0000), size: 417792 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\OLEACC.dll', fileVersion: 7.2.19041.546
+C:\WINDOWS\SYSTEM32\USP10.dll:USP10.dll (00007FFC0D3D0000), size: 102400 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\USP10.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\CRYPTUI.dll:CRYPTUI.dll (00007FFC10650000), size: 331776 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\CRYPTUI.dll', fileVersion: 6.2.19041.572
+C:\WINDOWS\SYSTEM32\dhcpcsvc.DLL:dhcpcsvc.DLL (00007FFC1F230000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dhcpcsvc.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\ncrypt.dll:ncrypt.dll (00007FFC24AE0000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\ncrypt.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\DWrite.dll:DWrite.dll (00007FFC1B7F0000), size: 2617344 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\DWrite.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\dxva2.dll:dxva2.dll (00007FFC05DB0000), size: 147456 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\dxva2.dll', fileVersion: 6.2.19041.1
+C:\WINDOWS\SYSTEM32\d3d11.dll:d3d11.dll (00007FFC21A90000), size: 2506752 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\d3d11.dll', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\WINSPOOL.DRV:WINSPOOL.DRV (00007FFC04B80000), size: 581632 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\WINSPOOL.DRV', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\SAMCLI.DLL:SAMCLI.DLL (00007FFC12080000), size: 102400 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\SAMCLI.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\NETUTILS.DLL:NETUTILS.DLL (00007FFC244D0000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\WINDOWS\SYSTEM32\NETUTILS.DLL', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\NTASN1.dll:NTASN1.dll (00007FFC24AA0000), size: 241664 (result: 0), SymType: '-nosymbols-', PDB: 'C:\WINDOWS\SYSTEM32\NTASN1.dll', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\CefBrowser.dll:CefBrowser.dll (00007FFC03180000), size: 372736 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\CEF\64\CefBrowser.dll'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\DataRefEditor\64\win.xpl:win.xpl (000001B7BE7C0000), size: 163840 (result: 0), SymType: '-exported-', PDB: 'D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\DataRefEditor\64\win.xpl'
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\DataRefTool_XP10_2021_01_25\64\win.xpl:win.xpl (00007FFBE9710000), size: 987136 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FM\win.xpl:win.xpl (00007FFBE7230000), size: 1839104 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FM\libcurl.dll:libcurl.dll (00007FFC030D0000), size: 405504 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 7.43.0.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FM\libssh2.dll:libssh2.dll (00007FFBF89F0000), size: 249856 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.4.3.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FM\SSLEAY32.dll:SSLEAY32.dll (00007FFBF83D0000), size: 483328 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.2.3
+C:\WINDOWS\SYSTEM32\MSVCR120.dll:MSVCR120.dll (00007FFBECAB0000), size: 978944 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 12.0.40660.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FM\LIBEAY32.dll:LIBEAY32.dll (00007FFBE30F0000), size: 2244608 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.2.3
+C:\WINDOWS\system32\NLAapi.dll:NLAapi.dll (00007FFC20AF0000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\dhcpcsvc6.DLL:dhcpcsvc6.DLL (00007FFC1F2A0000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\mscms.dll:mscms.dll (00007FFC1F040000), size: 712704 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\ColorAdapterClient.dll:ColorAdapterClient.dll (00007FFC1EE70000), size: 69632 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FlyWithLua\64\win.xpl:win.xpl (0000000075210000), size: 3264512 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\FlyWithLua\64\glut64.dll:glut64.dll (000001B7CCF20000), size: 294912 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\Gizmo64.plugin\win_x64\Gizmo64.plugin.xpl:Gizmo64.plugin.xpl (00007FFBE2DD0000), size: 3268608 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\GndHandling\win.xpl:win.xpl (00007FFBE8530000), size: 1216512 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\GndHandling\glew32.dll:glew32.dll (0000000075E20000), size: 389120 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.9.0.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\PythonInterface\64\win.xpl:win.xpl (000001B7CF370000), size: 675840 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.7.0.1
+C:\WINDOWS\SYSTEM32\python27.dll:python27.dll (0000000075AB0000), size: 3575808 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.7.15150.1013
+C:\WINDOWS\WinSxS\amd64_microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.30729.9625_none_08e1c10da83fbc83\MSVCR90.dll:MSVCR90.dll (0000000075530000), size: 667648 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 9.0.30729.9625
+C:\Python27\DLLs\_hashlib.pyd:_hashlib.pyd (00007FFBE2C30000), size: 1662976 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Python27\DLLs\_socket.pyd:_socket.pyd (000000002AAD0000), size: 65536 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Python27\DLLs\_ssl.pyd:_ssl.pyd (00007FFBE2A20000), size: 2134016 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Python27\DLLs\bz2.pyd:bz2.pyd (000000002AAE0000), size: 106496 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Python27\DLLs\_sqlite3.pyd:_sqlite3.pyd (0000000075A90000), size: 81920 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Python27\DLLs\sqlite3.dll:sqlite3.dll (00007FFBF52E0000), size: 815104 (result: 0), SymType: '-deferred-', PDB: ''
+C:\WINDOWS\system32\napinsp.dll:napinsp.dll (00007FFC08070000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\pnrpnsp.dll:pnrpnsp.dll (00007FFC08050000), size: 110592 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\wshbth.dll:wshbth.dll (00007FFC09710000), size: 86016 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\winrnr.dll:winrnr.dll (00007FFC08030000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Python27\DLLs\_ctypes.pyd:_ctypes.pyd (00000000756F0000), size: 135168 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\SAM\win_x64\SAM.xpl:SAM.xpl (00007FFBD5FC0000), size: 6979584 (result: 0), SymType: '-deferred-', PDB: ''
+C:\WINDOWS\system32\schannel.DLL:schannel.DLL (00007FFC24030000), size: 593920 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\mskeyprotect.dll:mskeyprotect.dll (00007FFC0D9F0000), size: 86016 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\ncryptsslp.dll:ncryptsslp.dll (00007FFBFC9F0000), size: 155648 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\LINKINFO.dll:LINKINFO.dll (00007FFC09030000), size: 53248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\ntshrui.dll:ntshrui.dll (00007FFC04C10000), size: 512000 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\srvcli.dll:srvcli.dll (00007FFC10610000), size: 163840 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\cscapi.dll:cscapi.dll (00007FFC04780000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\dlnashext.dll:dlnashext.dll (00007FFBE6A90000), size: 344064 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\system32\wpdshext.dll:wpdshext.dll (00007FFC06030000), size: 659456 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\WinSxS\amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.19041.572_none_fae9a23b76193bbb\gdiplus.dll:gdiplus.dll (00007FFC04E00000), size: 1728512 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.572
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\TerrainRadar\64\win.xpl:win.xpl (000000007FFF0000), size: 9826304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.22.0.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\VAInterface\64\win.xpl:win.xpl (00007FFBF82A0000), size: 307200 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 3.2.2.7
+C:\WINDOWS\SYSTEM32\MSVCP140.dll:MSVCP140.dll (00007FFC10890000), size: 598016 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.28.29334.0
+C:\WINDOWS\SYSTEM32\VCRUNTIME140.dll:VCRUNTIME140.dll (00007FFC10930000), size: 102400 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.28.29334.0
+C:\WINDOWS\SYSTEM32\VCRUNTIME140_1.dll:VCRUNTIME140_1.dll (00007FFC10880000), size: 49152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.28.29334.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\XPRealistic\64\win.xpl:win.xpl (000001B7E0C10000), size: 1302528 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\XPUIPC\64\win.xpl:win.xpl (000001B7E1FC0000), size: 6565888 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\Xchecklist\64\win.xpl:win.xpl (0000000075720000), size: 1810432 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\blu_fx\64\win.xpl:win.xpl (00007FFBF7970000), size: 438272 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\ivao_pilot\64\win.xpl:win.xpl (00007FFBE7770000), size: 1617920 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\glib-2.0-0.dll:glib-2.0-0.dll (00007FFBE2890000), size: 1593344 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.56.1.0
+C:\gstreamer-ivao\bin\gobject-2.0-0.dll:gobject-2.0-0.dll (00007FFBF58D0000), size: 380928 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.56.1.0
+C:\gstreamer-ivao\bin\gstreamer-1.0-0.dll:gstreamer-1.0-0.dll (00007FFBD5E60000), size: 1413120 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\intl-8.dll:intl-8.dll (00007FFC12110000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\ffi-7.dll:ffi-7.dll (00007FFC0DA80000), size: 77824 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gmodule-2.0-0.dll:gmodule-2.0-0.dll (00007FFC05A70000), size: 69632 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2.56.1.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\smartcopilot\64\win.xpl:win.xpl (00007FFBD5C20000), size: 2342912 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.0.0
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\xPilot\win_x64\xPilot.xpl:xPilot.xpl (00007FFBD1C60000), size: 1810432 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Resources\plugins\xgs\64\win.xpl:win.xpl (00007FFBFC7C0000), size: 143360 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstwasapi.dll:gstwasapi.dll (00007FFC04B40000), size: 122880 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gstaudio-1.0-0.dll:gstaudio-1.0-0.dll (00007FFBED4C0000), size: 614400 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\orc-0.4-0.dll:orc-0.4-0.dll (00007FFBEBD90000), size: 684032 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gstbase-1.0-0.dll:gstbase-1.0-0.dll (00007FFBED3D0000), size: 602112 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gsttag-1.0-0.dll:gsttag-1.0-0.dll (00007FFBF7600000), size: 311296 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\z-1.dll:z-1.dll (00007FFBF8B60000), size: 139264 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstdirectsound.dll:gstdirectsound.dll (00007FFC04700000), size: 81920 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstapp.dll:gstapp.dll (00007FFC12100000), size: 53248 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gstapp-1.0-0.dll:gstapp-1.0-0.dll (00007FFC04520000), size: 106496 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstaudioconvert.dll:gstaudioconvert.dll (00007FFC03750000), size: 73728 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstrawparse.dll:gstrawparse.dll (00007FFC03450000), size: 110592 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gstvideo-1.0-0.dll:gstvideo-1.0-0.dll (00007FFBE6990000), size: 839680 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstaudioresample.dll:gstaudioresample.dll (00007FFC01590000), size: 77824 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstaudiofx.dll:gstaudiofx.dll (00007FFBF6350000), size: 237568 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\bin\gstfft-1.0-0.dll:gstfft-1.0-0.dll (00007FFBF87D0000), size: 106496 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstaudiobuffersplit.dll:gstaudiobuffersplit.dll (00007FFBF6F90000), size: 77824 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstaudiomixer.dll:gstaudiomixer.dll (00007FFBF6C20000), size: 94208 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstcoreelements.dll:gstcoreelements.dll (00007FFBE9690000), size: 487424 (result: 0), SymType: '-deferred-', PDB: ''
+C:\gstreamer-ivao\lib\gstreamer-1.0\gstaudiotestsrc.dll:gstaudiotestsrc.dll (00007FFBF6B90000), size: 110592 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\Pilot Plus - EGKK Gatwick V2.2.1\plugins\GroundTraffic\win_x64\GroundTraffic.xpl:GroundTraffic.xpl (00007FFBF6680000), size: 86016 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\1 CYYZ Toronto - GloballArt - 1.0\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7826A0000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\Aerosoft - EGLL Airport London-Heathrow\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B782720000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\1_LIPX\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7828D0000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\0_EDDB\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B782960000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\0_URMM\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B782C00000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\1_LOWW\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B782DA0000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\Aerosoft - ENTC Tromso - Airport\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B783050000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\Aerosoft LSZH Airport Zurich V2.0 a\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7830D0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\Aerosoft LSZH Airport Zurich V2.0 a\plugins\xdatarefs\64\win.xpl:win.xpl (000000002AB00000), size: 77824 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.0.0
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\DD UUEE Moscow Sheremetyevo XP V2\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B787F00000), size: 204800 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\OMDB - Airport Dubai\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B787F80000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UGWW Nizhniy Novgorod JustSim\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B788000000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\ULLI-Digital_Design\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7881D0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UMKK_1_Khrabrovo_2019\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B788250000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\URRP - Platov\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7883F0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\USSS_Koltsovo_2012\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7885D0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UUDD_2015\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B788650000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UUOO_Voronezh\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7886F0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UWGG\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7A5A10000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UWKD\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7A5AC0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+D:\Steam\steamapps\common\X-Plane 11\Custom Scenery\UWWW\plugins\GroundTraffic\64\win.xpl:win.xpl (000001B7A5DA0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: ''
+C:\WINDOWS\SYSTEM32\icm32.dll:icm32.dll (00007FFBF62C0000), size: 274432 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+D:\Steam\steamapps\common\X-Plane 11\Aircraft\Sukhoi RUS 1\Sukhoi Superjet 100-95B LR NV1\plugins\sasl\64\win.xpl:win.xpl (00007FFBF57F0000), size: 860160 (result: 0), SymType: '-deferred-', PDB: ''
+C:\WINDOWS\SYSTEM32\MSVCP100.dll:MSVCP100.dll (00000000755E0000), size: 622592 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.40219.473
+C:\WINDOWS\SYSTEM32\MSVCR100.dll:MSVCR100.dll (00000000758E0000), size: 860160 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.40219.473
+C:\WINDOWS\SYSTEM32\DINPUT.DLL:DINPUT.DLL (00007FFC02550000), size: 192512 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\SYSTEM32\DUI70.dll:DUI70.dll (00007FFBF72D0000), size: 1761280 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.488_none_ca04af081b815d21\Comctl32.dll:Comctl32.dll (00007FFC188B0000), size: 2732032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.10.19041.488
+C:\WINDOWS\SYSTEM32\DUser.dll:DUser.dll (00007FFBF7230000), size: 610304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Program Files\Common Files\microsoft shared\ink\tiptsf.dll:tiptsf.dll (00007FFBF70C0000), size: 688128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.329
+C:\WINDOWS\SYSTEM32\TextShaping.dll:TextShaping.dll (00007FFC0EE80000), size: 704512 (result: 0), SymType: '-deferred-', PDB: ''
+C:\WINDOWS\SYSTEM32\edputil.dll:edputil.dll (00007FFC08760000), size: 147456 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\explorerframe.dll:explorerframe.dll (00007FFC07B80000), size: 2232320 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\WindowsCodecs.dll:WindowsCodecs.dll (00007FFC1F550000), size: 1785856 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\thumbcache.dll:thumbcache.dll (00007FFC084C0000), size: 413696 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\policymanager.dll:policymanager.dll (00007FFC1FC00000), size: 651264 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.572
+C:\WINDOWS\system32\dataexchange.dll:dataexchange.dll (00007FFC08530000), size: 253952 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\dcomp.dll:dcomp.dll (00007FFC21D00000), size: 1986560 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\Windows.UI.FileExplorer.dll:Windows.UI.FileExplorer.dll (00007FFC03210000), size: 299008 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.488
+C:\WINDOWS\System32\StructuredQuery.dll:StructuredQuery.dll (00007FFC0D920000), size: 679936 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 7.0.19041.546
+C:\WINDOWS\SYSTEM32\atlthunk.dll:atlthunk.dll (00007FFC03BE0000), size: 53248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\Windows.Storage.Search.dll:Windows.Storage.Search.dll (00007FFC01AF0000), size: 811008 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\Windows.FileExplorer.Common.dll:Windows.FileExplorer.Common.dll (00007FFBFC840000), size: 401408 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\system32\IconCodecService.dll:IconCodecService.dll (00007FFBFD180000), size: 36864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\System32\coml2.dll:coml2.dll (00007FFC272B0000), size: 495616 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Users\User\AppData\Roaming\Yandex\YandexDisk2\3.2.4.4152\YandexDisk3ShellExt-1511.dll:YandexDisk3ShellExt-1511.dll (00007FFC04FB0000), size: 1134592 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 3.2.4.1511
+C:\WINDOWS\SYSTEM32\MSIMG32.dll:MSIMG32.dll (00007FFC09080000), size: 28672 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\twinapi.dll:twinapi.dll (00007FFC09320000), size: 692224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\Windows.StateRepositoryPS.dll:Windows.StateRepositoryPS.dll (00007FFC0CAF0000), size: 1335296 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\ActXPrxy.dll:ActXPrxy.dll (00007FFC1EDB0000), size: 655360 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Users\User\AppData\Local\Microsoft\OneDrive\21.002.0104.0005\amd64\FileSyncShell64.dll:FileSyncShell64.dll (00007FFC02EC0000), size: 1519616 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 21.2.104.5
+C:\WINDOWS\SYSTEM32\WININET.dll:WININET.dll (00007FFC12730000), size: 5087232 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 11.0.19041.546
+C:\PROGRA~1\MICROS~1\Office16\GROOVEEX.DLL:GROOVEEX.DLL (00007FFC037C0000), size: 2179072 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 16.0.4266.1001
+C:\WINDOWS\SYSTEM32\msi.dll:msi.dll (00007FFBE5E40000), size: 3366912 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 5.0.19041.572
+C:\PROGRA~1\MICROS~1\Office16\1049\GrooveIntlResource.dll:GrooveIntlResource.dll (000001B955BC0000), size: 8937472 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 16.0.4266.1001
+C:\Windows\System32\EhStorShell.dll:EhStorShell.dll (00007FFBEE680000), size: 225280 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\System32\cscui.dll:cscui.dll (00007FFBFC1B0000), size: 839680 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\system32\NetworkExplorer.dll:NetworkExplorer.dll (00007FFBFBE50000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\Windows\System32\MrmCoreR.dll:MrmCoreR.dll (00007FFC177E0000), size: 999424 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\SYSTEM32\windows.staterepositorycore.dll:windows.staterepositorycore.dll (00007FFC11010000), size: 69632 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\bcp47mrm.dll:bcp47mrm.dll (00007FFC18120000), size: 184320 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\Windows\System32\cldapi.dll:cldapi.dll (00007FFC06A80000), size: 139264 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\Windows\System32\FLTLIB.DLL:FLTLIB.DLL (00007FFC09F00000), size: 45056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\drprov.dll:drprov.dll (00007FFC0DCA0000), size: 45056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\ntlanman.dll:ntlanman.dll (00007FFC0D3A0000), size: 98304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\davclnt.dll:davclnt.dll (00007FFC08270000), size: 122880 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\DAVHLPR.dll:DAVHLPR.dll (00007FFC0DB50000), size: 53248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\wkscli.dll:wkscli.dll (00007FFC24240000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+C:\WINDOWS\System32\provsvc.dll:provsvc.dll (00007FFBE61E0000), size: 512000 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.1
+C:\WINDOWS\system32\PhotoMetadataHandler.dll:PhotoMetadataHandler.dll (00007FFC0D800000), size: 524288 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.2.19041.546
+00007FF61323EEFE (X-Plane): (filename not available): hid_init
+00007FF613A4F4FA (X-Plane): (filename not available): hid_error
+00007FF613A2D37D (X-Plane): (filename not available): hid_error
+00007FF6139720A9 (X-Plane): (filename not available): hid_error
+00007FF61396C2D2 (X-Plane): (filename not available): hid_error
+00007FF612F17D18 (X-Plane): (filename not available): (function-name not available)
+00007FF61332BBFA (X-Plane): (filename not available): hid_init
+00007FF613C7954A (X-Plane): (filename not available): boost::archive::detail::pointer_oserializer<boost::archive::text_oarchive,shell_collection>::save_object_ptr
+00007FF613C6C226 (X-Plane): (filename not available): boost::archive::detail::pointer_oserializer<boost::archive::text_oarchive,shell_collection>::save_object_ptr
+00007FF613E9A657 (X-Plane): (filename not available): boost::serialization::singleton<boost::archive::detail::extra_detail::map<boost::archive::text_iarchive> >::is_destroyed
+00007FFC27137034 (KERNEL32): (filename not available): BaseThreadInitThunk
+00007FFC278FCEC1 (ntdll): (filename not available): RtlUserThreadStart

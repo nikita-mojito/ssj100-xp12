@@ -1,0 +1,16 @@
+ssj100/fbw/law_version
+ssj100/fbw/bank_target_deg
+ssj100/fbw/bank_actual_deg
+ssj100/fbw/roll_stick
+ssj100/fbw/aileron_cmd_deg
+ssj100/fbw/aileron_left_previous_deg
+ssj100/fbw/aileron_right_previous_deg
+ssj100/fbw/override_previous
+ssj100/fbw/override_now
+ssj100/fbw/roll_mode
+sim/flightmodel/position/phi
+sim/flightmodel/position/P
+sim/flightmodel2/wing/aileron1_deg[25]
+sim/flightmodel2/wing/aileron1_deg[15]
+sim/cockpit/autopilot/autopilot_mode
+sim/operation/override/override_control_surfaces
