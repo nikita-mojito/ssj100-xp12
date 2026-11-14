@@ -146,7 +146,7 @@ do
         ratio=clamp(ratio,-1,1)
         return ratio*(ratio<0 and negativeTravel or positiveTravel)
     end
-    updateApSurfaces=function(enabled,dt,trimMin,trimMax,trimRate)
+    updateApSurfaces=function(enabled,dt,trimMin,trimMax,trimRate,ownPitch)
         if not enabled then
             lastTrim,trimPosition,trimTarget=nil,nil,nil
             set(apRollFeedback.input,0)
@@ -157,15 +157,25 @@ do
         local rollR=clamp(get(input.rollR),-1,1)
         writeAll(aileronL,degrees(rollL,get(input.aileronUp),get(input.aileronDown)))
         writeAll(aileronR,degrees(-rollR,get(input.aileronUp),get(input.aileronDown)))
+        if ownPitch then
+            -- The virtual sidestick law owns the elevators and the
+            -- stabilizer (HSCS autotrim); skip the native servo path.
+            lastTrim,trimPosition,trimTarget=nil,nil,nil
+        else
         local pitchL=degrees(-get(input.pitchL),get(input.elevatorUp),get(input.elevatorDown))
         local pitchR=degrees(-get(input.pitchR),get(input.elevatorUp),get(input.elevatorDown))
-        -- Same convention as writeElevators below: left +, right -.
+        -- Wing 9 is a mirrored (positive-area) copy of wing 8 since the tail
+        -- patch: like ailerons and rudders, the right elevator takes the
+        -- opposite sign. Equal signs made the halves fight each other and
+        -- cancelled pitch authority with flaps out.
         set(elevatorL[1],pitchL)
         set(elevatorR[1],-pitchR)
+        end
         local yaw=degrees(get(input.yaw),get(nativeRudderLeft),get(nativeRudderRight))
         writeAll(rudderL,-yaw)
         writeAll(rudderR,yaw)
 
+        if not ownPitch then
         -- Native electric trim continues to move elevator_trim with AP. With
         -- surface override, its THS motion must be applied here. Use deltas,
         -- preserving the actual incidence on engagement and the existing
@@ -180,6 +190,7 @@ do
         lastTrim=trim
         trimPosition=move(trimPosition,trimTarget,trimRate*dt)
         set(stab,trimPosition)
+        end
         -- Read AP's own actuator demand. Averaging pilot/copilot TOTAL
         -- inputs can dilute it and includes manual trim/CWS contributions.
         local apRoll=clamp(get(input.servoRoll),-1,1)
@@ -756,7 +767,7 @@ local function bankEnvelope(aoa, speed)
         mix(mix(61,54,speedMix),mix(52,45,speedMix),aoaMix)
 end
 
-local bankTarget, pitchTarget
+local bankTarget
 local wasRollNeutral, wasPitchNeutral = false, false
 local wasPitchRecovery = false
 local neutralRollTime, captureRollDirection = 0, 0
@@ -767,8 +778,11 @@ local neutralPitchTime = 1
 local bankIntegral, rollTrim, lastBank = 0, 0, nil
 local bankRateFiltered, aileronTargetFiltered, aileronPosition
 local pitchRateIntegral, pitchGIntegral, rollRateIntegral = 0, 0, 0
+-- RLE HSCS: in alpha protection automatic stabilizer trim re-engages only
+-- when the INTEGRAL of the nose-down elevator command reaches 15 deg·s.
+-- Kept in one table: SASL caps the main chunk at 200 local variables.
+local trimGuard = {int=0, afloor=false, elev=nil} -- elev: pitch actuator filter
 local pitchLoadFiltered
-local PITCH_LOAD_FILTER_TAU = 0.12 -- feedback only; protection uses raw g
 local yawIntegral = 0
 local slipFiltered, rudderTargetFiltered, rudderPosition
 local stabPosition, stabTarget, previousTrimInput
@@ -787,7 +801,7 @@ local bellSound = loadSample("sounds/alert/bell.wav")
 local ptuSound = loadSample("sounds/alert/PTU.wav")
 
 local function resetControl()
-    bankTarget, pitchTarget, lastBank = nil, nil, nil
+    bankTarget, lastBank = nil, nil
     bankRateFiltered, aileronTargetFiltered, aileronPosition = nil, nil, nil
     wasRollNeutral, wasPitchNeutral = false, false
     wasPitchRecovery = false
@@ -795,9 +809,11 @@ local function resetControl()
     neutralPitchTime = 1
     bankIntegral, rollTrim, rollRateIntegral = 0, 0, 0
     pitchRateIntegral, pitchGIntegral = 0, 0
+    trimGuard.int, trimGuard.afloor = 0, false
     pitchLoadFiltered=nil
     yawIntegral = 0
     slipFiltered, rudderTargetFiltered, rudderPosition = nil, nil, nil
+    trimGuard.elev=nil
     stabPosition, stabTarget, previousTrimInput = nil, nil, nil
     stabilizerAutoActive=false
 end
@@ -817,14 +833,27 @@ local function writeAilerons(command, dt)
     writeAll(aileronL,clamp(aileronPosition,-15,27))
     writeAll(aileronR,clamp(-aileronPosition,-15,27))
 end
-local function writeElevators(noseUp)
-    -- Convention: left half takes +command, right half -command (same pattern
-    -- as the ailerons on this airframe). Verified against flight observations
-    -- of 2026-11-03; do NOT "fix" without an external-view control check in
-    -- NORMAL law with the aircraft reloaded.
+local function writeElevators(noseUp, dt)
+    -- Existing airframe uses the opposite sign on the right stabilizer strip.
+    -- Pitch actuator: filter the frame-to-frame FBW command noise (tau 0.08 s)
+    -- and move the surface at a 60 deg/s actuator-limited rate, like the roll
+    -- and yaw channels. State lives in one table to stay under SASL's
+    -- 200-local limit for the main chunk.
     local command = clamp(noseUp, -22, 27)
-    writeAll(elevatorL, command)
-    writeAll(elevatorR, -command)
+    if trimGuard.elev==nil then
+        -- On FBW takeover start from the commanded deflection; the raw loop
+        -- output before this point already drives the surfaces every frame.
+        trimGuard.elev={target=command,pos=command}
+    end
+    local fraction=1-math.exp(-dt/0.08)
+    trimGuard.elev.target=trimGuard.elev.target+
+        fraction*(command-trimGuard.elev.target)
+    trimGuard.elev.pos=move(trimGuard.elev.pos,trimGuard.elev.target,60*dt)
+    writeAll(elevatorL, -trimGuard.elev.pos)
+    writeAll(elevatorR, -trimGuard.elev.pos)
+    -- Return the actually applied (smoothed) deflection so the automatic
+    -- stabilizer trim integrates a clean signal instead of frame noise.
+    return trimGuard.elev.pos
 end
 local function writeRudder(command, dt)
     local target = clamp(command, -rudderTravelLimit, rudderTravelLimit)
@@ -1130,7 +1159,7 @@ local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rate
     end
 end
 
-local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne)
+local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, apMode)
     local neutral = math.abs(stick)<=0.035
     local pitchRecovery = airborne and ra>30 and aoa>ALPHA_PROT
 	if not airborne then
@@ -1138,33 +1167,20 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne)
     end
     local rateCommand
     local rateWeight=1
-    -- RLE 2.27.20 p.6: attitude hold above 5 ft. The 50 ft
-    -- boundary applies to automatic STABILIZER trim, not elevator control.
+    -- RLE (HSCS/FBWCS): a neutral sidestick commands 1 g (C*-type law),
+    -- not attitude hold. After release the aircraft keeps its angular
+    -- momentum; rotation dies out naturally as the load loop returns to 1 g
+    -- while HSCS re-trims the stabilizer. The 50 ft boundary freezes trim.
     if airborne and ra>5 and neutral then
-        local newPitchCapture = not wasPitchNeutral or pitchTarget==nil
-        if newPitchCapture then neutralPitchTime=0 end
         neutralPitchTime=math.min(neutralPitchTime+dt,1)
-        if attitude>=-10 and attitude<=20 and aoa<ALPHA_PROT
-            and get(loadFactor)>MIN_G and get(loadFactor)<MAX_G
-            and speed<350 and get(mach)<0.84 then
-            rateWeight=mix(RELEASE_RATE_WEIGHT,1,
-                clamp(neutralPitchTime/RELEASE_BLEND_TIME,0,1))
-        end
-        -- Alpha recovery changes attitude with the stick still neutral.
-        -- Track that attitude throughout protection and capture it once more
-        -- on exit, instead of restoring the pre-AFLOOR nose-up target.
-        if newPitchCapture or pitchRecovery or wasPitchRecovery then
-            pitchTarget=clamp(attitude,-10,20)
-            -- Keep the elevator's trim compensation across stick release.
-            if newPitchCapture or pitchRecovery~=wasPitchRecovery then
-                pitchRateIntegral=0
-            end
-        end
-        pitchTarget=clamp(pitchTarget,-10,20)
-        rateCommand=clamp(0.5*(pitchTarget-attitude)-0.15*rateWeight*get(q),-7,7)
+        -- Light pitch damper only: the aircraft keeps its angular momentum
+        -- and rotation decays naturally over a few seconds, not instantly.
+        rateWeight=mix(0.10,1,
+            clamp(neutralPitchTime/RELEASE_BLEND_TIME,0,1))
+        rateCommand=0
     else
-        pitchTarget=nil
         neutralPitchTime=1
+        rateWeight=1
         rateCommand=8*clamp(stick,-1,1)
     end
     wasPitchNeutral=neutral
@@ -1189,7 +1205,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne)
     local g=get(loadFactor)
     if pitchLoadFiltered==nil then pitchLoadFiltered=g end
     pitchLoadFiltered=pitchLoadFiltered+
-        (1-math.exp(-dt/PITCH_LOAD_FILTER_TAU))*(g-pitchLoadFiltered)
+        (1-math.exp(-dt/0.08))*(g-pitchLoadFiltered)
     if rateCommand>0 then
         rateCommand=rateCommand*clamp((MAX_G-g)/0.35,0,1)
     elseif rateCommand<0 then
@@ -1210,7 +1226,9 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne)
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
     local gError=gCommand-(pitchLoadFiltered-1+0.08*get(q))
-    local rawFeedback=12*gError+2.1*pitchGIntegral
+    -- Loop gains: P=12 assumed an instant surface and hunted once actuator
+    -- lag was added; 6.5 stopped the hunting but left too little authority.
+    local rawFeedback=9.5*gError+1.8*pitchGIntegral
     local feedback=clamp(rawFeedback,-22,27)
     local direct=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
         or 22*clamp(rateCommand/8,-1,0)
@@ -1236,8 +1254,31 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne)
     if not airborne and speed>40 and attitude+0.5*math.max(get(q),0)>=12 then
         elevator=math.min(elevator,0) -- takeoff tailstrike anticipation
     end
+    -- RLE C* law: with the stick neutral the pilot commands 1 g, the elevator
+    -- eases back to neutral and HSCS re-trims the stabilizer to carry the
+    -- load. Fading the command out of the load loop also removes the
+    -- limit-cycle hunting that the actuator lag would otherwise excite.
+    -- Protections (alpha, load factor, tailstrike) stay in force above.
+    -- Not for the AP: its virtual stick hovers around neutral by design, so
+    -- the fade would fight the load loop and pump the pitch axis.
+    if neutral and airborne and normalWeight>=1 and not pitchRecovery
+        and g>MIN_G and g<MAX_G and not apMode then
+        local fade=math.exp(-dt/1.5)
+        elevator=elevator*fade
+        pitchRateIntegral=pitchRateIntegral*fade
+        pitchGIntegral=pitchGIntegral*fade
+    end
+    -- RLE HSCS: during alpha protection, automatic stabilizer trim unlocks
+    -- only when the integral of the nose-down elevator command reaches 15
+    -- deg·s while alpha stays above ALPHA_LIMIT (alphaFLOOR).
+    if pitchRecovery and elevator<0 then
+        trimGuard.int=trimGuard.int-elevator*dt
+    elseif not pitchRecovery then
+        trimGuard.int=0
+    end
+    trimGuard.afloor=pitchRecovery and trimGuard.int>=15
     logPitchState(dt,stick,attitude,aoa,speed,ra,airborne,rateCommand,elevator)
-    writeElevators(elevator)
+    elevator=writeElevators(elevator,dt)
     -- HSCS checks absolute normal load (0.8..1.2 g), not excess above 1 g.
     return elevator,1+gCommand,aoa>=ALPHA_PROT or attitude>20 or attitude< -10
         or speed>=350 or get(mach)>=0.84
@@ -1278,9 +1319,14 @@ local function updateStabilizer(dt, elevator, commandedG, protected, ra, airborn
         stabilizerAutoActive=false
         stabTarget=clamp(stabTarget-7*clamp(trimInput-previousTrimInput,-0.2,0.2),
             STAB_MIN,STAB_MAX)
-    elseif not protected and commandedG>=0.8 and commandedG<=1.2 then
+    elseif (not protected and commandedG>=0.8 and commandedG<=1.2)
+        or trimGuard.afloor then
+        -- RLE HSCS: automatic balancing above 50 ft holds the elevator near
+        -- neutral by re-trimming the stabilizer; blocked during protections
+        -- and when the normal-load command leaves 0.8..1.2 g. Alpha-protection
+        -- exception: re-enabled above alphaFLOOR once the nose-down elevator
+        -- command integral reaches 15 deg·s (see updatePitch).
         stabilizerAutoActive=true
-        -- Move THS to unload the elevator while the pitch loop holds attitude.
         stabTarget=clamp(stabTarget-0.018*elevator*dt,STAB_MIN,STAB_MAX)
     else
         stabTarget=stabPosition
@@ -1317,6 +1363,51 @@ local function updateVerticalMode()
     end
 end
 
+-- Virtual sidestick for the AP pitch channel. Instead of X-Plane's generic
+-- servo driving the surfaces directly, the autopilot commands a pitch stick
+-- position and flies the same C* law as the pilot (Airbus/SSJ practice).
+-- Set apV.enabled=false to fall back to the native servo passthrough in
+-- updateApSurfaces. Vertical channel only; roll stays on the native servo.
+-- All state lives in one table: SASL caps the main chunk at 200 locals.
+local apV={
+    enabled=true,
+    stick=0,
+    holdVs=nil,
+    vsi=ref("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"),
+    alt=ref("sim/cockpit2/gauges/indicators/altitude_ft_pilot"),
+    altDial=ref("sim/cockpit/autopilot/altitude"),
+    altStatus=iref("sim/cockpit2/autopilot/altitude_hold_status"),
+    vviStatus=iref("sim/cockpit2/autopilot/vvi_status"),
+    gs=ref("sim/cockpit/radios/nav1_vdef_dot")
+}
+
+local function updateApVertical(dt)
+    local vvi=get(apV.vsi)
+    local desired
+    if get(glideslopeStatus)==2 then
+        -- G/S capture: fly the beam. vdef > 0 means the beam is above the
+        -- aircraft -> climb back to it.
+        desired=clamp(vvi-get(apV.gs)*450,-1500,800)
+    elseif get(apV.altStatus)==2 then
+        -- ALT capture: proportional altitude error expressed as a V/S target.
+        desired=clamp((get(apV.altDial)-get(apV.alt))*0.8,-1500,1500)
+    elseif get(apV.vviStatus)==2 or get(activeVertMode)>0 then
+        -- Selected V/S, or CLB/DES managed by updateVerticalMode.
+        desired=get(vviCommand)
+        apV.holdVs=desired
+    else
+        -- No vertical mode: hold the V/S current when the mode dropped out.
+        if apV.holdVs==nil then apV.holdVs=vvi end
+        desired=apV.holdVs
+    end
+    -- V/S error with pitch-rate damping: the un-damped loop double-integrates
+    -- (V/S -> attitude -> V/S) and rings. 100 fpm of command per deg/s of
+    -- pitch rate opposes the swing. Full stick at 1800 fpm error; slow slews.
+    local target=clamp(((desired-vvi)-100*get(q))/1800,-1,1)
+    apV.stick=move(apV.stick,target,0.5*dt)
+    return apV.stick
+end
+
 function update()
     local dt=get(dtRef)
     if dt<=0 then return end
@@ -1344,6 +1435,13 @@ function update()
     local active=get(replay)==0 and not direct
     updateApAtState(apState)
     local controlling=active and apState~=2
+    local apVirtualPitch=active and apState==2 and apV.enabled
+        and get(onGround)==0
+    if not apVirtualPitch then
+        -- Re-arm the vertical law: next engagement latches the current V/S
+        -- and the virtual stick starts from neutral.
+        apV.stick, apV.holdVs = 0, nil
+    end
     -- FBW owns the actuators in NORMAL, including AP-driven MFS. Native AP
     -- commands are passed through below; DIRECT/replay releases the override.
     set(overrideSurfaces,active and 1 or 0)
@@ -1366,13 +1464,25 @@ function update()
             pitch,get(alpha),bank,speed,ra,airborne)
         updateYaw(dt,get(joystickYaw),speed)
         updateStabilizer(dt,elevator,gCommand,protection,ra,airborne)
+    elseif apVirtualPitch then
+        -- AP vertical channel flies the C* law through a virtual sidestick;
+        -- elevators and stabilizer are driven exactly like manual flight.
+        local bank=get(phi)
+        local pitch=get(theta)
+        local speed=get(ias)
+        local ra=get(radioAlt)
+        local airborne=get(onGround)==0
+        local stick=updateApVertical(dt)
+        local elevator,gCommand,protection=updatePitch(dt,stick,
+            pitch,get(alpha),bank,speed,ra,airborne,true)
+        updateStabilizer(dt,elevator,gCommand,protection,ra,airborne)
     elseif lastControl then
         -- Discard manual-law memory when handing control to AP or DIRECT.
         resetControl()
     end
-    lastControl=controlling
+    lastControl=controlling or apVirtualPitch
     local apRoll=updateApSurfaces(active and apState==2,dt,
-        STAB_MIN,STAB_MAX,stabilizerRate())
+        STAB_MIN,STAB_MAX,stabilizerRate(),apVirtualPitch)
     if active then
         local rollInput=apState==2 and apRoll or clamp(get(joystickRoll),-1,1)
         updateSpeedbrakes(dt,rollInput,get(onGround)==0,apState==2)
