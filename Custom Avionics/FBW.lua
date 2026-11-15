@@ -602,7 +602,13 @@ end
 
 -- Protections from the RLE. Alpha values are aircraft tuning points from
 -- the preceding FBW script; they are not certified SSJ-100 alpha schedules.
-local ALPHA_PROT, ALPHA_LIMIT = 8, 9
+-- RLE (HSCS/FBWCS): alpha protections depend on flap configuration. With
+-- flaps out the aircraft flies slower and closer to the aero stall, so the
+-- protection band sits earlier (8/9 deg); with a clean wing normal-law
+-- authority is kept to a higher alpha (clean alpha-max is well above 13 deg
+-- on the SSJ), so the band moves to 11/12.5 deg.
+local function alphaProt() return get(flapActual)>0.05 and 8 or 11 end
+local function alphaLimit() return get(flapActual)>0.05 and 9 or 12.5 end
 
 
 -- RLE 2.27.10 p.11: disconnect AP after two continuous seconds above alpha PROT.
@@ -614,7 +620,7 @@ do
     local disconnect = findCommand("sim/autopilot/servos_off_any")
     updateAlphaProtDisconnect = function(dt, direct)
         if direct or get(replay)~=0 or get(onGround)~=0 or get(ap)~=2
-            or get(alpha)<=ALPHA_PROT then
+            or get(alpha)<=alphaProt() then
             aboveProtTime=0
             return
         end
@@ -758,7 +764,7 @@ end
 -- value; the RLE's 1.5-2 s is for INHIBITED manual airbrake retraction.
 local ROLL_SPOILER_RATE = 19.5/1
 local function bankEnvelope(aoa, speed)
-    local aoaMix = clamp((aoa-ALPHA_PROT)/(ALPHA_LIMIT-ALPHA_PROT),0,1)
+    local aoaMix = clamp((aoa-alphaProt())/(alphaLimit()-alphaProt()),0,1)
     local speedMix = clamp((speed-BANK_SPEED_LOW)/
         (BANK_SPEED_HIGH-BANK_SPEED_LOW),0,1)
     -- At alpha PROT: 35 hold / 61..54 maximum. At alpha LIMIT:
@@ -1057,7 +1063,7 @@ local function updateBank(dt, rollInput, bank, aoa, speed, airborne)
         -- in the first frame after release. The hold gain remains 1.4.
         local damping=clamp(neutralRollTime/2,0,1)
         local rateWeight=1
-        if math.abs(bank)<holdLimit and aoa<ALPHA_PROT then
+        if math.abs(bank)<holdLimit and aoa<alphaProt() then
             rateWeight=mix(RELEASE_RATE_WEIGHT,1,
                 clamp(neutralRollTime/RELEASE_BLEND_TIME,0,1))
         end
@@ -1146,7 +1152,7 @@ local actualElevatorR = ref(wing.."elevator1_deg[9]")
 local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rateCommand, elevator)
     pitchLogTime = pitchLogTime+dt
     local relevant = (not airborne and speed>40 and math.abs(stick)>0.10)
-        or (airborne and speed<220 and (math.abs(stick)>0.12 or aoa>ALPHA_PROT-1))
+        or (airborne and speed<220 and (math.abs(stick)>0.12 or aoa>alphaProt()-1))
     if not relevant then
         pitchLogTime = 0
     elseif pitchLogTime>=0.5 and type(logInfo)=="function" then
@@ -1160,7 +1166,8 @@ end
 
 local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, apMode)
     local neutral = math.abs(stick)<=0.035
-    local pitchRecovery = airborne and ra>30 and aoa>ALPHA_PROT
+    local aProt, aLim = alphaProt(), alphaLimit()
+    local pitchRecovery = airborne and ra>30 and aoa>aProt
 	if not airborne then
 		pitchRateIntegral, pitchGIntegral = 0, 0
     end
@@ -1192,13 +1199,12 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
 
     -- Alpha, load factor and high pitch are independent protections.
     -- Nose-down recovery always remains available.
-    if airborne and ra>30 and aoa>ALPHA_PROT then
+    if airborne and ra>30 and aoa>aProt then
         if rateCommand>0 then
-            rateCommand=rateCommand*clamp((ALPHA_LIMIT-aoa)/
-                (ALPHA_LIMIT-ALPHA_PROT),0,1)
+            rateCommand=rateCommand*clamp((aLim-aoa)/(aLim-aProt),0,1)
         end
-        if aoa>ALPHA_LIMIT then
-            rateCommand=math.min(rateCommand,1.5*(ALPHA_LIMIT-aoa))
+        if aoa>aLim then
+            rateCommand=math.min(rateCommand,1.5*(aLim-aoa))
         end
     end
     local g=get(loadFactor)
@@ -1224,7 +1230,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
-    local gError=gCommand-(pitchLoadFiltered-1+0.32*get(q))
+    local gError=gCommand-(pitchLoadFiltered-1+0.18*get(q))
     -- C* damping, like the real law: pitch-rate feedback is the primary
     -- oscillation sink; P stays at full authority. A faster actuator (80
     -- deg/s, EHS class) restores the phase margin the surface filter cost.
@@ -1273,7 +1279,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     end
     -- RLE HSCS: during alpha protection, automatic stabilizer trim unlocks
     -- only when the integral of the nose-down elevator command reaches 15
-    -- deg·s while alpha stays above ALPHA_LIMIT (alphaFLOOR).
+    -- deg·s while alpha stays above the alpha-limit (alphaFLOOR).
     if pitchRecovery and elevator<0 then
         trimGuard.int=trimGuard.int-elevator*dt
     elseif not pitchRecovery then
@@ -1283,7 +1289,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     logPitchState(dt,stick,attitude,aoa,speed,ra,airborne,rateCommand,elevator)
     elevator=writeElevators(elevator,dt)
     -- HSCS checks absolute normal load (0.8..1.2 g), not excess above 1 g.
-    return elevator,1+gCommand,aoa>=ALPHA_PROT or attitude>20 or attitude< -10
+    return elevator,1+gCommand,aoa>=aProt or attitude>20 or attitude< -10
         or speed>=350 or get(mach)>=0.84
 end
 
