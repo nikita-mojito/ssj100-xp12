@@ -1289,13 +1289,13 @@ local gError=gCommand-(pitchLoadFiltered-1+0.0*(get(q)-rateCommand)) -- TEST BUI
         ((rawGCommand>minG-1 and rawGCommand<maxG-1)
          or (rawGCommand>=maxG-1 and rateError<0)
          or (rawGCommand<=minG-1 and rateError>0)) then
-        pitchRateIntegral=clamp(pitchRateIntegral+rateError*dt,-7,7)
+        pitchRateIntegral=clamp(pitchRateIntegral+0*rateError*dt,-7,7) -- TEST: I disabled
     end
     if not protectionLimited and
         ((rawFeedback>-22 and rawFeedback<27)
          or (rawFeedback>=27 and gError<0)
          or (rawFeedback<=-22 and gError>0)) then
-        pitchGIntegral=clamp(pitchGIntegral+gError*dt,-12,12)
+        pitchGIntegral=clamp(pitchGIntegral+0*gError*dt,-12,12) -- TEST: I disabled
     end
     -- Smooth load-factor limiting. The old hard clamp (elevator<=0 the
     -- instant g crossed the limit) switched the loop structure
