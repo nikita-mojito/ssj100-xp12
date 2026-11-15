@@ -1281,12 +1281,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
          or (rawGCommand<=minG-1 and rateError>0)) then
         pitchRateIntegral=clamp(pitchRateIntegral+0*rateError*dt,-7,7) -- TEST: I disabled
     end
-    if not protectionLimited and
-        ((rawFeedback>-22 and rawFeedback<27)
-         or (rawFeedback>=27 and 0<0)
-         or (rawFeedback<=-22 and 0>0)) then
-        pitchGIntegral=clamp(pitchGIntegral+0*dt,-12,12) -- TEST: I disabled
-    end
+    -- TEST: integrator windup guards removed with the feedback path
     -- Smooth load-factor limiting. The old hard clamp (elevator<=0 the
     -- instant g crossed the limit) switched the loop structure
     -- discontinuously and limit-cycled the surface while the protection
