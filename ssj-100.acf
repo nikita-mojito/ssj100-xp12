@@ -54163,7 +54163,7 @@ P acf/_additonal_gear_flatplate 0.000000000
 P acf/_ai_can_fly 0
 P acf/_ailn1_cratR 0.200000003
 P acf/_ailn1_cratT 0.200000003
-P acf/_ailn1_dn 27.000000000
+P acf/_ailn1_dn 14.000000000
 P acf/_ailn1_flaps 0.000000000
 P acf/_ailn1_max_sweep_rat 1.000000000
 P acf/_ailn1_pitch 0.000000000
@@ -54171,12 +54171,12 @@ P acf/_ailn1_rat1 1.000000000
 P acf/_ailn1_rat2 1.000000000
 P acf/_ailn1_sbrk 0.000000000
 P acf/_ailn1_sbrk_gnd_only 0
-P acf/_ailn1_up 15.000000000
+P acf/_ailn1_up 8.000000000
 P acf/_ailn1_v1 0.000000000
 P acf/_ailn1_v2 999.000000000
 P acf/_ailn2_cratR 0.200000003
 P acf/_ailn2_cratT 0.200000003
-P acf/_ailn2_dn 27.000000000
+P acf/_ailn2_dn 14.000000000
 P acf/_ailn2_flaps 0.000000000
 P acf/_ailn2_max_sweep_rat 1.000000000
 P acf/_ailn2_pitch 0.000000000
@@ -54184,7 +54184,7 @@ P acf/_ailn2_rat1 1.000000000
 P acf/_ailn2_rat2 1.000000000
 P acf/_ailn2_sbrk 0.000000000
 P acf/_ailn2_sbrk_gnd_only 0
-P acf/_ailn2_up 15.000000000
+P acf/_ailn2_up 8.000000000
 P acf/_ailn2_v1 0.000000000
 P acf/_ailn2_v2 999.000000000
 P acf/_ailn_def_time 0.000000000
