@@ -1164,11 +1164,18 @@ local actualElevatorL = ref(wing.."elevator1_deg[8]")
 local actualElevatorR = ref(wing.."elevator1_deg[9]")
 local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rateCommand, elevator)
     pitchLogTime = pitchLogTime+dt
-    local relevant = (not airborne and speed>40 and math.abs(stick)>0.10)
+    -- Hands-off oscillation hunt: with the stick neutral, any sustained
+    -- pitch rate or load-factor deviation is abnormal - log it densely at
+    -- any speed. This is the case the old condition could never see.
+    local handsOff = airborne and math.abs(stick)<=0.035
+        and (math.abs(get(q))>0.6 or math.abs(get(loadFactor)-1)>0.12)
+    local relevant = handsOff
+        or (not airborne and speed>40 and math.abs(stick)>0.10)
         or (airborne and speed<220 and (math.abs(stick)>0.12 or aoa>alphaProt()-1))
+    local interval = handsOff and 0.25 or 0.5
     if not relevant then
         pitchLogTime = 0
-    elseif pitchLogTime>=0.5 and type(logInfo)=="function" then
+    elseif pitchLogTime>=interval and type(logInfo)=="function" then
         logInfo(string.format("[SSJ PITCH DEBUG] IAS=%.1f RA=%.1f THETA=%.2f ALPHA=%.2f Q=%.2f G=%.2f STICK=%.3f RATE_CMD=%.2f ELEV=%.2f EL=%.2f ER=%.2f STAB=%.2f FLAP=%.2f M_AERO=%.0f M_TOTAL=%.0f M_PLUG=%.0f",
             speed,ra,attitude,aoa,get(q),get(loadFactor),stick,rateCommand,elevator,
             get(actualElevatorL),get(actualElevatorR),get(stab),36*get(flapActual),
