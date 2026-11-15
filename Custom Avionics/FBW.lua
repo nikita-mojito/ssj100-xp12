@@ -836,9 +836,8 @@ end
 local function writeElevators(noseUp, dt)
     -- Existing airframe uses the opposite sign on the right stabilizer strip.
     -- Pitch actuator: filter the frame-to-frame FBW command noise (tau 0.08 s)
-    -- and move the surface at a 60 deg/s actuator-limited rate, like the roll
-    -- and yaw channels. State lives in one table to stay under SASL's
-    -- 200-local limit for the main chunk.
+    -- and move the surface at an 80 deg/s actuator-limited rate (EHS class),
+    -- like the roll and yaw channels.
     local command = clamp(noseUp, -22, 27)
     if trimGuard.elev==nil then
         -- On FBW takeover start from the commanded deflection; the raw loop
@@ -848,7 +847,7 @@ local function writeElevators(noseUp, dt)
     local fraction=1-math.exp(-dt/0.08)
     trimGuard.elev.target=trimGuard.elev.target+
         fraction*(command-trimGuard.elev.target)
-    trimGuard.elev.pos=move(trimGuard.elev.pos,trimGuard.elev.target,60*dt)
+    trimGuard.elev.pos=move(trimGuard.elev.pos,trimGuard.elev.target,80*dt)
     writeAll(elevatorL, -trimGuard.elev.pos)
     writeAll(elevatorR, -trimGuard.elev.pos)
     -- Return the actually applied (smoothed) deflection so the automatic
@@ -1225,7 +1224,10 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
-    local gError=gCommand-(pitchLoadFiltered-1+0.25*get(q))
+    local gError=gCommand-(pitchLoadFiltered-1+0.32*get(q))
+    -- C* damping, like the real law: pitch-rate feedback is the primary
+    -- oscillation sink; P stays at full authority. A faster actuator (80
+    -- deg/s, EHS class) restores the phase margin the surface filter cost.
     -- Pitch-rate feedback is the real C* damper: P=9.5 with the actuator lag
     -- hunts without it, a stronger q term bleeds the oscillation energy while
     -- leaving static authority untouched (q ~ 0 in a steady manoeuvre).
