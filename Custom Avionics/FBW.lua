@@ -1186,11 +1186,11 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
         if apMode then
             -- AFCS guidance comfort limits: the AP never flies the aircraft
             -- like a hand on full stick. The SSJ docs give no numeric pitch
-            -- rate limit; typical transport AFCS targets are ~2.5 deg/s with
-            -- ~1.2 deg/s^2 acceleration, which keeps captures gentle.
-            local rc=clamp(rateCommand,-2.5,2.5)
+            -- rate limit; typical transport AFCS targets are ~3 deg/s with
+            -- ~2 deg/s^2 acceleration, which keeps captures firm but gentle.
+            local rc=clamp(rateCommand,-3,3)
             local prev=trimGuard.apRate or 0
-            rc=clamp(rc,prev-1.2*dt,prev+1.2*dt)
+            rc=clamp(rc,prev-2*dt,prev+2*dt)
             trimGuard.apRate=rc
             rateCommand=rc
         end
@@ -1385,6 +1385,7 @@ local apV={
     enabled=true,
     stick=0,
     holdVs=nil,
+    sm=nil,
     vsi=ref("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"),
     alt=ref("sim/cockpit2/gauges/indicators/altitude_ft_pilot"),
     altDial=ref("sim/cockpit/autopilot/altitude"),
@@ -1402,7 +1403,9 @@ local function updateApVertical(dt)
         desired=clamp(vvi-get(apV.gs)*450,-1500,800)
     elseif get(apV.altStatus)==2 then
         -- ALT capture: proportional altitude error expressed as a V/S target.
-        desired=clamp((get(apV.altDial)-get(apV.alt))*0.8,-1500,1500)
+        -- Gain 0.55 with profile shaping below: a P-only loop over a double
+        -- integrator overshoots by construction at higher gains.
+        desired=clamp((get(apV.altDial)-get(apV.alt))*0.55,-1500,1500)
     elseif get(apV.vviStatus)==2 or get(activeVertMode)>0 then
         -- Selected V/S, or CLB/DES managed by updateVerticalMode.
         desired=get(vviCommand)
@@ -1412,11 +1415,17 @@ local function updateApVertical(dt)
         if apV.holdVs==nil then apV.holdVs=vvi end
         desired=apV.holdVs
     end
+    -- Setpoint shaping: the V/S target slews instead of jumping (capture
+    -- profile), so the pitch command never commands against a stale large
+    -- vertical speed. This is what removes the level-off balloon/dip.
+    if apV.sm==nil then apV.sm=desired end
+    apV.sm=apV.sm+(1-math.exp(-dt/1.5))*(desired-apV.sm)
+    desired=apV.sm
     -- V/S error with pitch-rate damping: the un-damped loop double-integrates
-    -- (V/S -> attitude -> V/S) and rings. 100 fpm of command per deg/s of
+    -- (V/S -> attitude -> V/S) and rings. 140 fpm of command per deg/s of
     -- pitch rate opposes the swing. Full stick at 1800 fpm error; slow slews.
-    local target=clamp(((desired-vvi)-100*get(q))/1800,-1,1)
-    apV.stick=move(apV.stick,target,0.5*dt)
+    local target=clamp(((desired-vvi)-140*get(q))/1800,-1,1)
+    apV.stick=move(apV.stick,target,0.6*dt)
     return apV.stick
 end
 
@@ -1452,7 +1461,7 @@ function update()
     if not apVirtualPitch then
         -- Re-arm the vertical law: next engagement latches the current V/S
         -- and the virtual stick starts from neutral.
-        apV.stick, apV.holdVs = 0, nil
+        apV.stick, apV.holdVs, apV.sm = 0, nil, nil
     end
     -- FBW owns the actuators in NORMAL, including AP-driven MFS. Native AP
     -- commands are passed through below; DIRECT/replay releases the override.
