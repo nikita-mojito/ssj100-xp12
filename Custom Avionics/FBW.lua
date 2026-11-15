@@ -1162,7 +1162,9 @@ local pitchMomentTotal = ref("sim/flightmodel/forces/M_total")
 local pitchMomentPlugin = ref("sim/flightmodel/forces/M_plug_acf")
 local actualElevatorL = ref(wing.."elevator1_deg[8]")
 local actualElevatorR = ref(wing.."elevator1_deg[9]")
-local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rateCommand, elevator)
+local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rateCommand, elevator, bank)
+    local apState=get(ap)
+    local apCmd=apV.enabled and apV.stick or 0
     pitchLogTime = pitchLogTime+dt
     -- Hands-off oscillation hunt: with the stick neutral, any sustained
     -- pitch rate or load-factor deviation is abnormal - log it densely at
@@ -1176,8 +1178,8 @@ local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rate
     if not relevant then
         pitchLogTime = 0
     elseif pitchLogTime>=interval and type(logInfo)=="function" then
-        logInfo(string.format("[SSJ PITCH DEBUG] IAS=%.1f RA=%.1f THETA=%.2f ALPHA=%.2f Q=%.2f G=%.2f STICK=%.3f RATE_CMD=%.2f ELEV=%.2f EL=%.2f ER=%.2f STAB=%.2f FLAP=%.2f M_AERO=%.0f M_TOTAL=%.0f M_PLUG=%.0f",
-            speed,ra,attitude,aoa,get(q),get(loadFactor),stick,rateCommand,elevator,
+        logInfo(string.format("[SSJ PITCH DEBUG] IAS=%.1f RA=%.1f THETA=%.2f ALPHA=%.2f Q=%.2f G=%.2f STICK=%.3f BANK=%.1f AP=%d APCMD=%.2f RATE_CMD=%.2f ELEV=%.2f EL=%.2f ER=%.2f STAB=%.2f FLAP=%.2f M_AERO=%.0f M_TOTAL=%.0f M_PLUG=%.0f",
+            speed,ra,attitude,aoa,get(q),get(loadFactor),stick,bank,apState,apCmd,rateCommand,elevator,
             get(actualElevatorL),get(actualElevatorR),get(stab),36*get(flapActual),
             get(pitchMomentAero),get(pitchMomentTotal),get(pitchMomentPlugin)))
         pitchLogTime = 0
@@ -1331,7 +1333,7 @@ local gError=gCommand-(pitchLoadFiltered-1+0.0*(get(q)-rateCommand)) -- TEST BUI
     end
     trimGuard.afloor=pitchRecovery and trimGuard.int>=15
     elevator=pitchSlew(elevator,dt)
-    logPitchState(dt,stick,attitude,aoa,speed,ra,airborne,rateCommand,elevator)
+    logPitchState(dt,stick,attitude,aoa,speed,ra,airborne,rateCommand,elevator,bank)
     elevator=writeElevators(elevator,dt)
     -- HSCS checks absolute normal load (0.8..1.2 g), not excess above 1 g.
     return elevator,1+gCommand,aoa>=aProt or attitude>20 or attitude< -10
