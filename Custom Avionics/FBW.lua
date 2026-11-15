@@ -810,7 +810,6 @@ local function resetControl()
     bankIntegral, rollTrim, rollRateIntegral = 0, 0, 0
     pitchRateIntegral, pitchGIntegral = 0, 0
     trimGuard.int, trimGuard.afloor = 0, false
-    trimGuard.apRate=nil
     pitchLoadFiltered=nil
     yawIntegral = 0
     slipFiltered, rudderTargetFiltered, rudderPosition = nil, nil, nil
@@ -1183,17 +1182,6 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
         neutralPitchTime=1
         rateWeight=1
         rateCommand=8*clamp(stick,-1,1)
-        if apMode then
-            -- AFCS guidance comfort limits: the AP never flies the aircraft
-            -- like a hand on full stick. The SSJ docs give no numeric pitch
-            -- rate limit; typical transport AFCS targets are ~3 deg/s with
-            -- ~2 deg/s^2 acceleration, which keeps captures firm but gentle.
-            local rc=clamp(rateCommand,-3,3)
-            local prev=trimGuard.apRate or 0
-            rc=clamp(rc,prev-2*dt,prev+2*dt)
-            trimGuard.apRate=rc
-            rateCommand=rc
-        end
     end
     wasPitchNeutral=neutral
     wasPitchRecovery=pitchRecovery
@@ -1238,9 +1226,8 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
     local gError=gCommand-(pitchLoadFiltered-1+0.16*get(q))
-    -- P=9.5 gave the authority back but the lagging surface hunted again
-    -- after stick release. Lower P plus doubled pitch-rate damping: the q
-    -- term bleeds oscillation energy without costing static authority.
+    -- P=9.5 gave authority but the lagging surface hunted after stick
+    -- release; q-damping 0.16 bleeds oscillation without costing authority.
     local rawFeedback=8.0*gError+1.8*pitchGIntegral
     local feedback=clamp(rawFeedback,-22,27)
     local direct=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
@@ -1386,7 +1373,6 @@ local apV={
     enabled=true,
     stick=0,
     holdVs=nil,
-    sm=nil,
     vsi=ref("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"),
     alt=ref("sim/cockpit2/gauges/indicators/altitude_ft_pilot"),
     altDial=ref("sim/cockpit/autopilot/altitude"),
@@ -1396,37 +1382,43 @@ local apV={
 }
 
 local function updateApVertical(dt)
+    -- Cascaded AFCS structure, like the real SSJ AP: the outer loop computes
+    -- a TARGET PITCH ATTITUDE for the active mode; the inner loop flies the
+    -- C* law to that attitude. Attitude feedback makes the loop a damped
+    -- second-order system by construction, instead of the ringing P-on-V/S
+    -- loop a direct stick command produces over a double integrator.
     local vvi=get(apV.vsi)
-    local desired
+    local theta=get(theta)
+    local thetaCmd
     if get(glideslopeStatus)==2 then
-        -- G/S capture: fly the beam. vdef > 0 means the beam is above the
-        -- aircraft -> climb back to it.
-        desired=clamp(vvi-get(apV.gs)*450,-1500,800)
+        -- G/S capture: beam error in dots -> pitch correction, absolute
+        -- attitude target (vdef > 0 = beam above the aircraft -> pitch up).
+        thetaCmd=clamp(-get(apV.gs)*2.5,-5,5)
     elseif get(apV.altStatus)==2 then
-        -- ALT capture: proportional altitude error expressed as a V/S target.
-        -- Gain 0.55 with profile shaping below: a P-only loop over a double
-        -- integrator overshoots by construction at higher gains.
-        desired=clamp((get(apV.altDial)-get(apV.alt))*0.55,-1500,1500)
-    elseif get(apV.vviStatus)==2 or get(activeVertMode)>0 then
-        -- Selected V/S, or CLB/DES managed by updateVerticalMode.
-        desired=get(vviCommand)
-        apV.holdVs=desired
+        -- ALT capture/hold: proportional on altitude error, with V/S
+        -- anticipation so the stored climb/descent rate does not balloon
+        -- through the target (the -vvi term starts easing off early).
+        thetaCmd=clamp((get(apV.altDial)-get(apV.alt))*0.006-vvi*0.0012,-8,8)
     else
-        -- No vertical mode: hold the V/S current when the mode dropped out.
-        if apV.holdVs==nil then apV.holdVs=vvi end
-        desired=apV.holdVs
+        local desired
+        if get(apV.vviStatus)==2 or get(activeVertMode)>0 then
+            -- Selected V/S, or CLB/DES managed by updateVerticalMode.
+            desired=get(vviCommand)
+            apV.holdVs=desired
+        else
+            -- No vertical mode: hold the V/S current when the mode dropped out.
+            if apV.holdVs==nil then apV.holdVs=vvi end
+            desired=apV.holdVs
+        end
+        -- VS mode: attitude target proportional to the V/S error.
+        thetaCmd=clamp((desired-vvi)*0.004,-6,6)
     end
-    -- Setpoint shaping: the V/S target slews instead of jumping (capture
-    -- profile), so the pitch command never commands against a stale large
-    -- vertical speed. This is what removes the level-off balloon/dip.
-    if apV.sm==nil then apV.sm=desired end
-    apV.sm=apV.sm+(1-math.exp(-dt/1.5))*(desired-apV.sm)
-    desired=apV.sm
-    -- V/S error with pitch-rate damping: the un-damped loop double-integrates
-    -- (V/S -> attitude -> V/S) and rings. 140 fpm of command per deg/s of
-    -- pitch rate opposes the swing. Full stick at 1800 fpm error; slow slews.
-    local target=clamp(((desired-vvi)-140*get(q))/1800,-1,1)
-    apV.stick=move(apV.stick,target,0.6*dt)
+    -- Inner attitude loop: stick from attitude error with pitch-rate damping.
+    -- rateCommand = 8*stick ~= 1.33*thetaErr - 0.48*q: a properly damped
+    -- attitude tracker, not a bare integrator chain.
+    local thetaErr=clamp(thetaCmd-theta,-10,10)
+    local target=clamp(thetaErr/6-0.06*get(q),-1,1)
+    apV.stick=move(apV.stick,target,0.8*dt)
     return apV.stick
 end
 
@@ -1462,7 +1454,7 @@ function update()
     if not apVirtualPitch then
         -- Re-arm the vertical law: next engagement latches the current V/S
         -- and the virtual stick starts from neutral.
-        apV.stick, apV.holdVs, apV.sm = 0, nil, nil
+        apV.stick, apV.holdVs = 0, nil
     end
     -- FBW owns the actuators in NORMAL, including AP-driven MFS. Native AP
     -- commands are passed through below; DIRECT/replay releases the override.
