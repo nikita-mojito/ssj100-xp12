@@ -1481,9 +1481,17 @@ local function updateApVertical(dt)
     return apV.stick
 end
 
+local fbwStampShown=false
 function update()
     local dt=get(dtRef)
     if dt<=0 then return end
+    if not fbwStampShown then
+        fbwStampShown=true
+        if type(logInfo)=="function" then
+            logInfo("[SSJ FBW] build 2026-11-16: pitch P=11 I=2.6 qDamp=0.35 slew=40deg/s, "..
+                "soft-att-limit, smooth g-limit (2.5/-1 clean, 2.0/0 flaps), alpha band 11/12.5 clean 8/9 flaps")
+        end
+    end
     local protectionDt=dt -- elapsed time, before the control-loop timestep cap
     dt=math.min(dt,0.1) -- prevent time jumps from winding up controllers
 
