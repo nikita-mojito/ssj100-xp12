@@ -810,6 +810,7 @@ local function resetControl()
     bankIntegral, rollTrim, rollRateIntegral = 0, 0, 0
     pitchRateIntegral, pitchGIntegral = 0, 0
     trimGuard.int, trimGuard.afloor = 0, false
+    trimGuard.apRate=nil
     pitchLoadFiltered=nil
     yawIntegral = 0
     slipFiltered, rudderTargetFiltered, rudderPosition = nil, nil, nil
@@ -1182,6 +1183,17 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
         neutralPitchTime=1
         rateWeight=1
         rateCommand=8*clamp(stick,-1,1)
+        if apMode then
+            -- AFCS guidance comfort limits: the AP never flies the aircraft
+            -- like a hand on full stick. The SSJ docs give no numeric pitch
+            -- rate limit; typical transport AFCS targets are ~2.5 deg/s with
+            -- ~1.2 deg/s^2 acceleration, which keeps captures gentle.
+            local rc=clamp(rateCommand,-2.5,2.5)
+            local prev=trimGuard.apRate or 0
+            rc=clamp(rc,prev-1.2*dt,prev+1.2*dt)
+            trimGuard.apRate=rc
+            rateCommand=rc
+        end
     end
     wasPitchNeutral=neutral
     wasPitchRecovery=pitchRecovery
