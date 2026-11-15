@@ -1147,6 +1147,15 @@ local function updateBank(dt, rollInput, bank, aoa, speed, airborne)
     writeAilerons(demand,dt)
 end
 
+-- Transport-aircraft elevator slew limit: the surface cannot whip
+-- rail-to-rail, which is what fed the pitch limit cycle.
+local pitchCmdPrev = 0
+local function pitchSlew(target,dt)
+    local maxStep=40*dt
+    pitchCmdPrev=pitchCmdPrev+clamp(target-pitchCmdPrev,-maxStep,maxStep)
+    return pitchCmdPrev
+end
+
 local pitchLogTime = 0
 local pitchMomentAero = ref("sim/flightmodel/forces/M_aero")
 local pitchMomentTotal = ref("sim/flightmodel/forces/M_total")
@@ -1199,8 +1208,14 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
 
     -- Full stick can reach +28/-20. Releasing above +20/below -10
     -- automatically returns the aircraft to the applicable hold boundary.
-    if attitude>=28 then rateCommand=math.min(rateCommand,2*(28-attitude)) end
-    if attitude<=-20 then rateCommand=math.max(rateCommand,2*(-20-attitude)) end
+    -- Pitch-attitude limits: gentle proportional return to the boundary,
+    -- capped at 2 deg/s. The previous uncapped gain (2 deg/s per degree)
+    -- demanded a full elevator reversal at the limit and limit-cycled
+    -- against the stick demand in a dive (ELEV rail-to-rail, G swinging).
+    if attitude>=28 then rateCommand=math.min(rateCommand,
+        clamp(0.6*(28-attitude),-2,2)) end
+    if attitude<=-20 then rateCommand=math.max(rateCommand,
+        clamp(0.6*(-20-attitude),-2,2)) end
 
     -- Alpha, load factor and high pitch are independent protections.
     -- Nose-down recovery always remains available.
@@ -1268,8 +1283,8 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- discontinuously and limit-cycled the surface while the protection
     -- was active. A continuous proportional term keeps the same authority
     -- with no switching.
-    elevator=elevator-45*clamp(g-maxG,0,0.4)
-    elevator=elevator+45*clamp(minG-g,0,0.4)
+    elevator=elevator-25*clamp(g-maxG,0,0.6)
+    elevator=elevator+25*clamp(minG-g,0,0.6)
     if not airborne and speed>40 and attitude+0.5*math.max(get(q),0)>=12 then
         elevator=math.min(elevator,0) -- takeoff tailstrike anticipation
     end
@@ -1296,6 +1311,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
         trimGuard.int=0
     end
     trimGuard.afloor=pitchRecovery and trimGuard.int>=15
+    elevator=pitchSlew(elevator,dt)
     logPitchState(dt,stick,attitude,aoa,speed,ra,airborne,rateCommand,elevator)
     elevator=writeElevators(elevator,dt)
     -- HSCS checks absolute normal load (0.8..1.2 g), not excess above 1 g.
