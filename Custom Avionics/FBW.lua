@@ -1264,7 +1264,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- reads the decaying deflection and re-trims. Any stick input hands
     -- control straight back to the loop (integrators decayed, no pop).
     local fadeActive=neutral and airborne and normalWeight>=1
-        and not pitchRecovery and not apMode
+        and not pitchRecovery and g>MIN_G and g<MAX_G and not apMode
     if fadeActive then
         if not trimGuard.relActive then
             trimGuard.rel=elevator
@@ -1277,9 +1277,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     else
         trimGuard.relActive=false
     end
-    -- Protections keep the right to override even while the release fade
-    -- runs; they only CLIP the decaying value and never cancel the fade
-    -- state, so the release cannot bounce between loop and freeze.
+    -- Protections keep the right to override even while the release fade runs.
     if g>=MAX_G then elevator=math.min(elevator,0) end
     if g<=MIN_G then elevator=math.max(elevator,0) end
     -- RLE HSCS: during alpha protection, automatic stabilizer trim unlocks
