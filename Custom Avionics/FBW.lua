@@ -1237,10 +1237,11 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
-    local gError=gCommand-(pitchLoadFiltered-1+0.08*get(q))
-    -- Loop gains: P=12 assumed an instant surface and hunted once actuator
-    -- lag was added; 6.5 stopped the hunting but left too little authority.
-    local rawFeedback=9.5*gError+1.8*pitchGIntegral
+    local gError=gCommand-(pitchLoadFiltered-1+0.16*get(q))
+    -- P=9.5 gave the authority back but the lagging surface hunted again
+    -- after stick release. Lower P plus doubled pitch-rate damping: the q
+    -- term bleeds oscillation energy without costing static authority.
+    local rawFeedback=8.0*gError+1.8*pitchGIntegral
     local feedback=clamp(rawFeedback,-22,27)
     local direct=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
         or 22*clamp(rateCommand/8,-1,0)
