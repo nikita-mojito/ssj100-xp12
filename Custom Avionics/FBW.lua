@@ -1225,10 +1225,10 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
-    local gError=gCommand-(pitchLoadFiltered-1+0.16*get(q))
-    -- P=9.5 gave authority but the lagging surface hunted after stick
-    -- release; q-damping 0.16 bleeds oscillation without costing authority.
-    local rawFeedback=8.0*gError+1.8*pitchGIntegral
+    local gError=gCommand-(pitchLoadFiltered-1+0.08*get(q))
+    -- Loop gains: P=12 assumed an instant surface and hunted once actuator
+    -- lag was added; 6.5 stopped the hunting but left too little authority.
+    local rawFeedback=9.5*gError+1.8*pitchGIntegral
     local feedback=clamp(rawFeedback,-22,27)
     local direct=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
         or 22*clamp(rateCommand/8,-1,0)
@@ -1413,10 +1413,12 @@ local function updateApVertical(dt)
         -- VS mode: attitude target proportional to the V/S error.
         thetaCmd=clamp((desired-vvi)*0.004,-6,6)
     end
-    -- Inner attitude loop: stick from attitude error with pitch-rate damping.
-    -- rateCommand = 8*stick ~= 1.33*thetaErr - 0.48*q: a properly damped
-    -- attitude tracker, not a bare integrator chain.
-    local thetaErr=clamp(thetaCmd-theta,-10,10)
+    -- The attitude TARGET itself slews at 2 deg/s: a step change of the
+    -- selected vertical speed or a mode switch no longer jerks the nose;
+    -- the aircraft eases onto the new profile like the real AFCS.
+    if apV.thetaCmdSm==nil then apV.thetaCmdSm=thetaCmd end
+    apV.thetaCmdSm=move(apV.thetaCmdSm,thetaCmd,2*dt)
+    local thetaErr=clamp(apV.thetaCmdSm-theta,-10,10)
     local target=clamp(thetaErr/6-0.06*get(q),-1,1)
     apV.stick=move(apV.stick,target,0.8*dt)
     return apV.stick
@@ -1454,7 +1456,7 @@ function update()
     if not apVirtualPitch then
         -- Re-arm the vertical law: next engagement latches the current V/S
         -- and the virtual stick starts from neutral.
-        apV.stick, apV.holdVs = 0, nil
+        apV.stick, apV.holdVs, apV.thetaCmdSm = 0, nil, nil
     end
     -- FBW owns the actuators in NORMAL, including AP-driven MFS. Native AP
     -- commands are passed through below; DIRECT/replay releases the override.
