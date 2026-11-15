@@ -1224,10 +1224,15 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
-    local gError=gCommand-(pitchLoadFiltered-1+0.32*get(q))
     -- C* damping, like the real law: pitch-rate feedback is the primary
-    -- oscillation sink; P stays at full authority. A faster actuator (80
-    -- deg/s, EHS class) restores the phase margin the surface filter cost.
+    -- oscillation sink; P stays at full authority. In the neutral zone the
+    -- damper roughly doubles so the released aircraft burns its manoeuvre
+    -- energy instead of trading it back through the load loop.
+    local qDamp=0.32
+    if neutral and airborne and normalWeight>=1 and not apMode then
+        qDamp=0.6
+    end
+    local gError=gCommand-(pitchLoadFiltered-1+qDamp*get(q))
     -- Pitch-rate feedback is the real C* damper: P=9.5 with the actuator lag
     -- hunts without it, a stronger q term bleeds the oscillation energy while
     -- leaving static authority untouched (q ~ 0 in a steady manoeuvre).
@@ -1266,7 +1271,12 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- the fade would fight the load loop and pump the pitch axis.
     if neutral and airborne and normalWeight>=1 and not pitchRecovery
         and g>MIN_G and g<MAX_G and not apMode then
-        local fade=math.exp(-dt/1.5)
+        -- Pitch damper boost in the neutral zone (C* practice): while the
+        -- stick is neutral the aircraft must dissipate the manoeuvre energy
+        -- by itself, so q-feedback is roughly doubled here. The longer
+        -- release fade then carries the elevator to zero while the rotation
+        -- is still dying out, so the re-engaged loop has nothing to chase.
+        local fade=math.exp(-dt/2.2)
         elevator=elevator*fade
         pitchRateIntegral=pitchRateIntegral*fade
         pitchGIntegral=pitchGIntegral*fade
