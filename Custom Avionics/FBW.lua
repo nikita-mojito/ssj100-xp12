@@ -1264,25 +1264,13 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
 -- itself. Commanding q=-8 deg/s no longer fights 2.8 g of damping, so
 -- full-stick authority is restored; releasing the stick (command 0)
 -- damps the residual rate fully.
-local gError=gCommand-(pitchLoadFiltered-1+0.35*(get(q)-rateCommand))
-    -- C* damping, like the real law: pitch-rate feedback is the primary
-    -- oscillation sink; P stays at full authority. A faster actuator (80
-    -- deg/s, EHS class) restores the phase margin the surface filter cost.
-    -- Pitch-rate feedback is the real C* damper: P=9.5 with the actuator lag
-    -- hunts without it, a stronger q term bleeds the oscillation energy while
-    -- leaving static authority untouched (q ~ 0 in a steady manoeuvre).
-    -- Gain schedule (standard FBWCS practice): the plant's pitch
-    -- sensitivity grows with dynamic pressure, so fixed loop gains go
-    -- unstable at high speed - a hands-off limit cycle at 270-330 kt
-    -- was logged with the stick at 0.005 and no protection active.
-    -- Scale the loop by inverse dynamic pressure referenced to the
-    -- 190 kt tuning point.
-    local gainScale=clamp((190/math.max(speed,120))^2,0.3,1.2)
-    local rawFeedback=(11*gError+2.6*pitchGIntegral)*gainScale
-    local feedback=clamp(rawFeedback,-22,27)
-    local direct=(rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
-        or 22*clamp(rateCommand/8,-1,0))*gainScale
-    local elevator=clamp(mix(direct,feedback,normalWeight),-22,27)
+    -- TEST BUILD: no feedback at all. Pure stick feedforward through the
+    -- rate command (incl. protections). Binary airframe-vs-FBW diagnostic:
+    -- if it still oscillates hands-off now, the oscillation is in the
+    -- airframe physics, not the control loop.
+    local elevator=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
+        or 22*clamp(rateCommand/8,-1,0)
+    local gainScale=1 -- kept for the (disabled) g-limit terms below
     -- Each integrator checks its OWN error and asymmetric output limits.
     -- Do not accumulate a persistent nose-down demand during saturation.
     local protectionLimited=(g>=maxG and rateError>0)
@@ -1295,17 +1283,18 @@ local gError=gCommand-(pitchLoadFiltered-1+0.35*(get(q)-rateCommand))
     end
     if not protectionLimited and
         ((rawFeedback>-22 and rawFeedback<27)
-         or (rawFeedback>=27 and gError<0)
-         or (rawFeedback<=-22 and gError>0)) then
-        pitchGIntegral=clamp(pitchGIntegral+0*gError*dt,-12,12) -- TEST: I disabled
+         or (rawFeedback>=27 and 0<0)
+         or (rawFeedback<=-22 and 0>0)) then
+        pitchGIntegral=clamp(pitchGIntegral+0*dt,-12,12) -- TEST: I disabled
     end
     -- Smooth load-factor limiting. The old hard clamp (elevator<=0 the
     -- instant g crossed the limit) switched the loop structure
     -- discontinuously and limit-cycled the surface while the protection
     -- was active. A continuous proportional term keeps the same authority
     -- with no switching.
-    elevator=elevator-25*gainScale*clamp(g-maxG,0,0.6)
-    elevator=elevator+25*gainScale*clamp(minG-g,0,0.6)
+    -- TEST: g-limit smooth feedback disabled
+    --elevator=elevator-25*gainScale*clamp(g-maxG,0,0.6)
+    --elevator=elevator+25*gainScale*clamp(minG-g,0,0.6)
     if not airborne and speed>40 and attitude+0.5*math.max(get(q),0)>=12 then
         elevator=math.min(elevator,0) -- takeoff tailstrike anticipation
     end
