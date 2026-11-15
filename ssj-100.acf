@@ -78485,7 +78485,7 @@ GROUP Main Electronic
       DATAREF sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot[0]
       SHOW_LESS 0.000000 [0]
       SHOW_EQUAL 0.000000 [0]
-      SHOW_GREATER 0.400000 sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot[0]
+      SHOW_GREATER 0.050000 sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot[0]
       LOCKED
       CLIP
       LIGHT_MODE GLASS_TRANS_AUOTO
@@ -78503,7 +78503,7 @@ GROUP Main Electronic
       POS 508.000000 49.000000
       IMAGE PFD/trendneg
       DATAREF sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot[0]
-      SHOW_LESS -0.400000 sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot[0]
+      SHOW_LESS -0.050000 sim/cockpit2/gauges/indicators/airspeed_acceleration_kts_sec_pilot[0]
       SHOW_EQUAL 0.000000 [0]
       SHOW_GREATER 0.400000 [0]
       LOCKED
