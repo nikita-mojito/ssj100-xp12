@@ -635,9 +635,10 @@ do
 end
 local MAX_G = 2.5
 local MIN_G = -1.0
--- Positive-g protection follows configuration (RLE load-factor limits):
--- clean wing 2.5 g, with high-lift devices out 2.0 g.
+-- Load-factor limits follow configuration (RLE): clean wing -1..+2.5 g,
+-- with high-lift devices out 0..+2.0 g.
 local function maxGProt() return get(flapActual)>0.05 and 2.0 or MAX_G end
+local function minGProt() return get(flapActual)>0.05 and 0.0 or MIN_G end
 local STAB_MIN, STAB_MAX = -12, 2
 -- SAE AIR6052A (2022), section 4.17, table 17A, p.38: SSJ100 HSTA
 -- constant speed 0.58 deg/s with both motors; half speed with one motor.
@@ -1170,7 +1171,7 @@ end
 local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, apMode)
     local neutral = math.abs(stick)<=0.035
     local aProt, aLim = alphaProt(), alphaLimit()
-    local maxG, minG = maxGProt(), MIN_G
+    local maxG, minG = maxGProt(), minGProt()
     local pitchRecovery = airborne and ra>30 and aoa>aProt
 	if not airborne then
 		pitchRateIntegral, pitchGIntegral = 0, 0
@@ -1241,7 +1242,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- Pitch-rate feedback is the real C* damper: P=9.5 with the actuator lag
     -- hunts without it, a stronger q term bleeds the oscillation energy while
     -- leaving static authority untouched (q ~ 0 in a steady manoeuvre).
-    local rawFeedback=9.5*gError+1.8*pitchGIntegral
+    local rawFeedback=11*gError+2.6*pitchGIntegral
     local feedback=clamp(rawFeedback,-22,27)
     local direct=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
         or 22*clamp(rateCommand/8,-1,0)
