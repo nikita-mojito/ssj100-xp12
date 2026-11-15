@@ -1257,29 +1257,18 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     end
     -- RLE C* law: with the stick neutral the pilot commands 1 g, the elevator
     -- eases back to neutral and HSCS re-trims the stabilizer to carry the
-    -- load. Not for the AP: its virtual stick hovers around neutral by design.
-    -- Pragmatic release handling: on entering neutral the loop's output is
-    -- FROZEN and decays open-loop to zero. The lagging feedback loop cannot
-    -- hunt because it is out of the circuit while the stick is neutral; HSCS
-    -- reads the decaying deflection and re-trims. Any stick input hands
-    -- control straight back to the loop (integrators decayed, no pop).
-    local fadeActive=neutral and airborne and normalWeight>=1
-        and not pitchRecovery and g>MIN_G and g<MAX_G and not apMode
-    if fadeActive then
-        if not trimGuard.relActive then
-            trimGuard.rel=elevator
-            trimGuard.relActive=true
-        end
+    -- load. Fading the command out of the load loop also removes the
+    -- limit-cycle hunting that the actuator lag would otherwise excite.
+    -- Protections (alpha, load factor, tailstrike) stay in force above.
+    -- Not for the AP: its virtual stick hovers around neutral by design, so
+    -- the fade would fight the load loop and pump the pitch axis.
+    if neutral and airborne and normalWeight>=1 and not pitchRecovery
+        and g>MIN_G and g<MAX_G and not apMode then
         local fade=math.exp(-dt/1.5)
-        elevator=trimGuard.rel*fade
+        elevator=elevator*fade
         pitchRateIntegral=pitchRateIntegral*fade
         pitchGIntegral=pitchGIntegral*fade
-    else
-        trimGuard.relActive=false
     end
-    -- Protections keep the right to override even while the release fade runs.
-    if g>=MAX_G then elevator=math.min(elevator,0) end
-    if g<=MIN_G then elevator=math.max(elevator,0) end
     -- RLE HSCS: during alpha protection, automatic stabilizer trim unlocks
     -- only when the integral of the nose-down elevator command reaches 15
     -- deg·s while alpha stays above ALPHA_LIMIT (alphaFLOOR).
