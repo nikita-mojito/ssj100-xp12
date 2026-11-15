@@ -1164,7 +1164,7 @@ local actualElevatorL = ref(wing.."elevator1_deg[8]")
 local actualElevatorR = ref(wing.."elevator1_deg[9]")
 local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rateCommand, elevator, bank)
     local apState=get(ap)
-    local apCmd=apV.enabled and apV.stick or 0
+    local apCmd=FBW_AP_STICK or 0 -- set by updateApVirtual (apV is a later local)
     pitchLogTime = pitchLogTime+dt
     -- Hands-off oscillation hunt: with the stick neutral, any sustained
     -- pitch rate or load-factor deviation is abnormal - log it densely at
@@ -1499,6 +1499,7 @@ local function updateApVertical(dt)
     local thetaErr=clamp(apV.thetaCmdSm-theta,-10,10)
     local target=clamp(thetaErr/6-0.06*get(q),-1,1)
     apV.stick=move(apV.stick,target,0.8*dt)
+    FBW_AP_STICK=apV.stick -- debug: expose to logPitchState (scope-safe global)
     return apV.stick
 end
 
