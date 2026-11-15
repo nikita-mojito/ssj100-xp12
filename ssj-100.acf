@@ -55923,13 +55923,13 @@ P acf/_elec_regen_eta 0.000000000
 P acf/_elec_regen_rat 0.000000000
 P acf/_elev1_cratR 0.300000012
 P acf/_elev1_cratT 0.500000000
-P acf/_elev1_dn 22.000000000
+P acf/_elev1_dn 27.000000000
 P acf/_elev1_max_sweep_rat 1.000000000
 P acf/_elev1_rat1 1.000000000
 P acf/_elev1_rat2 1.000000000
 P acf/_elev1_sbrk 0.000000000
 P acf/_elev1_sbrk_gnd_only 0
-P acf/_elev1_up 27.000000000
+P acf/_elev1_up 22.000000000
 P acf/_elev1_v1 0.000000000
 P acf/_elev1_v2 999.000000000
 P acf/_elev2_cratR 0.000000000
