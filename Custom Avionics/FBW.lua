@@ -635,6 +635,9 @@ do
 end
 local MAX_G = 2.5
 local MIN_G = -1.0
+-- Positive-g protection follows configuration (RLE load-factor limits):
+-- clean wing 2.5 g, with high-lift devices out 2.0 g.
+local function maxGProt() return get(flapActual)>0.05 and 2.0 or MAX_G end
 local STAB_MIN, STAB_MAX = -12, 2
 -- SAE AIR6052A (2022), section 4.17, table 17A, p.38: SSJ100 HSTA
 -- constant speed 0.58 deg/s with both motors; half speed with one motor.
@@ -1167,6 +1170,7 @@ end
 local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, apMode)
     local neutral = math.abs(stick)<=0.035
     local aProt, aLim = alphaProt(), alphaLimit()
+    local maxG, minG = maxGProt(), MIN_G
     local pitchRecovery = airborne and ra>30 and aoa>aProt
 	if not airborne then
 		pitchRateIntegral, pitchGIntegral = 0, 0
@@ -1212,12 +1216,12 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     pitchLoadFiltered=pitchLoadFiltered+
         (1-math.exp(-dt/0.08))*(g-pitchLoadFiltered)
     if rateCommand>0 then
-        rateCommand=rateCommand*clamp((MAX_G-g)/0.35,0,1)
+        rateCommand=rateCommand*clamp((maxG-g)/0.35,0,1)
     elseif rateCommand<0 then
-        rateCommand=rateCommand*clamp((g-MIN_G)/0.35,0,1)
+        rateCommand=rateCommand*clamp((g-minG)/0.35,0,1)
     end
-    if g>MAX_G then rateCommand=math.min(rateCommand,-2*(g-MAX_G)) end
-    if g<MIN_G then rateCommand=math.max(rateCommand,2*(MIN_G-g)) end
+    if g>maxG then rateCommand=math.min(rateCommand,-2*(g-maxG)) end
+    if g<minG then rateCommand=math.max(rateCommand,2*(minG-g)) end
 
     local v=math.max(get(tas),35)
     local turnComp=9.81/v*math.tan(bank*DEG)*math.sin(bank*DEG)
@@ -1229,7 +1233,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- gCommand is relative to 1 g: -2 requests the MIN_G=-1 g limit.
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
-    local gCommand=clamp(rawGCommand,MIN_G-1,MAX_G-1)
+    local gCommand=clamp(rawGCommand,minG-1,maxG-1)
     local gError=gCommand-(pitchLoadFiltered-1+0.18*get(q))
     -- C* damping, like the real law: pitch-rate feedback is the primary
     -- oscillation sink; P stays at full authority. A faster actuator (80
@@ -1244,12 +1248,12 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     local elevator=clamp(mix(direct,feedback,normalWeight),-22,27)
     -- Each integrator checks its OWN error and asymmetric output limits.
     -- Do not accumulate a persistent nose-down demand during saturation.
-    local protectionLimited=(g>=MAX_G and rateError>0)
-        or (g<=MIN_G and rateError<0)
+    local protectionLimited=(g>=maxG and rateError>0)
+        or (g<=minG and rateError<0)
     if not protectionLimited and
-        ((rawGCommand>MIN_G-1 and rawGCommand<MAX_G-1)
-         or (rawGCommand>=MAX_G-1 and rateError<0)
-         or (rawGCommand<=MIN_G-1 and rateError>0)) then
+        ((rawGCommand>minG-1 and rawGCommand<maxG-1)
+         or (rawGCommand>=maxG-1 and rateError<0)
+         or (rawGCommand<=minG-1 and rateError>0)) then
         pitchRateIntegral=clamp(pitchRateIntegral+rateError*dt,-7,7)
     end
     if not protectionLimited and
@@ -1258,8 +1262,13 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
          or (rawFeedback<=-22 and gError>0)) then
         pitchGIntegral=clamp(pitchGIntegral+gError*dt,-12,12)
     end
-    if g>=MAX_G then elevator=math.min(elevator,0) end
-    if g<=MIN_G then elevator=math.max(elevator,0) end
+    -- Smooth load-factor limiting. The old hard clamp (elevator<=0 the
+    -- instant g crossed the limit) switched the loop structure
+    -- discontinuously and limit-cycled the surface while the protection
+    -- was active. A continuous proportional term keeps the same authority
+    -- with no switching.
+    elevator=elevator-45*clamp(g-maxG,0,0.4)
+    elevator=elevator+45*clamp(minG-g,0,0.4)
     if not airborne and speed>40 and attitude+0.5*math.max(get(q),0)>=12 then
         elevator=math.min(elevator,0) -- takeoff tailstrike anticipation
     end
@@ -1271,7 +1280,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- Not for the AP: its virtual stick hovers around neutral by design, so
     -- the fade would fight the load loop and pump the pitch axis.
     if neutral and airborne and normalWeight>=1 and not pitchRecovery
-        and g>MIN_G and g<MAX_G and not apMode then
+        and g>minG and g<maxG and not apMode then
         local fade=math.exp(-dt/1.5)
         elevator=elevator*fade
         pitchRateIntegral=pitchRateIntegral*fade
