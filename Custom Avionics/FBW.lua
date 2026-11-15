@@ -1264,7 +1264,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
 -- itself. Commanding q=-8 deg/s no longer fights 2.8 g of damping, so
 -- full-stick authority is restored; releasing the stick (command 0)
 -- damps the residual rate fully.
-local gError=gCommand-(pitchLoadFiltered-1+0.0*(get(q)-rateCommand)) -- TEST BUILD: damper disabled
+local gError=gCommand-(pitchLoadFiltered-1+0.35*(get(q)-rateCommand))
     -- C* damping, like the real law: pitch-rate feedback is the primary
     -- oscillation sink; P stays at full authority. A faster actuator (80
     -- deg/s, EHS class) restores the phase margin the surface filter cost.
