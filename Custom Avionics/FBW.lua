@@ -1250,7 +1250,7 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- The old -0.8 bound stopped a full forward-stick input at +0.2 g.
     local rawGCommand=0.52*rateError+0.18*pitchRateIntegral
     local gCommand=clamp(rawGCommand,minG-1,maxG-1)
-    local gError=gCommand-(pitchLoadFiltered-1+0.18*get(q))
+    local gError=gCommand-(pitchLoadFiltered-1+0.35*get(q))
     -- C* damping, like the real law: pitch-rate feedback is the primary
     -- oscillation sink; P stays at full authority. A faster actuator (80
     -- deg/s, EHS class) restores the phase margin the surface filter cost.
