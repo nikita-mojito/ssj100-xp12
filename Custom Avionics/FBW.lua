@@ -1264,10 +1264,17 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- Pitch-rate feedback is the real C* damper: P=9.5 with the actuator lag
     -- hunts without it, a stronger q term bleeds the oscillation energy while
     -- leaving static authority untouched (q ~ 0 in a steady manoeuvre).
-    local rawFeedback=11*gError+2.6*pitchGIntegral
+    -- Gain schedule (standard FBWCS practice): the plant's pitch
+    -- sensitivity grows with dynamic pressure, so fixed loop gains go
+    -- unstable at high speed - a hands-off limit cycle at 270-330 kt
+    -- was logged with the stick at 0.005 and no protection active.
+    -- Scale the loop by inverse dynamic pressure referenced to the
+    -- 190 kt tuning point.
+    local gainScale=clamp((190/math.max(speed,120))^2,0.3,1.2)
+    local rawFeedback=(11*gError+2.6*pitchGIntegral)*gainScale
     local feedback=clamp(rawFeedback,-22,27)
-    local direct=rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
-        or 22*clamp(rateCommand/8,-1,0)
+    local direct=(rateCommand>=0 and 27*clamp(rateCommand/8,0,1)
+        or 22*clamp(rateCommand/8,-1,0))*gainScale
     local elevator=clamp(mix(direct,feedback,normalWeight),-22,27)
     -- Each integrator checks its OWN error and asymmetric output limits.
     -- Do not accumulate a persistent nose-down demand during saturation.
@@ -1290,8 +1297,8 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     -- discontinuously and limit-cycled the surface while the protection
     -- was active. A continuous proportional term keeps the same authority
     -- with no switching.
-    elevator=elevator-25*clamp(g-maxG,0,0.6)
-    elevator=elevator+25*clamp(minG-g,0,0.6)
+    elevator=elevator-25*gainScale*clamp(g-maxG,0,0.6)
+    elevator=elevator+25*gainScale*clamp(minG-g,0,0.6)
     if not airborne and speed>40 and attitude+0.5*math.max(get(q),0)>=12 then
         elevator=math.min(elevator,0) -- takeoff tailstrike anticipation
     end
