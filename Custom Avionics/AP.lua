@@ -264,7 +264,7 @@ function update()
 		-- bitfield state writes elsewhere silently drop the mode, while the FMA
 		-- keeps showing CLB/DES (it reads the latched mode, not the channel),
 		-- so the aircraft could descend with CLB still annunciated.
-		if get(vvi_status) < 2 and get(GSON) ~= 2 then
+		if get(altHoldStatus) ~= 2 and get(vvi_status) < 2 and get(GSON) ~= 2 then
 			engageVS()
 		end
 	end

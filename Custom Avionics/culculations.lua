@@ -54,11 +54,29 @@ local thrustMaximum = thrustArray("sim/aircraft/engine/acf_tmax_per_engine")
 local thrustN1 = thrustArray("sim/flightmodel/engine/ENGN_N1_")
 local thrustN2 = thrustArray("sim/flightmodel/engine/ENGN_N2_")
 local thrustFF = thrustArray("sim/flightmodel/engine/ENGN_FF_")
+local thrustUse = thrustArray("sim/flightmodel/engine/ENGN_thro_use")
+local thrustQNH = globalPropertyf("sim/weather/barometer_current_inhg")
 local thrustRequested, thrustLastLever = {}, {}
 local thrustNextDiagnostic, thrustNextWarning = 0, 0
 local function thrustFinite(value)
     return type(value) == "number" and value == value
         and value ~= math.huge and value ~= -math.huge
+end
+-- Real SaM146 quadrant calibration (tuned 2026-11-17, flight-verified):
+-- the CLB detent at 75% lever travel carries the 74.48 kN climb rating; with
+-- the starter.lua detent mapping (use = 0.96 there) thrust is 71.5 kN - the
+-- real climb rating. Full travel keeps the 78 kN takeoff rating; zero travel
+-- keeps the 17 kN idle capacity.
+local thrustOAT = globalPropertyf("sim/weather/temperature_ambient_c")
+local function thrustForLever(lever)
+    -- Native N1 follows ENGN_thro_use, not frac: 2026-11-17 flight data
+    -- showed +11% TMAX at equal use moving N1 by ~1. Thrust here is only
+    -- the capacity per lever position; N1 stays with the starter.lua map
+    -- (detent 0.75 -> use 0.96).
+    if lever <= 0.75 then
+        return 17000 + 57479 * (lever / 0.75)
+    end
+    return 74479 + 3521 * ((lever - 0.75) / 0.25)
 end
 local function updateIndependentThrust()
     if get(thrustPaused) ~= 0 or get(thrustReplay) ~= 0 then return end
@@ -72,7 +90,7 @@ local function updateIndependentThrust()
         local lever = thrustGet(thrustCommand, i)
         if thrustFinite(lever) and lever >= 0 then
             lever = math.max(0, math.min(1, lever))
-            local requested = 17000 + 61000 * lever
+            local requested = thrustForLever(lever)
             local other = i == 1 and 2 or 1
             local beforeOther = thrustGet(thrustMaximum, other)
             if not thrustFinite(prior[i]) or math.abs(thrustGet(thrustMaximum, i) - requested) > 0.01 then
@@ -89,14 +107,16 @@ local function updateIndependentThrust()
         else problem = true end
     end
     if problem and now >= thrustNextWarning then
-        print(string.format("[SSJ THRUST v25] WRITE_MISMATCH PREV=%.0f/%.0f READ=%.0f/%.0f WANT=%.0f/%.0f API=%s",
+        print(string.format("[SSJ THRUST v26] WRITE_MISMATCH PREV=%.0f/%.0f READ=%.0f/%.0f WANT=%.0f/%.0f API=%s",
             prior[1], prior[2], thrustGet(thrustMaximum, 1), thrustGet(thrustMaximum, 2),
             thrustRequested[1] or -1, thrustRequested[2] or -1, thrustArrayAPI and "SASL3_ARRAY" or "SASL2_INDEX"))
         thrustNextWarning = now + 5
     end
     if now >= thrustNextDiagnostic and (changed or now >= thrustNextDiagnostic + 8) then
-        print(string.format("[SSJ THRUST v25] RUD=%.4f/%.4f TMAX=%.0f/%.0f WANT=%.0f/%.0f N1=%.2f/%.2f N2=%.2f/%.2f FF_KGH=%.1f/%.1f",
+        print(string.format("[SSJ THRUST v26] OAT=%.1f QNH=%.2f RUD=%.4f/%.4f USE=%.4f/%.4f TMAX=%.0f/%.0f WANT=%.0f/%.0f N1=%.2f/%.2f N2=%.2f/%.2f FF_KGH=%.1f/%.1f",
+            get(thrustOAT), get(thrustQNH),
             thrustGet(thrustCommand, 1), thrustGet(thrustCommand, 2),
+            thrustGet(thrustUse, 1), thrustGet(thrustUse, 2),
             thrustGet(thrustMaximum, 1), thrustGet(thrustMaximum, 2),
             thrustRequested[1] or -1, thrustRequested[2] or -1,
             thrustGet(thrustN1, 1), thrustGet(thrustN1, 2), thrustGet(thrustN2, 1), thrustGet(thrustN2, 2),
@@ -104,7 +124,7 @@ local function updateIndependentThrust()
         thrustNextDiagnostic = now + 2
     end
 end
-print("[SSJ THRUST v25] TMAX[i]=17000+61000*RUD[i]; no idle feedback in thrust capacity; "
+print("[SSJ THRUST v26] curve: 0->17kN idle, 0.75->74.48kN CLB rating (use 0.96 via starter.lua => 71.5kN, N1 89), 1.0->78kN TOGA; N1 follows USE not frac; "
     .. (thrustArrayAPI and "SASL3_ARRAY" or "SASL2_INDEX"))
 
 function update()

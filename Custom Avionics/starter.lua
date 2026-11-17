@@ -558,6 +558,39 @@ end
 -- N1, N2, fuel-flow, EGT, or maximum-thrust feedback writes.
 local IDLE_FAN_TARGET = 24.32 -- Control target; shown as 24.3 on the one-decimal indicator.
 local IDLE_N1_RELEASE_MARGIN = 0.12
+-- OAT schedule for the running-idle floor (as real): fan speed rises with
+-- ambient temperature because lower air density needs more N1 for the same
+-- idle thrust. Slope ~0.10 N1% per C is typical for high-bypass turbofans;
+-- anchor per 2026-11-17 calibration: 24.3 at +23 C. Clamped to the real
+-- idle envelope (roughly 19..30 % on the ground).
+local IDLE_FLOOR_ANCHOR_OAT = 23.0
+local IDLE_FLOOR_PER_C = 0.10
+local idleFloorOAT = globalPropertyf("sim/weather/temperature_ambient_c")
+-- Cockpit lever -> native throttle-use schedule. The real CLB detent (75% of
+-- lever travel) commands the climb rating; in the native model actual thrust
+-- is TMAX x thro_use, so without this map the detent only gets 0.75 x TMAX
+-- and N1 sits at ~71 instead of the real ~89. Above the detent the lever is
+-- already at full native demand. This aircraft owns ENGN_thro_use whenever
+-- the autothrottle is not driving it.
+local IDLE_DETENT = 0.75
+-- Native N1 follows ENGN_thro_use almost alone (verified 2026-11-17 from
+-- flight data: TMAX +11% at equal use moved N1 by ~1 only). The real CLB
+-- detent commands N1 ~89 at ISA; native use = 1.0 would give ~94.8 there,
+-- so the detent maps to 0.96 of native demand. Thrust stays TMAX x use, so
+-- culculations.lua pairs this with the 74.48 kN CLB rating: 74479 x 0.96
+-- = 71.5 kN, the real SaM146 climb rating.
+local IDLE_DETENT_USE = 0.96
+local idleAtThrustMode = globalPropertyf("ssj100/at/thrust_mode")
+local idleFinite -- forward declaration; defined after idleThrottleStates below
+local function idleLeverToUse(rud)
+    if not idleFinite(rud) then return 0 end
+    if rud < 0 then return rud end
+    if rud <= IDLE_DETENT then
+        return rud * (IDLE_DETENT_USE / IDLE_DETENT)
+    end
+    return IDLE_DETENT_USE + (1 - IDLE_DETENT_USE) * (rud - IDLE_DETENT)
+end
+local idleOverrideOwned = false
 local idlePaused = globalPropertyi("sim/time/paused")
 local idleReplay = globalPropertyi("sim/time/is_in_replay")
 local nativeAutothrottleMode = globalPropertyi("sim/cockpit2/autopilot/autothrottle_enabled")
@@ -575,7 +608,7 @@ for i = 1, 2 do
         appliedProperty = createGlobalPropertyf("eng/idle_throttle_command" .. side, 0)
     }
 end
-local function idleFinite(value)
+function idleFinite(value) -- binds the forward declaration above
     return type(value) == "number" and value == value
         and value ~= math.huge and value ~= -math.huge
 end
@@ -601,7 +634,7 @@ local function updateIndependentIdleThrottle(dt)
         -- reverse ratio and prop_mode datarefs are not required for this jet
         -- controller and could falsely block the floor on some ACF configurations.
         -- ENGN_thro_use is our actuator output, not an idle-detection input.
-        local atIdle = idleFinite(rud) and math.abs(rud) <= 0.01
+        local atIdle = idleFinite(rud) and math.abs(rud) <= 0.10
             and not nativeAutothrottleActive
         local valid = idleFinite(n1) and idleFinite(n2) and n2 >= MIN_FUEL_N2
         local runningFloor = running and healthy and valid and atIdle
@@ -616,10 +649,20 @@ local function updateIndependentIdleThrottle(dt)
             local fanRate = (s.fan - previous) / dt
             local predicted = n1 + clamp(fanRate * 0.25, -0.5, 0.5)
             -- During start, follow the programmed N1 ramp. Once running, hold
-            -- the hard idle floor at 24.32%. Only throttle is commanded; N1,
-            -- N2, fuel flow, and EGT remain native X-Plane physics outputs.
+            -- the idle floor: 24.32% at +23 C, rising ~0.10 per C with OAT
+            -- like the real engine (hot day -> higher idle, cold day -> lower).
+            -- Only throttle is commanded; N1, N2, fuel flow, and EGT remain
+            -- native X-Plane physics outputs.
+            local oatC = get(idleFloorOAT)
+            local oatDelta = idleFinite(oatC)
+                and math.max(-40, math.min(40, oatC - IDLE_FLOOR_ANCHOR_OAT)) or 0
+            local runningTarget = math.max(18.5, math.min(29.5,
+                IDLE_FAN_TARGET + IDLE_FLOOR_PER_C * oatDelta))
+            -- Adding a touch of lever inside the floor zone must RAISE the
+            -- target, never let N1 sag below idle: +30 N1% per unit of lever
+            -- across the 0..0.10 floor band (at most +3 at the band edge).
             local target = startFloor and clamp(e.targetN1, 0.2, IDLE_FAN_TARGET)
-                or IDLE_FAN_TARGET
+                or runningTarget + 30 * math.max(0, math.min(0.10, rud))
             local rate = 0
             if startFloor then
                 -- Preserve the start-up ramp that already gives the correct
@@ -642,11 +685,18 @@ local function updateIndependentIdleThrottle(dt)
                 if lowSignal < target - 0.04 then
                     local deficit = target - lowSignal
                     rate = clamp(deficit * 0.020, 0.003, 0.065)
-                elseif n1 > target + 1.0 and predicted > target + 0.75
+                    if predicted > target - 0.30 then
+                        -- Arriving at the floor: ease in so spool-up inertia
+                        -- cannot carry N1 past the band and freeze the trim
+                        -- high (that is what parked N1 at 25.2 over 24.4).
+                        rate = math.min(rate, 0.004)
+                    end
+                elseif n1 > target + 0.30 and predicted > target + 0.20
                     and fanRate > -0.10 then
-                    -- Trim down slowly only after N1 has settled high; do not
-                    -- chase normal spool-down inertia after TOGA is removed.
-                    local excess = math.min(n1, predicted) - (target + 0.75)
+                    -- Trim down slowly once N1 has settled above the band.
+                    -- The fanRate gate keeps us from chasing normal spool-down
+                    -- inertia right after TOGA is removed.
+                    local excess = math.min(n1, predicted) - (target + 0.20)
                     rate = -clamp(excess * 0.010, 0.002, 0.022)
                 end
             end
@@ -668,18 +718,41 @@ local function updateIndependentIdleThrottle(dt)
             or (not running and not startPhase) and 1
             or not atIdle and not startPhase and 2 or 4)
     end
-    if anyControllerActive then
-        local upstreamOverride = get(overrideThrottle)
-        if upstreamOverride == 0 then
-            -- The override is global: pass through the other engine's own
-            -- cockpit lever, never copy one engine's value to the other.
-            for i, e in ipairs(engines) do
-                if outputs[i] == nil then set(e.throttleUse, get(e.throttle)) end
-            end
+    -- Own ENGN_thro_use on the cockpit-lever schedule (CLB detent at 75%
+    -- travel = full native demand, see idleLeverToUse) whenever the
+    -- autothrottle is not driving the engines. Release the axis untouched
+    -- while autothrottle (native SPEED or FBW CLB/DES) or reverse thrust is
+    -- active. The override is global: each engine always gets its own lever
+    -- schedule or its own floor trim, never the other engine's value.
+    -- Freeze only while an autothrottle actually drives the engines: the FBW
+    -- thrust-mode feedback (1 SPEED, 2 CLB, 3 DES) or a natively engaged one.
+    -- autothrottle_enabled alone is not sufficient - XP12 keeps it non-zero
+    -- in states that still leave the axis to the pilot.
+    local atModeNow = get(nativeAutothrottleMode)
+    local atThrustMode = get(idleAtThrustMode)
+    local atActive = (atModeNow == 2 or atModeNow == 3)
+        or (idleFinite(atThrustMode) and atThrustMode > 0)
+    local anyReverse = false
+    for _, e in ipairs(engines) do
+        local r = get(e.throttle)
+        if idleFinite(r) and r < 0 then anyReverse = true end
+    end
+    if atActive or anyReverse then
+        if idleOverrideOwned then
+            set(overrideThrottle, 0)
+            idleOverrideOwned = false
         end
-        set(overrideThrottle, 1)
-        for i = 1, 2 do
-            if outputs[i] ~= nil then set(engines[i].throttleUse, outputs[i]) end
+    else
+        if get(overrideThrottle) == 0 then
+            set(overrideThrottle, 1)
+            idleOverrideOwned = true
+        end
+        for i, e in ipairs(engines) do
+            if outputs[i] ~= nil then
+                set(e.throttleUse, outputs[i])
+            else
+                set(e.throttleUse, idleLeverToUse(get(e.throttle)))
+            end
         end
     end
     for i, e in ipairs(engines) do

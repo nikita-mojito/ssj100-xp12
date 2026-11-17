@@ -54807,6 +54807,8 @@ P acf/_auto_rpm_EQ 0
 P acf/_auto_rpm_with_tvec 0
 P acf/_auto_sync_EQ 1
 P acf/_auto_trim_EQ 0
+P acf/_autofeather_disarm_trq 0.144999996
+P acf/_autofeather_feather_trq 0.094999999
 P acf/_autofeather_min_throttle 0.500000000
 P acf/_autopilot_logic 0
 P acf/_average_mac_acf 6.762475491
@@ -55065,7 +55067,7 @@ P acf/_cdi_auto_crs_gps1 0
 P acf/_cgX_lft -0.010000000
 P acf/_cgX_rgt 0.010000000
 P acf/_cgY 0.000000000
-P acf/_cgZ 0.000000000
+P acf/_cgZ -0.800000012
 P acf/_cgZ_aft 17.870000839
 P acf/_cgZ_fwd -6.250000000
 P acf/_cg_in_mac 1
@@ -55091,6 +55093,7 @@ P acf/_chute_z/1 0.000000000
 P acf/_chute_z/2 0.000000000
 P acf/_chute_z/count 3
 P acf/_click_step_otto_alt 10.000000000
+P acf/_click_step_otto_alt_hold 10.000000000
 P acf/_click_step_otto_vvi 100.000000000
 P acf/_click_step_radio_alt 10.000000000
 P acf/_clutch_cycle_time 30.000000000
@@ -55110,6 +55113,7 @@ P acf/_collective_en 0
 P acf/_con_smooth_ailn 2
 P acf/_con_smooth_elev 2
 P acf/_con_smooth_rudd 2
+P acf/_copilot_audio_EQ 1
 P acf/_correlator_interp/0 0.000000000
 P acf/_correlator_interp/1 0.000000000
 P acf/_correlator_interp/2 0.000000000
@@ -56088,6 +56092,8 @@ P acf/_esys_amperage/rel_startr6 0.000000000
 P acf/_esys_amperage/rel_startr7 0.000000000
 P acf/_esys_amperage/rel_stby_AOA 0.000000000
 P acf/_esys_amperage/rel_vac_pump_stby 0.000000000
+P acf/_esys_amperage/rel_wiper1 0.000000000
+P acf/_esys_amperage/rel_wiper2 0.000000000
 P acf/_esys_amperage/rel_wxr_radar 0.000000000
 P acf/_esys_amperage/rel_xpndr 1.000000000
 P acf/_esys_amperage/rel_yaw_damp 0.000000000
@@ -56228,6 +56234,8 @@ P acf/_esys_bus_bit_add/rel_startr6 0
 P acf/_esys_bus_bit_add/rel_startr7 0
 P acf/_esys_bus_bit_add/rel_stby_AOA 0
 P acf/_esys_bus_bit_add/rel_vac_pump_stby 0
+P acf/_esys_bus_bit_add/rel_wiper1 0
+P acf/_esys_bus_bit_add/rel_wiper2 0
 P acf/_esys_bus_bit_add/rel_wxr_radar 0
 P acf/_esys_bus_bit_add/rel_xpndr 3
 P acf/_esys_bus_bit_add/rel_yaw_damp 0
@@ -56261,7 +56269,7 @@ P acf/_feathered_pitch 0.000000000
 P acf/_ff_rat_idle_JET 0.039999999
 P acf/_ff_rat_idle_PRP 0.100000001
 P acf/_ff_rat_idle_turbo 0.100000001
-P acf/_file_writer_version 124311
+P acf/_file_writer_version 124419
 P acf/_fixed_max/0 3141.587158203
 P acf/_fixed_max/1 5235.978515625
 P acf/_fixed_max/2 5235.978515625
@@ -56320,8 +56328,8 @@ P acf/_fixed_role/7 0
 P acf/_fixed_role/8 0
 P acf/_fixed_role/count 9
 P acf/_flap1_cd 0.027827376
-P acf/_flap1_cl 1.045577860
-P acf/_flap1_cm -0.100000000
+P acf/_flap1_cl 1.045577884
+P acf/_flap1_cm -0.100000001
 P acf/_flap1_cratR 0.159999996
 P acf/_flap1_cratT 0.250000000
 P acf/_flap1_dn/0 0.000000000
@@ -56529,7 +56537,7 @@ P acf/_ground_pwr/2 0.000000000
 P acf/_ground_pwr/count 3
 P acf/_gyro_spooldown_time 60.000000000
 P acf/_gyro_spoolup_time 5.000000000
-P acf/_h_eqlbm 11.231833458
+P acf/_h_eqlbm 11.200664520
 P acf/_has_ADG 0
 P acf/_has_APU_bleed_air 1
 P acf/_has_APU_generator 1
@@ -57329,7 +57337,7 @@ P acf/_tat_probes/0 0
 P acf/_tat_probes/1 0
 P acf/_tat_probes/2 0
 P acf/_tat_probes/count 3
-P acf/_the_eqlbm -0.871419787
+P acf/_the_eqlbm 0.008755310
 P acf/_thro_non_vect_props_at_sin_vect 0
 P acf/_thro_x_ctr 0.000000000
 P acf/_throt_max_fwd_emr 1.000000000
@@ -80899,7 +80907,7 @@ GROUP Main Electronic
         IMAGE PFD/vs
         DATAREF [0]
         SHOW_LESS 0.000000 [0]
-        SHOW_EQUAL 0.000000 AP/active_vert_mode[0]
+        SHOW_EQUAL 2.000000 sim/cockpit2/autopilot/vvi_status[0]
         SHOW_GREATER 2.000000 sim/cockpit2/autopilot/vvi_status[0]
         LIGHT_MODE GLASS_TRANS_AUOTO
         LIGHT_RHEOSTAT 2

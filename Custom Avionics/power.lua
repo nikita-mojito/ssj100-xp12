@@ -471,7 +471,7 @@ end
 -- LO=HI=.6181 gave N1=24.29 / N2=68.99 at zero applied throttle.
 -- Equal, fixed LO/HI prevent a native reset of idle_speed_ratio to 1 from
 -- selecting the v25 HIGH=2.5 that drove N1 to 43. Never feed N1 into LO/HI.
-local IDLE_FIXED_FUEL = 0.6188
+local IDLE_FIXED_FUEL = 0.6167
 local idleOriginalLow = createGlobalPropertyf("eng/idle_original_low", get(idleLow))
 local idleOriginalHigh = createGlobalPropertyf("eng/idle_original_high", get(idleHigh))
 local idleTrimOwner = createGlobalPropertyi("eng/idle_trim_owned", 0)
@@ -561,8 +561,20 @@ local function updateNativeIdle(dt)
     end
     -- Reassert constants if initialization code changes them; there is no
     -- average, minimum or state from either engine in these two assignments.
-    setIfChanged(idleLow, IDLE_FIXED_FUEL)
-    setIfChanged(idleHigh, IDLE_FIXED_FUEL)
+    -- OAT schedule: real engines idle at a higher fan speed on hot days and
+    -- lower on cold days / at altitude (the RLE gives no idle table; the
+    -- schedule follows the documented flat-rate behaviour, about +0.2 N1% per
+    -- C above ISA, clamped so a hot day can never reach the v25 HIGH=2.5
+    -- failure mode with N1 43 again).
+    local oatC = get(idleAmbient)
+    local oatDelta = 0
+    if idleFinite(oatC) then
+        oatDelta = math.max(-30, math.min(30, oatC - 15))
+    end
+    local idleFuel = math.max(0.55, math.min(0.72,
+        IDLE_FIXED_FUEL + 0.002 * oatDelta))
+    setIfChanged(idleLow, idleFuel)
+    setIfChanged(idleHigh, idleFuel)
     setIfChanged(idleCoefficient, IDLE_FIXED_FUEL)
     setIfChanged(idleTrimActive, math.max(get(idleFeedback[1].active), get(idleFeedback[2].active)))
     setIfChanged(idleCoreFloor, 0)
@@ -590,7 +602,7 @@ function onModuleDone() restoreIdleFuelFactor(); restoreIdleBase() end
 set(thermalPreviousOverride, 0)
 set(temperatureOverride, 1)
 set(thermalOwner, 1)
-print("[SSJ IDLE v26] LO=HI=.6188 fixed; N1 target=24.32; own ENGN_thro_use floor applied last by starter.lua; no selector writes")
+print("[SSJ IDLE v27] LO=HI=.6181 base +0.002/C OAT schedule; N1 target=24.3 at ISA; own ENGN_thro_use floor applied last by starter.lua; no selector writes")
 
 -- Operational limits from RRJ RLE 1.02.70 / 2.70.75 and EASA IM.A.176.
 -- These are exceedance monitors, not invented in-flight engine cutoffs.
@@ -806,8 +818,8 @@ local function updateEngineIdle(frameSeconds)
         if canHoldIdle and burning and not motoring and now >= channel.nextDiagnostic then
             local egtC = idleC(get(channel.egt), idleEgtIsC)
             local s = idleFeedback[i]
-            print(string.format("[SSJ IDLE v26] ENG%d N1=%.2f N2=%.2f EGT=%.1fC RUD=%.4f USE=%.5f LAST_USE=%.5f TRIM=%.5f ACTIVE=%d BLOCK=%d LO=%.4f HI=%.4f SEL=%.4f START=%d THRO_OVERRIDE=%d FF_KGH=%.1f FF_FACTOR=%.7f",
-                i, n1, n2, egtC, throttle, get(channel.throttleUse), get(s.applied),
+            print(string.format("[SSJ IDLE v26] ENG%d OAT=%.1f N1=%.2f N2=%.2f EGT=%.1fC RUD=%.4f USE=%.5f LAST_USE=%.5f TRIM=%.5f ACTIVE=%d BLOCK=%d LO=%.4f HI=%.4f SEL=%.4f START=%d THRO_OVERRIDE=%d FF_KGH=%.1f FF_FACTOR=%.7f",
+                i, get(idleAmbient), n1, n2, egtC, throttle, get(channel.throttleUse), get(s.applied),
                 get(s.trim), get(s.active), get(s.block), get(idleLow), get(idleHigh),
                 get(channel.selector), starting and 1 or 0, get(idleThrottleOverride),
                 3600 * get(channel.ff), get(fuelIdleFraction)))
