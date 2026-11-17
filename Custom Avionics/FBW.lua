@@ -1240,13 +1240,17 @@ local function updatePitch(dt, stick, attitude, aoa, bank, speed, ra, airborne, 
     if pitchLoadFiltered==nil then pitchLoadFiltered=g end
     pitchLoadFiltered=pitchLoadFiltered+
         (1-math.exp(-dt/0.08))*(g-pitchLoadFiltered)
+    -- G-limiting on the rate command, made sluggish: the soft window now
+    -- opens 0.6 g before the limit (was 0.35) and the post-limit recovery
+    -- slope is gentler (1.2 deg/s per g, was 2.0), so the surface eases
+    -- off instead of being cut at the limit.
     if rateCommand>0 then
-        rateCommand=rateCommand*clamp((maxG-g)/0.35,0,1)
+        rateCommand=rateCommand*clamp((maxG-g)/0.6,0,1)
     elseif rateCommand<0 then
-        rateCommand=rateCommand*clamp((g-minG)/0.35,0,1)
+        rateCommand=rateCommand*clamp((g-minG)/0.6,0,1)
     end
-    if g>maxG then rateCommand=math.min(rateCommand,-2*(g-maxG)) end
-    if g<minG then rateCommand=math.max(rateCommand,2*(minG-g)) end
+    if g>maxG then rateCommand=math.min(rateCommand,-1.2*(g-maxG)) end
+    if g<minG then rateCommand=math.max(rateCommand,1.2*(minG-g)) end
 
     local v=math.max(get(tas),35)
     local turnComp=9.81/v*math.tan(bank*DEG)*math.sin(bank*DEG)
