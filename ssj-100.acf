@@ -55065,7 +55065,7 @@ P acf/_cdi_auto_crs_gps1 0
 P acf/_cgX_lft -0.010000000
 P acf/_cgX_rgt 0.010000000
 P acf/_cgY 0.000000000
-P acf/_cgZ -0.500000000
+P acf/_cgZ 0.000000000
 P acf/_cgZ_aft 17.870000839
 P acf/_cgZ_fwd -6.250000000
 P acf/_cg_in_mac 1
