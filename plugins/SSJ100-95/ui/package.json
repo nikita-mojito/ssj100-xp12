@@ -1,0 +1,10 @@
+{
+  "name": "ilabs-ssj-efb-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local development preview for the native X-Plane EFB UI",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test logic.test.js checklists.test.js"
+  }
+}

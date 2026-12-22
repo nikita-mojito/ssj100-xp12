@@ -243,16 +243,10 @@ function update()
 	if vm > 0 then
 		-- PUSH ALT retains the selected CLB/DES on the ground, after liftoff and
 		-- while AP is off. The same selection becomes active when AP is engaged.
-		if not onGround and vm == 1 and get(altitude) >= get(ALTAP) - 50 then
-			clearVertMode(false)                                  -- climb finished
-		elseif not onGround and vm == 2 and get(altitude) <= get(ALTAP) + 50 then
-			clearVertMode(false)                                  -- descent finished
-		elseif vertArmGrace <= 0 then
-			-- Both of these need X-Plane to have digested the mode change first,
-			-- which is what the arming grace is for: on the first frames after the
-			-- CLB button altitude_hold_status can still read "captured" and the V/S
-			-- selector can still hold its old value, and either would cancel the
-			-- mode again immediately.
+		if vertArmGrace <= 0 then
+			-- X-Plane owns the actual ALT capture. Keep CLB/DES and its V/S
+			-- guidance active until altitude_hold_status really becomes 2;
+			-- clearing the mode at an arbitrary 50 ft gate leaves VS 0 instead.
 			if get(altHoldStatus) == 2 and not onGround then
 				clearVertMode(false)                              -- ALT captured
 			elseif math.abs(get(VVIdial) - get(vviAuto)) > 50 then
@@ -260,10 +254,7 @@ function update()
 				engageVS()                                        -- immediate manual V/S
 			end
 		end
-		-- Watchdog: re-assert the V/S channel while a CLB/DES is armed. Whole-
-		-- bitfield state writes elsewhere silently drop the mode, while the FMA
-		-- keeps showing CLB/DES (it reads the latched mode, not the channel),
-		-- so the aircraft could descend with CLB still annunciated.
+		-- While ALT is armed, keep V/S alive until the native capture occurs.
 		if get(altHoldStatus) ~= 2 and get(vvi_status) < 2 and get(GSON) ~= 2 then
 			engageVS()
 		end

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>iLabs SSJ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="EFB navigation">
+      <div class="brand"><span>iLabs</span><strong>SSJ</strong><small>100–95B</small></div>
+      <nav id="navigation"></nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><span id="connection">X-Plane</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="section-label">FLIGHT DECK</p><h1 id="page-title">Overview</h1></div>
+        <div class="top-actions"><span class="clock" id="clock">00:00Z</span><button class="icon-button" data-action="close" aria-label="Close window">×</button></div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="afm_data.js"></script>
+  <script src="logic.js"></script>
+  <script src="checklists.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

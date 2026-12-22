@@ -130,7 +130,24 @@ end
 local updateApSurfaces
 do
     local input={
+        -- TEST 2026-12-22: bypass our FD-error pitch servo and pass X-Plane's
+        -- native TOTAL pitch demand directly to the elevator actuators.
+        nativePitch=true,
         servoRoll=ref("sim/joystick/servo_roll_ratio"),
+        servoPitch=ref("sim/joystick/servo_pitch_ratio"),
+        targetVvi=ref("sim/cockpit/autopilot/vertical_velocity"),
+        actualVvi=ref("sim/cockpit2/gauges/indicators/vvi_fpm_pilot"),
+        altitudeHold=iref("sim/cockpit2/autopilot/altitude_hold_status"),
+        vviStatus=iref("sim/cockpit2/autopilot/vvi_status"),
+        activeVert=ref("AP/active_vert_mode"),
+        alt=ref("sim/cockpit2/gauges/indicators/altitude_ft_pilot"),
+        altDial=ref("sim/cockpit/autopilot/altitude"),
+        fdPitch=ref("sim/cockpit2/autopilot/flight_director_pitch_deg"),
+        theta=ref("sim/flightmodel/position/theta"),
+        q=ref("sim/flightmodel/position/Q"),
+        fdServo=0,
+        logTime=0,
+        pitch=0,
         rollL=ref("sim/cockpit2/controls/total_roll_ratio"),
         rollR=ref("sim/cockpit2/controls/total_roll_ratio_copilot"),
         pitchL=ref("sim/cockpit2/controls/total_pitch_ratio"),
@@ -149,6 +166,7 @@ do
     updateApSurfaces=function(enabled,dt,trimMin,trimMax,trimRate,ownPitch)
         if not enabled then
             lastTrim,trimPosition,trimTarget=nil,nil,nil
+            input.fdServo=0
             set(apRollFeedback.input,0)
             set(apRollFeedback.target,0)
             return 0
@@ -161,15 +179,37 @@ do
             -- The virtual sidestick law owns the elevators and the
             -- stabilizer (HSCS autotrim); skip the native servo path.
             lastTrim,trimPosition,trimTarget=nil,nil,nil
+            input.fdServo=0
         else
-        local pitchL=degrees(-get(input.pitchL),get(input.elevatorUp),get(input.elevatorDown))
-        local pitchR=degrees(-get(input.pitchR),get(input.elevatorUp),get(input.elevatorDown))
+        if input.nativePitch then
+            -- Native X-Plane pitch only: no FD-error correction or damping from
+            -- this component. TOTAL includes the simulator's AP servo demand.
+            local pitchL=degrees(-get(input.pitchL),get(input.elevatorUp),get(input.elevatorDown))
+            local pitchR=degrees(-get(input.pitchR),get(input.elevatorUp),get(input.elevatorDown))
+            -- Native TOTAL channels already have the cockpit sign convention;
+            -- both mirrored tail halves need the same physical deflection.
+            set(elevatorL[1],pitchL)
+            set(elevatorR[1],pitchR)
+            input.fdServo=0
+            input.pitch=pitchL
+        else
+        -- Native AP still owns the modes and the flight director. Convert its
+        -- pitch-bar error directly into a damped elevator servo command: the
+        -- native servo_pitch_ratio was too weak and lagged behind the FD.
+        -- Positive servo means nose-up here; positive Q opposes that command.
+        local error=clamp(get(input.fdPitch)-get(input.theta),-15,15)
+        local target=clamp(0.06*error-0.04*get(input.q),-0.45,0.45)
+        input.fdServo=move(input.fdServo,target,2.0*dt)
+        local servo=input.fdServo
+        local pitch=degrees(-servo,get(input.elevatorUp),get(input.elevatorDown))
+        input.pitch=pitch
         -- Wing 9 is a mirrored (positive-area) copy of wing 8 since the tail
         -- patch: like ailerons and rudders, the right elevator takes the
         -- opposite sign. Equal signs made the halves fight each other and
         -- cancelled pitch authority with flaps out.
-        set(elevatorL[1],pitchL)
-        set(elevatorR[1],-pitchR)
+        set(elevatorL[1],pitch)
+        set(elevatorR[1],-pitch)
+        end
         end
         local yaw=degrees(get(input.yaw),get(nativeRudderLeft),get(nativeRudderRight))
         writeAll(rudderL,-yaw)
@@ -185,11 +225,21 @@ do
             trimPosition=clamp(get(stab),trimMin,trimMax)
             trimTarget=trimPosition
         else
-            trimTarget=clamp(trimTarget-(trimMax-trimMin)/2*(trim-lastTrim),trimMin,trimMax)
+            local trimDelta=trim-lastTrim
+            trimTarget=clamp(trimTarget-(trimMax-trimMin)/2*trimDelta,trimMin,trimMax)
         end
         lastTrim=trim
         trimPosition=move(trimPosition,trimTarget,trimRate*dt)
         set(stab,trimPosition)
+        input.logTime=input.logTime+dt
+        if input.logTime>=0.5 and type(logInfo)=="function" then
+            input.logTime=0
+            logInfo(string.format("[SSJ AP SERVO] ALT=%.0f DIAL=%.0f VVI=%.0f CMD=%.0f AH=%d VS=%d VM=%d FD=%.2f THETA=%.2f SERVO=%.3f ELEV=%.2f TRIM=%.3f STAB=%.2f",
+                get(input.alt),get(input.altDial),get(input.actualVvi),get(input.targetVvi),
+                get(input.altitudeHold),get(input.vviStatus),get(input.activeVert),
+                get(input.fdPitch),get(input.theta),input.fdServo,input.pitch,
+                get(pitchTrimInput),trimPosition))
+        end
         end
         -- Read AP's own actuator demand. Averaging pilot/copilot TOTAL
         -- inputs can dilute it and includes manual trim/CWS contributions.
@@ -1164,7 +1214,8 @@ local actualElevatorL = ref(wing.."elevator1_deg[8]")
 local actualElevatorR = ref(wing.."elevator1_deg[9]")
 local function logPitchState(dt, stick, attitude, aoa, speed, ra, airborne, rateCommand, elevator, bank)
     local apState=get(ap)
-    local apCmd=FBW_AP_STICK or 0 -- set by updateApVirtual (apV is a later local)
+    -- rawget avoids SASL treating an absent debug global as a component name.
+    local apCmd=(type(_G)=="table" and rawget(_G,"FBW_AP_STICK")) or 0
     pitchLogTime = pitchLogTime+dt
     -- Hands-off oscillation hunt: with the stick neutral, any sustained
     -- pitch rate or load-factor deviation is abnormal - log it densely at
@@ -1345,7 +1396,7 @@ local function updateYaw(dt, stick, speed)
     writeRudder(output,dt)
 end
 
-local function updateStabilizer(dt, elevator, commandedG, protected, ra, airborne)
+local function updateStabilizer(dt, elevator, commandedG, protected, ra, airborne, apMode)
     if stabPosition==nil then
         -- The dataref is positive for leading-edge up, which produces a
         -- nose-down moment on an aft tail. Use the RLE +2..-12 incidence
@@ -1364,12 +1415,18 @@ local function updateStabilizer(dt, elevator, commandedG, protected, ra, airborn
         stabTarget=clamp(stabTarget-7*clamp(trimInput-previousTrimInput,-0.2,0.2),
             STAB_MIN,STAB_MAX)
     elseif (not protected and commandedG>=0.8 and commandedG<=1.2)
-        or trimGuard.afloor then
+        or trimGuard.afloor
+        or (apMode and not protected) then
         -- RLE HSCS: automatic balancing above 50 ft holds the elevator near
         -- neutral by re-trimming the stabilizer; blocked during protections
-        -- and when the normal-load command leaves 0.8..1.2 g. Alpha-protection
-        -- exception: re-enabled above alphaFLOOR once the nose-down elevator
-        -- command integral reaches 15 deg·s (see updatePitch).
+        -- and when the normal-load command leaves 0.8..1.2 g. The 0.8..1.2
+        -- window is the PILOT command test: it reads the stick-derived
+        -- load signal, which decays to ~0 in steady AP flight and would
+        -- freeze the trim forever. Under AP the FBWCS command signal is the
+        -- autopilot's own elevator demand, so the window is replaced by
+        -- the protection interlock alone - same RLE logic, AP's signal.
+        -- Alpha-protection exception: re-enabled above alphaFLOOR once the
+        -- nose-down elevator command integral reaches 15 deg*s (see updatePitch).
         stabilizerAutoActive=true
         stabTarget=clamp(stabTarget-0.018*elevator*dt,STAB_MIN,STAB_MAX)
     else
@@ -1382,39 +1439,10 @@ local function updateStabilizer(dt, elevator, commandedG, protected, ra, airborn
     set(stab,stabPosition)
 end
 
-local function updateVerticalMode()
-    -- The vertical speed/pitch law is unchanged. A/T alone owns thrust below;
-    -- disengaging A/T must also release DES's automatic IDLE command.
-    set(overrideThrottles,0)
-    if get(ap)==2 and get(activeVertMode)>0 and get(glideslopeStatus)~=2 then
-        local target=get(speedTarget)
-        local speedError=0
-        if target>=10 then speedError=get(ias)-target
-        elseif target>0.05 then
-            speedError=(get(mach)-target)*get(ias)/math.max(get(mach),0.05)
-        end
-        speedError=clamp(speedError,-40,40)
-        local vvi
-        if get(activeVertMode)==2 then
-            vvi=clamp(-2500+80*speedError,-4000,-300)
-        else
-            -- RLE-style floor: even while accelerating toward the selected
-            -- speed, CLB never commands less than 500 fpm climb.
-            vvi=clamp(2500+80*speedError,500,4000)
-        end
-        set(vviCommand,math.floor(vvi/100+0.5)*100)
-        set(vviAuto,get(vviCommand))
-    end
-end
-
--- Virtual sidestick for the AP pitch channel. Instead of X-Plane's generic
--- servo driving the surfaces directly, the autopilot commands a pitch stick
--- position and flies the same C* law as the pilot (Airbus/SSJ practice).
--- Set apV.enabled=false to fall back to the native servo passthrough in
--- updateApSurfaces. Vertical channel only; roll stays on the native servo.
--- All state lives in one table: SASL caps the main chunk at 200 locals.
+-- Shared vertical-guidance state and datarefs. Keeping them in one table also
+-- avoids SASL/Lua's limit of 200 local variables in the main chunk.
 local apV={
-    enabled=true,
+    enabled=false, -- TEST 2026-12-10: virtual pitch stick off, native X-Plane servo drives the elevators
     stick=0,
     holdVs=nil,
     vsInt=0,
@@ -1428,6 +1456,42 @@ local apV={
     vviStatus=iref("sim/cockpit2/autopilot/vvi_status"),
     gs=ref("sim/cockpit/radios/nav1_vdef_dot")
 }
+
+local function updateVerticalMode()
+    -- The vertical speed/pitch law is unchanged. A/T alone owns thrust below;
+    -- disengaging A/T must also release DES's automatic IDLE command.
+    set(overrideThrottles,0)
+    if get(ap)==2 and get(activeVertMode)>0 and get(glideslopeStatus)~=2 then
+        local target=get(speedTarget)
+        local speedError=0
+        if target>=10 then speedError=get(ias)-target
+        elseif target>0.05 then
+            speedError=(get(mach)-target)*get(ias)/math.max(get(mach),0.05)
+        end
+        speedError=clamp(speedError,-40,40)
+        local remaining=get(apV.altDial)-get(apV.alt)
+        local vvi
+        if get(activeVertMode)==2 then
+            local base=clamp(-2500+80*speedError,-4000,-300)
+            -- Reduce DES before the selected altitude instead of holding full
+            -- descent until the last 50 ft. At 100 ft remaining: -800 fpm.
+            vvi=math.max(base,math.min(0,8*remaining))
+        else
+            local base=clamp(2500+80*speedError,500,4000)
+            -- The normal 500 fpm CLB floor applies away from the target. Near
+            -- it, command a smooth flare: 800 fpm at 100 ft, zero on capture.
+            vvi=math.min(base,math.max(0,8*remaining))
+        end
+        set(vviCommand,math.floor(vvi/100+0.5)*100)
+        set(vviAuto,get(vviCommand))
+    end
+end
+
+-- Virtual sidestick for the AP pitch channel. Instead of X-Plane's generic
+-- servo driving the surfaces directly, the autopilot commands a pitch stick
+-- position and flies the same C* law as the pilot (Airbus/SSJ practice).
+-- Set apV.enabled=false to fall back to the native servo passthrough in
+-- updateApSurfaces. Vertical channel only; roll stays on the native servo.
 
 local function updateApVertical(dt)
     -- Cascaded AFCS structure, like the real SSJ AP: the outer loop computes
@@ -1487,18 +1551,18 @@ local function updateApVertical(dt)
     local thetaErr=clamp(apV.thetaCmdSm-theta,-10,10)
     local target=clamp(thetaErr/6-0.06*get(q),-1,1)
     apV.stick=move(apV.stick,target,0.8*dt)
-    FBW_AP_STICK=apV.stick -- debug: expose to logPitchState (scope-safe global)
+    _G.FBW_AP_STICK=apV.stick -- debug value, without SASL component lookup
     return apV.stick
 end
 
 function update()
     local dt=get(dtRef)
     if dt<=0 then return end
-    if not FBW_STAMP_SHOWN then
-        FBW_STAMP_SHOWN=true
+    if not (type(_G)=="table" and rawget(_G,"FBW_STAMP_SHOWN")) then
+        _G.FBW_STAMP_SHOWN=true
         if type(logInfo)=="function" then
-            logInfo("[SSJ FBW] build 2026-11-16: pitch P=11 I=2.6 qDamp=0.35 slew=40deg/s, "..
-                "soft-att-limit, smooth g-limit (2.5/-1 clean, 2.0/0 flaps), alpha band 11/12.5 clean 8/9 flaps")
+            logInfo("[SSJ FBW] build 2026-11-18: HSCS autotrim under AP follows the AP elevator signal "..
+                "(RLE: balancing by FBWCS signals, 0.8-1.2g window is the pilot-command test)")
         end
     end
     local protectionDt=dt -- elapsed time, before the control-loop timestep cap
@@ -1554,7 +1618,7 @@ function update()
         local elevator,gCommand,protection=updatePitch(dt,get(joystickPitch),
             pitch,get(alpha),bank,speed,ra,airborne)
         updateYaw(dt,get(joystickYaw),speed)
-        updateStabilizer(dt,elevator,gCommand,protection,ra,airborne)
+        updateStabilizer(dt,elevator,gCommand,protection,ra,airborne,false)
     elseif apVirtualPitch then
         -- AP vertical channel flies the C* law through a virtual sidestick;
         -- elevators and stabilizer are driven exactly like manual flight.
@@ -1566,7 +1630,7 @@ function update()
         local stick=updateApVertical(dt)
         local elevator,gCommand,protection=updatePitch(dt,stick,
             pitch,get(alpha),bank,speed,ra,airborne,true)
-        updateStabilizer(dt,elevator,gCommand,protection,ra,airborne)
+        updateStabilizer(dt,elevator,gCommand,protection,ra,airborne,true)
     elseif lastControl then
         -- Discard manual-law memory when handing control to AP or DIRECT.
         resetControl()

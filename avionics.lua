@@ -730,6 +730,9 @@ createProp("WF/NF", "float", 0);
 createProp("WF/LOAD", "float", 0);
 createProp("WF/loadingN", "float", 0);
 
+-- SSJ100-95 EFB window visibility. The EFB is never drawn on the aircraft panel.
+createProp("efb/window_visible", "float", 0);
+
 
 
 ------------ Screens PA
@@ -1244,6 +1247,9 @@ panel1 = subpanel {
 	};
 }
 
+-- The EFB is a native XPLM browser window in plugins/SSJ100-95.
+-- No SASL popup or panel component is registered, so desktop edges cannot clip it.
+
 function update()
     -- Native throttle authority by default; active controllers request overrides.
     set(override_throttles, 0)
@@ -1277,6 +1283,7 @@ lighting{},
 fuel{},
 nose_wheel{},
 fma{},
+speed_reference{},
 -- zoom{},
 ECAM{},
 misc{},
@@ -1304,5 +1311,7 @@ panel_logic {
 	},
 -- Apply the start throttle limit after APU, FBW and button updates.
 starter{},
+
+-- Native EFB window and SSJ100_EFB_TOGGLE are owned by plugins/SSJ100-95.
 
 }

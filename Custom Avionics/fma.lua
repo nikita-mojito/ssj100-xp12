@@ -111,6 +111,8 @@ local time_start_gsonl = 0
 local time_start_thrust = 0
 local time_start_thrustto = 0
 local time_start_vsmodes = 0
+local managedVerticalLast = false
+local altCaptureIndication = false
 local time_start_climbs = 0
 local time_start_desdcs = 0
 local time_start_takeoffon = 0
@@ -466,8 +468,21 @@ end
   else set(appmodes, 0)
   end
 
---ALT
-  if get(ALTA) < 2 then
+--ALT (FMA-only capture indication; AP control remains unchanged)
+  local managed = get(activeVertMode) > 0
+  if managed then
+  managedVerticalLast = true
+  altCaptureIndication = false
+  elseif managedVerticalLast then
+  altCaptureIndication = math.abs(get(ALTAP)-get(altCur)) <= 100
+  managedVerticalLast = false
+  end
+  if get(VSON) < 2 or math.abs(get(vviCmd)) > 50
+  or (not managed and math.abs(get(ALTAP)-get(altCur)) > 250) then
+  altCaptureIndication = false
+  end
+  local alt_mode = get(activeVertMode) == 0 and (get(ALTA) >= 2 or altCaptureIndication)
+  if not alt_mode then
   time_start_alth = 0
   end
   if time_start_alth > 11 then
@@ -527,8 +542,8 @@ end
   else set(gsonl, 0)
   end
 
---VS (only when activeVertMode == 0, meaning manual V/S)
-  local manual_vs = get(VSON) >= 2 and get(activeVertMode) == 0
+--VS (manual V/S only; captured ALT indication has priority)
+  local manual_vs = get(VSON) >= 2 and get(activeVertMode) == 0 and not altCaptureIndication and get(ALTA) < 2
 
   if not manual_vs then
   time_start_vsmodes = 0

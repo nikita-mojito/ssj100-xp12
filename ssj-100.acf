@@ -54018,7 +54018,7 @@ P acf/_APU_ff_kgh 0.000000000
 P acf/_APU_fuel_src 0
 P acf/_APU_spooldn_time 30.000000000
 P acf/_APU_spoolup_time 45.000000000
-P acf/_AP_overspeed_prot 1
+P acf/_AP_overspeed_prot 0
 P acf/_AShi_alpha_k 0.000000000
 P acf/_AShi_alpha_sec 0.000000000
 P acf/_AShi_beta_k 0.000000000
@@ -55067,7 +55067,7 @@ P acf/_cdi_auto_crs_gps1 0
 P acf/_cgX_lft -0.010000000
 P acf/_cgX_rgt 0.010000000
 P acf/_cgY 0.000000000
-P acf/_cgZ -0.800000012
+P acf/_cgZ -1.000000000
 P acf/_cgZ_aft 17.870000839
 P acf/_cgZ_fwd -6.250000000
 P acf/_cg_in_mac 1
@@ -55855,8 +55855,8 @@ P acf/_cyclic_lf_trim_rat 0.250000000
 P acf/_cyclic_rt_trim_rat 0.250000000
 P acf/_cyclic_up_trim_rat 0.500000000
 P acf/_default_livery_name Default
-P acf/_deg_psi_per_deg_def 10.000000000
-P acf/_deg_the_per_deg_def 10.000000000
+P acf/_deg_psi_per_deg_def 8.000000000
+P acf/_deg_the_per_deg_def 5.000000000
 P acf/_delta3 0.000000000
 P acf/_diff_coll_with_hdng 0.000000000
 P acf/_diff_coll_with_ptch 0.000000000
@@ -56269,7 +56269,7 @@ P acf/_feathered_pitch 0.000000000
 P acf/_ff_rat_idle_JET 0.039999999
 P acf/_ff_rat_idle_PRP 0.100000001
 P acf/_ff_rat_idle_turbo 0.100000001
-P acf/_file_writer_version 124419
+P acf/_file_writer_version 124508
 P acf/_fixed_max/0 3141.587158203
 P acf/_fixed_max/1 5235.978515625
 P acf/_fixed_max/2 5235.978515625
@@ -56537,7 +56537,7 @@ P acf/_ground_pwr/2 0.000000000
 P acf/_ground_pwr/count 3
 P acf/_gyro_spooldown_time 60.000000000
 P acf/_gyro_spoolup_time 5.000000000
-P acf/_h_eqlbm 11.200664520
+P acf/_h_eqlbm 11.205332756
 P acf/_has_ADG 0
 P acf/_has_APU_bleed_air 1
 P acf/_has_APU_generator 1
@@ -56545,7 +56545,7 @@ P acf/_has_APU_switch 1
 P acf/_has_DC_fd 0
 P acf/_has_GLASS_hsi 1
 P acf/_has_SC_fd 1
-P acf/_has_TCAS 1
+P acf/_has_TCAS 2
 P acf/_has_a_fuel_any 0
 P acf/_has_a_fuel_sel 0
 P acf/_has_bagg_1 0
@@ -56816,8 +56816,8 @@ P acf/_num_prop 1
 P acf/_num_xmsn 2
 P acf/_o2_bottle_liter 0.000000000
 P acf/_oilT_is_C 0
-P acf/_ott_asi_kts_off_for_full_def 50.000000000
-P acf/_ott_asi_sec_into_future 10.000000000
+P acf/_ott_asi_kts_off_for_full_def 47.000000000
+P acf/_ott_asi_sec_into_future 15.000000000
 P acf/_ott_asi_thro_per_sec 0.150000006
 P acf/_ott_atr_Kd 0.033750001
 P acf/_ott_atr_Ki 1.500000000
@@ -56825,17 +56825,17 @@ P acf/_ott_atr_Kp 0.449999988
 P acf/_ott_flare_begin 15.000000000
 P acf/_ott_flare_end 5.000000000
 P acf/_ott_gls_sec_into_future 5.000000000
-P acf/_ott_phi_deg_off_for_full_def 24.000000000
-P acf/_ott_phi_sec_into_future 2.000000000
+P acf/_ott_phi_deg_off_for_full_def 25.000000000
+P acf/_ott_phi_sec_into_future 1.000000000
 P acf/_ott_phi_sec_to_tune 2.000000000
 P acf/_ott_psi_deg_off_for_full_def 15.000000000
 P acf/_ott_psi_sec_into_future 0.750000000
 P acf/_ott_psi_sec_to_tune 15.000000000
-P acf/_ott_roll_rate 4.500000000
+P acf/_ott_roll_rate 7.000000000
 P acf/_ott_roll_response 16.000000000
-P acf/_ott_the_deg_off_for_full_def 15.000000000
-P acf/_ott_the_deg_per_kt 0.159999996
-P acf/_ott_the_sec_into_future 5.000000000
+P acf/_ott_the_deg_off_for_full_def 8.000000000
+P acf/_ott_the_deg_per_kt 0.250000000
+P acf/_ott_the_sec_into_future 4.000000000
 P acf/_ott_the_sec_to_trim 0.000000000
 P acf/_ott_the_sec_to_tune 1.500000000
 P acf/_otto_ah_source_type 10
@@ -57337,7 +57337,7 @@ P acf/_tat_probes/0 0
 P acf/_tat_probes/1 0
 P acf/_tat_probes/2 0
 P acf/_tat_probes/count 3
-P acf/_the_eqlbm 0.008755310
+P acf/_the_eqlbm -0.042286187
 P acf/_thro_non_vect_props_at_sin_vect 0
 P acf/_thro_x_ctr 0.000000000
 P acf/_throt_max_fwd_emr 1.000000000
@@ -79066,688 +79066,25 @@ GROUP Main Electronic
         CLICK_DY 0
 
     END_GROUP
-    GROUP S-26/30 2
-      SHOW_LESS 30000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.500000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 26000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR26-30 2 2
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_26_30
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S26-30 2 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_26_30
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-30/34
-      SHOW_LESS 30000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 26000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR30-34
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_30_34
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S30-34
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_30_34
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-30/34 2
-      SHOW_LESS 30000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 26000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR30-34 2
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_26_30
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S30-34 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_26_30
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-34/36
-      SHOW_LESS 36000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 34000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR34-36
-        POS 495.500000 -57.000000
-        IMAGE SPEED/speed1r_34_36
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S34-36
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_34_36
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-34/36 2
-      SHOW_LESS 36000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.500000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 34000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR34-36 2
-        POS 495.500000 -57.000000
-        IMAGE SPEED/speed1r_34_36
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S34-36 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_34_36
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-36/38
-      SHOW_LESS 38000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 36000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR36-38
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_36_38
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S36-38
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_36_38
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-36/38 2
-      SHOW_LESS 38000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.500000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 36000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR36-38 2
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_36_38
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S36-38 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_36_38
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-38/40
-      SHOW_LESS 40000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 38000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR38-40
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_38_40
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S38-40
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_38_40
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-38/40 2
-      SHOW_LESS 40000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.500000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 38000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR38-40 2
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed2r_38_40
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S38-40 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed2_38_40
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-40/42
-      SHOW_LESS 42000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 40000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR40-42
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_40_42
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S40-42
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_40_42
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-40/42 2
-      SHOW_LESS 42000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.500000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 40000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR40-42 2
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed2r_40_42
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S40-42 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed2_40_42
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-42/46
-      SHOW_LESS 46000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.250000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 42000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR42-46
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed1r_42_46
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S42-46
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed1_42_46
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    GROUP S-42/46 2
-      SHOW_LESS 46000.000000 sim/flightmodel/weight/m_total
-      SHOW_EQUAL 0.500000 sim/cockpit2/controls/flap_ratio
-      SHOW_GREATER 42000.000000 sim/flightmodel/weight/m_total
-      gen_rotary SR42-46 2
-        POS 495.500000 -58.000000
-        IMAGE SPEED/speed2r_42_46
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-      gen_rotary S42-46 2
-        POS 495.500000 -35.000000
-        IMAGE SPEED/speed2_42_46
-        DATAREF 
-        SHOW_EQUAL 0.250000 [0]
-        SHOW_GREATER 34000.000000 [0]
-        LIGHT_MODE GLASS_AUTO
-        LIGHT_RHEOSTAT 11
-        BUS_SRC 3
-        KEY_FRAME 0.000000 0.000000 1.000000
-        KEY_FRAME 1.000000 1.000000
-        DIGITS 1
-        ROTARY_TYPE NO_CLICK
-        CLICK_RADIUS 0.000000
-        CLICK_RADIUS_DY 0.000000
-        OFFSET 0.000000
-        STEP1 1.000000
-        STEP2 1.000000
-        CURSOR DEFAULT
-        CLICK_DX 0
-        CLICK_DY 0
-
-    END_GROUP
-    gen_rotary FLAPS0
-      POS 519.000000 105.500000
-      IMAGE PFD/flapszero
-      DATAREF 
-      SHOW_LESS 205.000000 sim/flightmodel/position/indicated_airspeed
-      SHOW_EQUAL 29.920000 [0]
-      SHOW_GREATER 195.000000 sim/flightmodel/position/indicated_airspeed[0]
+    gen_pointer GREEN DOT
+      POS 519.000000 105.000000
+      IMAGE PFD/green_dot_marker
+      DATAREF SWS/green_dot_delta[0]
+      SHOW_EQUAL 1.000000 SWS/green_dot_visible[0]
+      SHOW_GREATER -35.000000 SWS/green_dot_delta[0]
+      SHOW_LESS 35.000000 SWS/green_dot_delta[0]
+      SIZE 0.850000
+      LOCKED
+      CLIP
       LIGHT_MODE GLASS_AUTO
       LIGHT_RHEOSTAT 2
-      BUS_SRC 3
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
       KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 0.000000
-      CLICK_RADIUS_DY 0.000000
+      KEY_FRAME 60.000000 210.000000 1.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
       OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
-
-    gen_rotary FLAPS0 2
-      POS 519.000000 86.000000
-      IMAGE PFD/spdot
-      DATAREF 
-      SHOW_LESS 220.000000 sim/flightmodel/position/indicated_airspeed
-      SHOW_EQUAL 29.920000 [0]
-      SHOW_GREATER 210.000000 sim/flightmodel/position/indicated_airspeed[0]
-      LIGHT_MODE GLASS_AUTO
-      LIGHT_RHEOSTAT 2
-      BUS_SRC 3
-      KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 1.000000 1.000000
-      DIGITS 1
-      ROTARY_TYPE NO_CLICK
-      CLICK_RADIUS 0.000000
-      CLICK_RADIUS_DY 0.000000
-      OFFSET 0.000000
-      STEP1 1.000000
-      STEP2 1.000000
-      CURSOR DEFAULT
-      CLICK_DX 0
-      CLICK_DY 0
 
     gen_rotary MDA/NADP
       POS 705.000000 -28.500000
@@ -81366,7 +80703,7 @@ GROUP Main Electronic
         POS 792.000000 280.000000
         IMAGE LED-blue
         DATAREF sim/cockpit2/autopilot/vvi_dial_fpm[0]
-        SHOW_LESS 0.000000 [0]
+        SHOW_LESS -0.500000 [0]
         SHOW_EQUAL 1.000000 [0]
         SHOW_GREATER 2.000000 sim/cockpit2/autopilot/vvi_status[0]
         LIGHT_MODE GLASS_TRANS_AUOTO

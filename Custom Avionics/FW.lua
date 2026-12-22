@@ -1,8 +1,5 @@
 defineProperty("pause", globalPropertyf("sim/time/paused"))
 defineProperty("frame_time", globalPropertyf("frame_time"))
-defineProperty("ENGN", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[0]"))
-defineProperty("ENGN2", globalPropertyf("sim/flightmodel/engine/ENGN_N1_[1]"))
-defineProperty("door1", globalPropertyf("sim/cockpit2/switches/custom_slider_on[0]"))
 
 defineProperty("COMP", globalPropertyf("screens/COMP"))
 defineProperty("PA", globalPropertyf("screens/PA"))
@@ -35,6 +32,23 @@ defineProperty("fuelTOT", globalPropertyf("sim/flightmodel/weight/m_fuel_total")
 defineProperty("cargo", globalPropertyf("sim/flightmodel/weight/m_fixed"))
 defineProperty("emptyWeight", globalPropertyf("sim/aircraft/weight/acf_m_empty"))
 defineProperty("grossWeight", globalPropertyf("sim/flightmodel/weight/m_total"))
+
+local targetCG = createGlobalPropertyf("WF/targetCG", -1) -- -1 = proportional/auto.
+local zfwCGOut = createGlobalPropertyf("WF/zfwCG", 0)
+local takeoffCGOut = createGlobalPropertyf("WF/towCG", 0)
+local landingCGOut = createGlobalPropertyf("WF/landingCG", 0)
+local cgFwdOut = createGlobalPropertyf("WF/cgFwd", 0)
+local cgAftOut = createGlobalPropertyf("WF/cgAft", 0)
+local cgTargetMetOut = createGlobalPropertyf("WF/cgTargetMet", 1)
+
+local balanceBase=nil
+for _,p in ipairs({(panelDir or '.')..'/Custom Avionics/',(panelDir or '.')..'/', 'Custom Avionics/'}) do
+	local f=io.open(p..'efb_balance.lua','r')
+	if f then f:close(); balanceBase=p; break end
+end
+assert(balanceBase,'EFB balance module directory not found')
+local balance=assert(loadfile(balanceBase..'efb_balance.lua'))()
+
 -- RRJ-95B balance model, RLE PDF 704-706 and AFM revision C PDF 59/60/77/85.
 -- Native stations 0..6: PAX OA/OB/OC/OD/OE, CARGO FWD/AFT; 7..8 unused.
 -- The 15/25/25/25/18-seat zone split is an engineering 108-seat assumption.
@@ -69,7 +83,6 @@ end
 defineProperty("startF", globalPropertyf("fuel/start"))
 
 defineProperty("onground", globalPropertyf("sim/flightmodel/failures/onground_any"))
-defineProperty("groundspeed", globalPropertyf("sim/flightmodel/position/groundspeed"))
 defineProperty("startupEpoch", globalPropertyf("startup/state_epoch"))
 
 defineProperty("dsp1", globalPropertyf("DSP1"))
@@ -83,7 +96,7 @@ local MASS_TOLERANCE = 1 -- kg; allow float rounding and APU consumption between
 local tanks = {fuelC, fuelL, fuelR, fuelLt, fuelRt}
 local tankRatios = {0.358481382, 0.226819177, 0.226819177, 0.093940131, 0.093940131}
 local tankArmsM = {-0.50, -0.40, -0.40, 0.20, 0.20} -- Full-fuel calibration, approximate below full.
-local inputs = {NumPas, CargoWT, Distance, Alternative, Contingiency, Apu, Taxi}
+local inputs = {NumPas, CargoWT, Distance, Alternative, Contingiency, Apu, Taxi, targetCG}
 local loading = nil
 local confirmedPlan = nil
 local previousPlan = nil
@@ -171,6 +184,11 @@ local function normalizeLoadingInputs()
 	-- in the plan and reject loading instead of silently reducing the request.
 	local cargoRequest = math.max(0, math.min(TOTAL_HOLD_MAX_KG, get(CargoWT)))
 	if cargoRequest~=get(CargoWT) then set(CargoWT, cargoRequest) end
+	local target = get(targetCG)
+	if target>=0 then
+		target=math.floor(math.max(12,math.min(36,target))*10+0.5)/10
+	else target=-1 end
+	if target~=get(targetCG) then set(targetCG,target) end
 end
 
 local function allocatePassengers(count)
@@ -238,11 +256,8 @@ local function calculatePlan()
 	local plan = {inputs = {}}
 	for i=1,#inputs do plan.inputs[i] = get(inputs[i]) end
 	plan.passengerCount = math.floor(math.max(0, math.min(MAX_PASSENGERS, plan.inputs[1])) + 0.00001)
-	plan.zoneCounts, plan.zoneMasses = allocatePassengers(plan.passengerCount)
 	plan.passengers = plan.passengerCount*PAX_MASS_KG
 	plan.cargo = math.max(0, math.min(TOTAL_HOLD_MAX_KG, plan.inputs[2]))
-	plan.cargoFwd = plan.cargo*(FWD_HOLD_MAX_KG/TOTAL_HOLD_MAX_KG)
-	plan.cargoAft = plan.cargo-plan.cargoFwd
 	plan.payload = plan.passengers+plan.cargo
 	plan.groundFuel = (plan.inputs[6]+plan.inputs[7])*0.4*60
 	local d = (plan.inputs[3]+plan.inputs[4])/540
@@ -260,24 +275,37 @@ local function calculatePlan()
 	plan.landingWeight = plan.takeoffWeight-plan.tripFuel
 	local emptyMass = get(emptyWeight)
 	local emptyIndex = emptyMass*(MAC_M*EMPTY_CG_MAC-55.8)/100000+30
+	local tankArm = 0
+	for i=1,#tankRatios do tankArm = tankArm+tankRatios[i]*tankArmsM[i] end
+	local takeoffFuel = math.max(0, plan.fuel-plan.groundFuel)
+	local landingFuel = math.max(0, takeoffFuel-plan.tripFuel)
+	local rampRLEIndex = interpolate(RLE_FUEL_INDEX_POINTS, plan.fuel)
+	local takeoffRLEIndex = interpolate(RLE_FUEL_INDEX_POINTS, takeoffFuel)
+	local landingRLEIndex = interpolate(RLE_FUEL_INDEX_POINTS, landingFuel)
+
+	-- Select station allocation for the requested TOW CG. If seat/hold limits
+	-- make the request unreachable, use the closest allocation and report it.
+	plan.cgTarget=plan.inputs[8]
+	local targetPayloadIndex=nil
+	if plan.cgTarget>=0 then
+		local targetIndex=30+plan.takeoffWeight*(MAC_M*plan.cgTarget-55.8)/100000
+		targetPayloadIndex=targetIndex-emptyIndex-(takeoffRLEIndex or takeoffFuel*tankArm/1000)
+	end
+	plan.zoneCounts,plan.zoneMasses,plan.cargoFwd,plan.cargoAft,plan.cgTargetMet=
+		balance.allocate(plan.passengerCount,plan.cargo,targetPayloadIndex)
 	local payloadIndex = 0
 	for i=1,5 do payloadIndex = payloadIndex+plan.zoneMasses[i]*PAX_ZONE_ARMS_M[i]/1000 end
 	payloadIndex = payloadIndex+(plan.cargoFwd*HOLD_ARMS_M[1]+plan.cargoAft*HOLD_ARMS_M[2])/1000
-	local tankArm = 0
-	for i=1,#tankRatios do tankArm = tankArm+tankRatios[i]*tankArmsM[i] end
 	local baseIndex = emptyIndex+payloadIndex
-	local takeoffFuel = math.max(0, plan.fuel-plan.groundFuel)
-	local landingFuel = math.max(0, takeoffFuel-plan.tripFuel)
 	plan.zfwCG = cgFromIndex(plan.zfw, baseIndex)
 	plan.rampCG = cgFromIndex(plan.rampWeight, baseIndex+plan.fuel*tankArm/1000)
 	plan.takeoffCG = cgFromIndex(plan.takeoffWeight, baseIndex+takeoffFuel*tankArm/1000)
 	plan.landingCG = cgFromIndex(plan.landingWeight, baseIndex+landingFuel*tankArm/1000)
-	local rampRLEIndex = interpolate(RLE_FUEL_INDEX_POINTS, plan.fuel)
-	local takeoffRLEIndex = interpolate(RLE_FUEL_INDEX_POINTS, takeoffFuel)
-	local landingRLEIndex = interpolate(RLE_FUEL_INDEX_POINTS, landingFuel)
 	if rampRLEIndex then plan.rleRampCG = cgFromIndex(plan.rampWeight, baseIndex+rampRLEIndex) end
 	if takeoffRLEIndex then plan.rleTakeoffCG = cgFromIndex(plan.takeoffWeight, baseIndex+takeoffRLEIndex) end
 	if landingRLEIndex then plan.rleLandingCG = cgFromIndex(plan.landingWeight, baseIndex+landingRLEIndex) end
+	plan.cgFwd=interpolate(FWD_CG_POINTS,plan.takeoffWeight) or 0
+	plan.cgAft=interpolate(AFT_CG_POINTS,plan.takeoffWeight) or 0
 	return validatePlan(plan)
 end
 
@@ -289,12 +317,8 @@ local function samePlan(a, b)
 	return true
 end
 
-local GS_LIMIT_MS = 20.58 -- 40 kt; loading allowed below this ground speed
-local N1_LIMIT_PCT = 20.0 -- loading blocked only above this N1
-
 local function canLoad()
-	return get(onground)==1 and get(groundspeed)<GS_LIMIT_MS
-		and get(ENGN)<N1_LIMIT_PCT and get(ENGN2)<N1_LIMIT_PCT and get(door1)==1
+	return get(onground)==1
 end
 
 local function clearLoading()
@@ -394,6 +418,12 @@ function update()
 	set(CF, plan.reserveFuel)
 	set(PF, plan.groundFuel)
 	set(NF, plan.fuel)
+	set(zfwCGOut,plan.zfwCG)
+	set(takeoffCGOut,plan.rleTakeoffCG or plan.takeoffCG)
+	set(landingCGOut,plan.rleLandingCG or plan.landingCG)
+	set(cgFwdOut,plan.cgFwd)
+	set(cgAftOut,plan.cgAft)
+	set(cgTargetMetOut,plan.cgTargetMet and 1 or 0)
 
 	-- Editing a completed plan requires a new load. Hot starts retain native mass.
 	if get(load)==1.5 and ((previousPlan and not samePlan(previousPlan, plan))
@@ -407,17 +437,11 @@ function update()
 			setLoadMsg("PLAN CHANGED")
 			clearLoading()
 		elseif not loading then
-			-- Conditions are checked only at start; a started load runs to
-			-- completion even if the door closes or an engine spools up.
 			if canLoad() then
 				beginLoading(plan)
 			else
-				loadingLog(string.format("Cannot load: need on ground, GS<40 kt, N1<20%%, pax door open (onground=%d, GS=%.2f m/s, N1=%.1f/%.1f, door=%d).",
-					get(onground), get(groundspeed), get(ENGN), get(ENGN2), get(door1)), true)
-				if get(onground)~=1 then setLoadMsg("IN FLIGHT")
-				elseif get(groundspeed)>=GS_LIMIT_MS then setLoadMsg("AC MOVING")
-				elseif get(ENGN)>=N1_LIMIT_PCT or get(ENGN2)>=N1_LIMIT_PCT then setLoadMsg("ENG RUNNING")
-				else setLoadMsg("OPEN DOOR") end
+				loadingLog(string.format("Cannot load: aircraft must be on ground (onground=%d).", get(onground)), true)
+				setLoadMsg("IN FLIGHT")
 				clearLoading()
 			end
 		end
@@ -574,8 +598,7 @@ LOAD = findCommand("LOAD")
 function LOAD_handler(phase)  -- for all commands phase equals: 0 on press; 1 while holding; 2 on release
 	if 0 == phase then
 		if get(load)==0 then
-			-- Do not gate here: update() runs the start checks and reports
-			-- the exact reason (OPEN DOOR / ENG RUNNING / AC MOVING / ...).
+			-- Do not gate here: update() validates the plan and on-ground state.
 			normalizeLoadingInputs()
 			set(load, 1) -- update() creates the load plan after startup-epoch checks.
 		elseif get(load)==1.5 then 
