@@ -152,6 +152,8 @@ do
         rollR=ref("sim/cockpit2/controls/total_roll_ratio_copilot"),
         pitchL=ref("sim/cockpit2/controls/total_pitch_ratio"),
         pitchR=ref("sim/cockpit2/controls/total_pitch_ratio_copilot"),
+        radioAlt=ref("sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot"),
+        onGround=iref("sim/flightmodel/failures/onground_any"),
         yaw=ref("sim/cockpit2/controls/total_heading_ratio"),
         aileronUp=ref("sim/aircraft/controls/acf_ail1_up"),
         aileronDown=ref("sim/aircraft/controls/acf_ail1_dn"),
@@ -221,6 +223,15 @@ do
         -- preserving the actual incidence on engagement and the existing
         -- 14-degree travel/rate; the manual FBW autotrim stays separate.
         local trim=clamp(get(pitchTrimInput),-1,1)
+        if get(input.onGround)~=0 or get(input.radioAlt)<=50 then
+            -- RLE HSCS: freeze automatic stabilizer movement at/below 50 ft.
+            -- Native X-Plane trim can otherwise bypass updateStabilizer while
+            -- its AP is engaged, so this interlock must exist in both paths.
+            -- Sample the cockpit input to prevent a queued delta on climb-out.
+            trimPosition=clamp(get(stab),trimMin,trimMax)
+            trimTarget=trimPosition
+            lastTrim=trim
+        else
         if lastTrim==nil then
             trimPosition=clamp(get(stab),trimMin,trimMax)
             trimTarget=trimPosition
@@ -229,6 +240,7 @@ do
             trimTarget=clamp(trimTarget-(trimMax-trimMin)/2*trimDelta,trimMin,trimMax)
         end
         lastTrim=trim
+        end
         trimPosition=move(trimPosition,trimTarget,trimRate*dt)
         set(stab,trimPosition)
         input.logTime=input.logTime+dt

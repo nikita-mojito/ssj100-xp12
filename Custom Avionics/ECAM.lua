@@ -18,6 +18,8 @@ defineProperty("rl", globalPropertyf("ecam/roll_trim"))
 
 defineProperty("A_trim", globalPropertyf("sim/flightmodel2/controls/aileron_trim"))
 defineProperty("E_trim", globalPropertyf("sim/flightmodel2/controls/elevator_trim"))
+defineProperty("stab_position", globalPropertyf("sim/flightmodel2/controls/stabilizer_deflection_degrees"))
+defineProperty("stab_fractional", createGlobalPropertyi("SWS/stab_fractional", 0))
 -- The ECAM shows actual spoiler deflection, not the SPEED BRAKE lever.
 -- These are the 19 physical speedbrake surfaces commanded by FBW.brakes().
 local speedbrakePanels = {}
@@ -50,6 +52,7 @@ function update()
 
 	set(alr, 0.5+get(A_trim))
 	set(elv, 0.5+get(E_trim))
+	set(stab_fractional, math.abs(get(stab_position)) < 1 and 1 or 0)
 	local totalSpeedbrakeAngle = 0
 	for i=1,#speedbrakePanels do
 		-- Ignore negative angles and clamp to FBW's 35-degree full deployment.

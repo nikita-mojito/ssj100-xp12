@@ -1,3 +1,11 @@
+--[[RRJ-95/SSJ-100
+  Program Script Name	:	efb.lua
+  Editing Author Name :	Nikita K.
+  Revisions:
+  DATE          REV NO        		DESCRIPTION
+  2026-08-15	v1.4				Start of Dev
+
+--]]
 -- SSJ EFB: native SASL display, offline scenery maps and aircraft controls.
 size={1024,768}
 defineProperty('popup',false)

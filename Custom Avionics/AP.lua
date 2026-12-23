@@ -190,7 +190,7 @@ local gsWasCaptured = false
 -- so it drops bit 1 (auto-throttle) together with every other mode. Keep the A/T
 -- arm state across the write, otherwise arming a vertical mode silently switches
 -- the autothrottle off and nothing holds the selected speed any more.
-local vsCommand = findCommand("sim/autopilot/vertical_speed")
+local vsCommand = findCommand("sim/autopilot/alt_vs")
 local function engageVS()
 	local at, dial = get(ATHR), get(VVIdial)
 	set(OVR, 1)
@@ -198,7 +198,9 @@ local function engageVS()
 	-- the command later in the frame: any state/A/T write after it can cancel V/S.
 	set(ATHR, at)
 	set(VVIdial, dial)
-	-- vertical_speed TOGGLES the mode. CLB/DES already runs on an active V/S
+	-- alt_vs engages V/S and arms capture of the selected altitude. The plain
+	-- vertical_speed command leaves ALT disarmed, so manual V/S flies through it.
+	-- The command TOGGLES the mode. CLB/DES already runs on an active V/S
 	-- channel, so sending it again on a knob turn switches V/S OFF. Only engage
 	-- when inactive; from G/S, explicitly replace the captured vertical mode.
 	if vsCommand ~= nil and (get(vvi_status) < 2 or get(GSON) == 2) then

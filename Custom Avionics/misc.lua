@@ -232,43 +232,44 @@ set(version, "v4.0 dev")
 
 -- BEGIN SSJ SMOOTH COCKPIT SWITCHES v5
 -- Visual followers only: commands, systems and sound use their original
--- datarefs. Requested switches and each flap detent take 0.5 s; gear takes 1 s.
--- Other switches retain their previous 1 s timing, as does ENG MASTER.
--- Smoothstep easing matches ENG MASTER; reversals start where displayed.
+-- datarefs. Most requested switches take 0.3 s; each flap detent takes 0.5 s.
+-- Gear, the cockpit door and ENG MASTER take 1 s. Pressure units and both RMP
+-- power switches take 0.5 s. Smoothstep easing matches ENG MASTER; reversals
+-- start where displayed.
 local updateCockpitSwitches
 do
     local DEFAULT_TRAVEL_SECONDS = 1.0
     local clock = globalPropertyf("sim/time/total_flight_time_sec")
     local states = {
-        {sourcePath = "sim/cockpit2/switches/landing_lights_switch[0]", sourceKind = "f", name = "landing", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "sim/cockpit2/switches/landing_lights_switch[1]", sourceKind = "f", name = "landing_right", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "lights/taxi_switch", sourceKind = "f", name = "taxi", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "sim/cockpit2/switches/strobe_lights_on", sourceKind = "i", name = "strobe", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "sim/cockpit2/switches/beacon_on", sourceKind = "i", name = "beacon", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "sim/cockpit2/switches/navigation_lights_on", sourceKind = "i", name = "nav", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "lights/flood", sourceKind = "f", name = "flood_switch", seconds = 0.5, low = 0, high = 1, step = 0.5},
+        {sourcePath = "sim/cockpit2/switches/landing_lights_switch[0]", sourceKind = "f", name = "landing", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "sim/cockpit2/switches/landing_lights_switch[1]", sourceKind = "f", name = "landing_right", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "lights/taxi_switch", sourceKind = "f", name = "taxi", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "sim/cockpit2/switches/strobe_lights_on", sourceKind = "i", name = "strobe", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "sim/cockpit2/switches/beacon_on", sourceKind = "i", name = "beacon", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "sim/cockpit2/switches/navigation_lights_on", sourceKind = "i", name = "nav", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "lights/flood", sourceKind = "f", name = "flood_switch", seconds = 0.3, low = 0, high = 1, step = 0.5},
         {sourcePath = "door/lock", sourceKind = "f", name = "ckpt_door", low = 0, high = 1, step = 1},
-        {sourcePath = "xap/steering_status", sourceKind = "f", name = "nosewheel_steering", seconds = 0.5, low = 0, high = 1, step = 1},
-        {sourcePath = "misc/PS", sourceKind = "f", name = "pressure_units", low = 0, high = 1, step = 1},
-        {sourcePath = "radio/left/switch", sourceKind = "f", name = "radio", low = 0, high = 1, step = 1},
-        {sourcePath = "but/ice/wing", sourceKind = "f", name = "wing_anti_ice", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "but/ice/ignite0", sourceKind = "f", name = "ignition_left", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "but/ice/ignite1", sourceKind = "f", name = "ignition_right", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "hyd/sys1", sourceKind = "f", name = "hydraulic_1", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "hyd/sys2", sourceKind = "f", name = "hydraulic_2", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "hyd/sys3", sourceKind = "f", name = "hydraulic_3", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "hyd/sys4", sourceKind = "f", name = "hydraulic_4", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "sim/cockpit2/EFIS/EFIS_1_selection_pilot", sourceKind = "i", name = "efis_1", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "sim/cockpit2/EFIS/EFIS_2_selection_pilot", sourceKind = "i", name = "efis_2", seconds = 0.5, low = 0, high = 2, step = 1},
-        {sourcePath = "sim/cockpit2/radios/actuators/HSI_source_select_pilot", sourceKind = "i", name = "hsi_source", seconds = 0.5, low = 0, high = 2, step = 1, positions = {[0] = 0, [2] = 1, [1] = 2}},
-        {sourcePath = "eng/starter", sourceKind = "f", name = "engine_start_selector", seconds = 0.5, low = -1, high = 1, step = 1},
-        {sourcePath = "sim/cockpit/radios/transponder_mode", sourceKind = "i", name = "transponder", seconds = 0.5, low = 0, high = 5, step = 1},
-        {sourcePath = "misc/wiper", sourceKind = "f", name = "wiper_selector", seconds = 0.5, low = 0, high = 4, step = 1},
-        {sourcePath = "misc/wiper_right", sourceKind = "f", name = "wiper_selector_right", seconds = 0.5, low = 0, high = 4, step = 1},
-        {sourcePath = "misc/voltmeter", sourceKind = "f", name = "voltmeter_selector", seconds = 0.5, low = 0, high = 4, step = 1},
+        {sourcePath = "xap/steering_status", sourceKind = "f", name = "nosewheel_steering", seconds = 0.3, low = 0, high = 1, step = 1},
+        {sourcePath = "misc/PS", sourceKind = "f", name = "pressure_units", seconds = 0.5, low = 0, high = 1, step = 1},
+        {sourcePath = "radio/left/switch", sourceKind = "f", name = "radio", seconds = 0.5, low = 0, high = 1, step = 1},
+        {sourcePath = "but/ice/wing", sourceKind = "f", name = "wing_anti_ice", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "but/ice/ignite0", sourceKind = "f", name = "ignition_left", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "but/ice/ignite1", sourceKind = "f", name = "ignition_right", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "hyd/sys1", sourceKind = "f", name = "hydraulic_1", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "hyd/sys2", sourceKind = "f", name = "hydraulic_2", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "hyd/sys3", sourceKind = "f", name = "hydraulic_3", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "hyd/sys4", sourceKind = "f", name = "hydraulic_4", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "sim/cockpit2/EFIS/EFIS_1_selection_pilot", sourceKind = "i", name = "efis_1", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "sim/cockpit2/EFIS/EFIS_2_selection_pilot", sourceKind = "i", name = "efis_2", seconds = 0.3, low = 0, high = 2, step = 1},
+        {sourcePath = "sim/cockpit2/radios/actuators/HSI_source_select_pilot", sourceKind = "i", name = "hsi_source", seconds = 0.3, low = 0, high = 2, step = 1, positions = {[0] = 0, [2] = 1, [1] = 2}},
+        {sourcePath = "eng/starter", sourceKind = "f", name = "engine_start_selector", seconds = 0.3, low = -1, high = 1, step = 1},
+        {sourcePath = "sim/cockpit/radios/transponder_mode", sourceKind = "i", name = "transponder", seconds = 0.3, low = 0, high = 5, step = 1},
+        {sourcePath = "misc/wiper", sourceKind = "f", name = "wiper_selector", seconds = 0.3, low = 0, high = 4, step = 1},
+        {sourcePath = "misc/wiper_right", sourceKind = "f", name = "wiper_selector_right", seconds = 0.3, low = 0, high = 4, step = 1},
+        {sourcePath = "misc/voltmeter", sourceKind = "f", name = "voltmeter_selector", seconds = 0.3, low = 0, high = 4, step = 1},
         {sourcePath = "sim/cockpit/switches/gear_handle_status", sourceKind = "i", name = "gear_lever", low = 0, high = 1, step = 1, seconds = 1.0},
         {sourcePath = "sim/cockpit2/controls/flap_ratio[0]", sourceKind = "f", name = "flap_lever", low = 0, high = 1, step = 0.25, seconds = 0.5, detents = true},
-        {sourcePath = "radio/right/switch", sourceKind = "f", name = "radio_right", low = 0, high = 1, step = 1},
+        {sourcePath = "radio/right/switch", sourceKind = "f", name = "radio_right", seconds = 0.5, low = 0, high = 1, step = 1},
     }
 
     local function targetPosition(s)
@@ -374,7 +375,7 @@ do
     end
 
     updateCockpitSwitches = updateSwitches
-    print("[SSJ SWITCH ANIM v5] LOADED; 28 visual channels; L/R wipers and LAND independent; switches=0.5s; gear=1s; flaps=0.5s/detent continuous")
+    print("[SSJ SWITCH ANIM v5] LOADED; 28 visual channels; L/R wipers and LAND independent; switches=0.3s; pressure/RMP=0.5s; gear=1s; flaps=0.5s/detent continuous")
 end
 -- END SSJ SMOOTH COCKPIT SWITCHES v5
 

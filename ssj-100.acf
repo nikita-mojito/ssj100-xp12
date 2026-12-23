@@ -55067,7 +55067,7 @@ P acf/_cdi_auto_crs_gps1 0
 P acf/_cgX_lft -0.010000000
 P acf/_cgX_rgt 0.010000000
 P acf/_cgY 0.000000000
-P acf/_cgZ -1.000000000
+P acf/_cgZ -0.600000024
 P acf/_cgZ_aft 17.870000839
 P acf/_cgZ_fwd -6.250000000
 P acf/_cg_in_mac 1
@@ -56269,7 +56269,7 @@ P acf/_feathered_pitch 0.000000000
 P acf/_ff_rat_idle_JET 0.039999999
 P acf/_ff_rat_idle_PRP 0.100000001
 P acf/_ff_rat_idle_turbo 0.100000001
-P acf/_file_writer_version 124508
+P acf/_file_writer_version 124509
 P acf/_fixed_max/0 3141.587158203
 P acf/_fixed_max/1 5235.978515625
 P acf/_fixed_max/2 5235.978515625
@@ -56537,7 +56537,7 @@ P acf/_ground_pwr/2 0.000000000
 P acf/_ground_pwr/count 3
 P acf/_gyro_spooldown_time 60.000000000
 P acf/_gyro_spoolup_time 5.000000000
-P acf/_h_eqlbm 11.205332756
+P acf/_h_eqlbm 11.195415497
 P acf/_has_ADG 0
 P acf/_has_APU_bleed_air 1
 P acf/_has_APU_generator 1
@@ -57337,7 +57337,7 @@ P acf/_tat_probes/0 0
 P acf/_tat_probes/1 0
 P acf/_tat_probes/2 0
 P acf/_tat_probes/count 3
-P acf/_the_eqlbm -0.042286187
+P acf/_the_eqlbm 0.060069863
 P acf/_thro_non_vect_props_at_sin_vect 0
 P acf/_thro_x_ctr 0.000000000
 P acf/_throt_max_fwd_emr 1.000000000
@@ -64758,6 +64758,55 @@ GROUP Main Electronic
           IS_DRAGGABLE 0
           IS_VERTICAL 1
           OFFSET 0.000000
+
+        gen_pointer FCTL STAB TO BAND 2
+          POS 1838.000000 109.500000
+          IMAGE ECAM/FCTL_stab_takeoff_band
+          DATAREF sim/flightmodel2/gear/on_ground[0]
+          SHOW_EQUAL 1.000000 sim/flightmodel2/gear/on_ground[0]
+          HIDE
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 1073741825
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 1.000000 0.000000
+          IS_DRAGGABLE 0
+          IS_VERTICAL 1
+          OFFSET 0.000000
+
+        gen_LED FCTL STAB DEG 2
+          POS 1879.000000 65.000000
+          IMAGE LED-green
+          DATAREF sim/flightmodel2/controls/stabilizer_deflection_degrees
+          SHOW_EQUAL 0.000000 SWS/stab_fractional[0]
+          HIDE
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 1073741825
+          KEY_FRAME -12.500000 -12.500000 1.000000
+          KEY_FRAME 2.500000 2.500000
+          DIGITS 2
+          DECIMALS 1
+          PERIOD_WIDTH 0
+          LED_ROWS 0
+          ROUNDING ROUND_ROUND
+
+        gen_LED FCTL STAB ZERO 2
+          POS 1879.000000 65.000000
+          IMAGE LED-green
+          DATAREF sim/flightmodel2/controls/stabilizer_deflection_degrees
+          SHOW_EQUAL 1.000000 SWS/stab_fractional[0]
+          HIDE
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 1073741825
+          KEY_FRAME -0.999999 -0.999999 1.000000
+          KEY_FRAME 0.999999 0.999999
+          DIGITS 1
+          DECIMALS 1
+          PERIOD_WIDTH 0
+          LED_ROWS 0
+          ROUNDING ROUND_ROUND
 
         gen_pointer gen_pointer.png 2 2
           POS 1830.000000 109.500000
@@ -72210,6 +72259,55 @@ GROUP Main Electronic
           IS_VERTICAL 1
           OFFSET 0.000000
 
+        gen_pointer FCTL STAB TO BAND 2
+          POS 1025.000000 109.500000
+          IMAGE ECAM/FCTL_stab_takeoff_band
+          DATAREF sim/flightmodel2/gear/on_ground[0]
+          SHOW_EQUAL 1.000000 sim/flightmodel2/gear/on_ground[0]
+          HIDE
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 1073741825
+          KEY_FRAME 0.000000 0.000000 1.000000
+          KEY_FRAME 1.000000 0.000000
+          IS_DRAGGABLE 0
+          IS_VERTICAL 1
+          OFFSET 0.000000
+
+        gen_LED FCTL STAB DEG 2
+          POS 1066.000000 65.000000
+          IMAGE LED-green
+          DATAREF sim/flightmodel2/controls/stabilizer_deflection_degrees
+          SHOW_EQUAL 0.000000 SWS/stab_fractional[0]
+          HIDE
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 1073741825
+          KEY_FRAME -12.500000 -12.500000 1.000000
+          KEY_FRAME 2.500000 2.500000
+          DIGITS 2
+          DECIMALS 1
+          PERIOD_WIDTH 0
+          LED_ROWS 0
+          ROUNDING ROUND_ROUND
+
+        gen_LED FCTL STAB ZERO 2
+          POS 1066.000000 65.000000
+          IMAGE LED-green
+          DATAREF sim/flightmodel2/controls/stabilizer_deflection_degrees
+          SHOW_EQUAL 1.000000 SWS/stab_fractional[0]
+          HIDE
+          LIGHT_MODE GLASS_TRANS_AUOTO
+          LIGHT_RHEOSTAT 4
+          BUS_SRC 1073741825
+          KEY_FRAME -0.999999 -0.999999 1.000000
+          KEY_FRAME 0.999999 0.999999
+          DIGITS 1
+          DECIMALS 1
+          PERIOD_WIDTH 0
+          LED_ROWS 0
+          ROUNDING ROUND_ROUND
+
         gen_pointer gen_pointer.png 2 2
           POS 1017.000000 109.500000
           IMAGE ECAM/actual_pointerR
@@ -79070,9 +79168,9 @@ GROUP Main Electronic
       POS 519.000000 105.000000
       IMAGE PFD/green_dot_marker
       DATAREF SWS/green_dot_delta[0]
+      SHOW_LESS 35.000000 SWS/green_dot_delta[0]
       SHOW_EQUAL 1.000000 SWS/green_dot_visible[0]
       SHOW_GREATER -35.000000 SWS/green_dot_delta[0]
-      SHOW_LESS 35.000000 SWS/green_dot_delta[0]
       SIZE 0.850000
       LOCKED
       CLIP
@@ -79081,7 +79179,767 @@ GROUP Main Electronic
       BUS_SRC 1
       KEY_FRAME -60.000000 -210.000000 1.000000
       KEY_FRAME 0.000000 0.000000 1.000000
-      KEY_FRAME 60.000000 210.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer S SPEED
+      POS 519.000000 105.000000
+      IMAGE PFD/s_speed_marker
+      DATAREF SWS/s_speed_delta[0]
+      SHOW_LESS 35.000000 SWS/s_speed_delta[0]
+      SHOW_EQUAL 1.000000 SWS/s_speed_visible[0]
+      SHOW_GREATER -35.000000 SWS/s_speed_delta[0]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer F SPEED
+      POS 519.000000 105.000000
+      IMAGE PFD/f_speed_marker
+      DATAREF SWS/f_speed_delta[0]
+      SHOW_LESS 35.000000 SWS/f_speed_delta[0]
+      SHOW_EQUAL 1.000000 SWS/f_speed_visible[0]
+      SHOW_GREATER -35.000000 SWS/f_speed_delta[0]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 0
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[0]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[0]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[0]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 1
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[1]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[1]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[1]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 2
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[2]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[2]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[2]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 3
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[3]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[3]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[3]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 4
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[4]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[4]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[4]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 5
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[5]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[5]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[5]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 6
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[6]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[6]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[6]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 7
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[7]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[7]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[7]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 8
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[8]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[8]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[8]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 9
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[9]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[9]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[9]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 10
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[10]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[10]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[10]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 11
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[11]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[11]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[11]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 12
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[12]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[12]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[12]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 13
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[13]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[13]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[13]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 14
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[14]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[14]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[14]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 15
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[15]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[15]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[15]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 16
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[16]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[16]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[16]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer OVERSPEED 17
+      POS 519.000000 105.000000
+      IMAGE PFD/overspeed_marker
+      DATAREF SWS/overspeed_delta[17]
+      SHOW_LESS 35.000000 SWS/overspeed_delta[17]
+      SHOW_EQUAL 1.000000 SWS/overspeed_visible[0]
+      SHOW_GREATER -35.000000 SWS/overspeed_delta[17]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 0
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[0]
+      SHOW_LESS 35.000000 SWS/stall_delta[0]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[0]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 1
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[1]
+      SHOW_LESS 35.000000 SWS/stall_delta[1]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[1]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 2
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[2]
+      SHOW_LESS 35.000000 SWS/stall_delta[2]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[2]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 3
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[3]
+      SHOW_LESS 35.000000 SWS/stall_delta[3]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[3]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 4
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[4]
+      SHOW_LESS 35.000000 SWS/stall_delta[4]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[4]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 5
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[5]
+      SHOW_LESS 35.000000 SWS/stall_delta[5]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[5]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 6
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[6]
+      SHOW_LESS 35.000000 SWS/stall_delta[6]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[6]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 7
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[7]
+      SHOW_LESS 35.000000 SWS/stall_delta[7]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[7]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 8
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[8]
+      SHOW_LESS 35.000000 SWS/stall_delta[8]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[8]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 9
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[9]
+      SHOW_LESS 35.000000 SWS/stall_delta[9]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[9]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 10
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[10]
+      SHOW_LESS 35.000000 SWS/stall_delta[10]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[10]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 11
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[11]
+      SHOW_LESS 35.000000 SWS/stall_delta[11]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[11]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 12
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[12]
+      SHOW_LESS 35.000000 SWS/stall_delta[12]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[12]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 13
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[13]
+      SHOW_LESS 35.000000 SWS/stall_delta[13]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[13]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 14
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[14]
+      SHOW_LESS 35.000000 SWS/stall_delta[14]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[14]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 15
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[15]
+      SHOW_LESS 35.000000 SWS/stall_delta[15]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[15]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 16
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[16]
+      SHOW_LESS 35.000000 SWS/stall_delta[16]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[16]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
+      IS_DRAGGABLE 0
+      IS_VERTICAL 1
+      OFFSET 0.000000
+
+    gen_pointer STALL 17
+      POS 519.000000 105.000000
+      IMAGE PFD/stall_marker
+      DATAREF SWS/stall_delta[17]
+      SHOW_LESS 35.000000 SWS/stall_delta[17]
+      SHOW_EQUAL 1.000000 SWS/stall_visible[0]
+      SHOW_GREATER -35.000000 SWS/stall_delta[17]
+      SIZE 0.850000
+      LOCKED
+      CLIP
+      LIGHT_MODE GLASS_AUTO
+      LIGHT_RHEOSTAT 2
+      BUS_SRC 1
+      KEY_FRAME -60.000000 -210.000000 1.000000
+      KEY_FRAME 0.000000 0.000000 1.000000
+      KEY_FRAME 60.000000 210.000000
       IS_DRAGGABLE 0
       IS_VERTICAL 1
       OFFSET 0.000000
@@ -87250,6 +88108,55 @@ GROUP Main Electronic
         IS_DRAGGABLE 0
         IS_VERTICAL 1
         OFFSET 0.000000
+
+      gen_pointer FCTL STAB TO BAND
+        POS 1429.000000 109.500000
+        IMAGE ECAM/FCTL_stab_takeoff_band
+        DATAREF sim/flightmodel2/gear/on_ground[0]
+        SHOW_EQUAL 1.000000 sim/flightmodel2/gear/on_ground[0]
+        HIDE
+        LIGHT_MODE GLASS_TRANS_AUOTO
+        LIGHT_RHEOSTAT 4
+        BUS_SRC 1073741825
+        KEY_FRAME 0.000000 0.000000 1.000000
+        KEY_FRAME 1.000000 0.000000
+        IS_DRAGGABLE 0
+        IS_VERTICAL 1
+        OFFSET 0.000000
+
+      gen_LED FCTL STAB DEG
+        POS 1470.000000 65.000000
+        IMAGE LED-green
+        DATAREF sim/flightmodel2/controls/stabilizer_deflection_degrees
+        SHOW_EQUAL 0.000000 SWS/stab_fractional[0]
+        HIDE
+        LIGHT_MODE GLASS_TRANS_AUOTO
+        LIGHT_RHEOSTAT 4
+        BUS_SRC 1073741825
+        KEY_FRAME -12.500000 -12.500000 1.000000
+        KEY_FRAME 2.500000 2.500000
+        DIGITS 2
+        DECIMALS 1
+        PERIOD_WIDTH 0
+        LED_ROWS 0
+        ROUNDING ROUND_ROUND
+
+      gen_LED FCTL STAB ZERO
+        POS 1470.000000 65.000000
+        IMAGE LED-green
+        DATAREF sim/flightmodel2/controls/stabilizer_deflection_degrees
+        SHOW_EQUAL 1.000000 SWS/stab_fractional[0]
+        HIDE
+        LIGHT_MODE GLASS_TRANS_AUOTO
+        LIGHT_RHEOSTAT 4
+        BUS_SRC 1073741825
+        KEY_FRAME -0.999999 -0.999999 1.000000
+        KEY_FRAME 0.999999 0.999999
+        DIGITS 1
+        DECIMALS 1
+        PERIOD_WIDTH 0
+        LED_ROWS 0
+        ROUNDING ROUND_ROUND
 
       gen_pointer gen_pointer.png 2 2
         POS 1421.000000 109.500000

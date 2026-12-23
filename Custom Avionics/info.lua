@@ -248,15 +248,15 @@ local f={round(get(sys1)), round(get(sys2)), round(get(sys3)), round(get(sys4))}
   	elseif N0>35 and N0<70 then set(n0, "")
   	elseif N0>88 and N0<95 and get(ALT)<1500 then set(n0, "TOGA")
     elseif N0>95 and get(ALT)<1500 then set(n0, "MAX")
-  	elseif N0>70 and N0<88 and get(ALT)>2500 then set(n0, "CLB")
+  	elseif N0>70 and N0<88 and get(ALT)>1500 then set(n0, "CLB")
   	end
 
   	local N1=get(ENGN1)
   	if N1<35 then set(n1, "IDLE")
   	elseif N1>35 and N1<70 then set(n1, "")
-  	elseif N0>88 and N0<95 and get(ALT)<1500 then set(n1, "TOGA")
-    elseif N0>95 and get(ALT)<1500 then set(n1, "MAX")
-  	elseif N0>70 and N0<88 and get(ALT)>1500 then set(n1, "CLB")
+  	elseif N1>88 and N1<95 and get(ALT)<1500 then set(n1, "TOGA")
+    elseif N1>95 and get(ALT)<1500 then set(n1, "MAX")
+  	elseif N1>70 and N1<88 and get(ALT)>1500 then set(n1, "CLB")
   	end
 
   	if get(r0)==1 then set(n0, "REV")  end

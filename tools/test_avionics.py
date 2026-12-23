@@ -177,6 +177,58 @@ class AvionicsTests(unittest.TestCase):
             lua.globals().update()
             self.assertEqual(v['SWS/f_speed_visible'],expected)
 
+    def test_hscs_manual_and_native_ap_freeze_at_50ft(self):
+        # Manual/normal-law path: STAB is accepted only on ground or <=50 ft.
+        for ra,on_ground,expected in ((40,0,-4.08),(50,0,-4.08),(51,0,-4.0),(500,1,-4.08)):
+            lua=runtime()
+            source=(ROOT/'Custom Avionics/FBW.lua').read_text(encoding='utf-8-sig')
+            lua.execute(source+'''
+                TEST={stab=updateStabilizer,reset=resetControl}
+            ''')
+            v=lua.globals()['values']
+            v['sim/flightmodel2/controls/stabilizer_deflection_degrees']=-4
+            v['sim/flightmodel2/controls/flap1_deploy_ratio']=1
+            v['sim/flightmodel/failures/onground_any']=on_ground
+            lua.globals().TEST.reset()
+            lua.globals().TEST.stab(.1,0,1,False,500,on_ground==0,False)
+            v['sim/cockpit2/controls/elevator_trim']=.1
+            lua.globals().TEST.stab(.1,0,1,False,ra,on_ground==0,False)
+            self.assertAlmostEqual(v['sim/flightmodel2/controls/stabilizer_deflection_degrees'],expected,places=5)
+
+        # The native AP has a separate THS mirror: it must freeze as well.
+        lua=runtime()
+        source=(ROOT/'Custom Avionics/FBW.lua').read_text(encoding='utf-8-sig')
+        lua.execute(source+'''
+            TEST={apSurfaces=updateApSurfaces}
+        ''')
+        v=lua.globals()['values']
+        v['sim/flightmodel2/controls/stabilizer_deflection_degrees']=-4
+        v['sim/flightmodel2/controls/flap1_deploy_ratio']=1
+        v['sim/flightmodel/failures/onground_any']=0
+        v['sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot']=100
+        lua.globals().TEST.apSurfaces(True,.1,-12,2,.8,False)
+        v['sim/cockpit2/controls/elevator_trim']=.1
+        lua.globals().TEST.apSurfaces(True,.1,-12,2,.8,False)
+        self.assertLess(v['sim/flightmodel2/controls/stabilizer_deflection_degrees'],-4)
+        for ra in (50,40):
+            v['sim/cockpit2/gauges/indicators/radio_altimeter_height_ft_pilot']=ra
+            frozen=v['sim/flightmodel2/controls/stabilizer_deflection_degrees']
+            v['sim/cockpit2/controls/elevator_trim']=.2
+            lua.globals().TEST.apSurfaces(True,.1,-12,2,.8,False)
+            self.assertEqual(v['sim/flightmodel2/controls/stabilizer_deflection_degrees'],frozen)
+
+    def test_ecam_engine_labels_use_symmetric_n1(self):
+        info=(ROOT/'Custom Avionics/info.lua').read_text(encoding='utf-8-sig')
+        self.assertIn('N0>70 and N0<88 and get(ALT)>1500 then set(n0, "CLB")',info)
+        self.assertIn('N1>70 and N1<88 and get(ALT)>1500 then set(n1, "CLB")',info)
+        self.assertIn('N1>88 and N1<95 and get(ALT)<1500 then set(n1, "TOGA")',info)
+        self.assertIn('N1>95 and get(ALT)<1500 then set(n1, "MAX")',info)
+
+    def test_manual_vs_arms_selected_altitude(self):
+        ap=(ROOT/'Custom Avionics/AP.lua').read_text(encoding='utf-8-sig')
+        self.assertIn('findCommand("sim/autopilot/alt_vs")',ap)
+        self.assertNotIn('findCommand("sim/autopilot/vertical_speed")',ap)
+
     def test_speed_reference_isolated_from_native_tape(self):
         acf=(ROOT/'ssj-100.acf').read_text(encoding='utf-8-sig')
         self.assertIn('EFIS_airspeed el_airspeed.png',acf)
@@ -190,11 +242,80 @@ class AvionicsTests(unittest.TestCase):
         self.assertIn('SWS/green_dot_visible[0]',marker)
         self.assertTrue((ROOT/'cockpit_3d/generic/PFD/green_dot_marker.png').is_file())
         self.assertTrue((ROOT/'cockpit_3d/generic/PFD/green_dot_marker-1.png').is_file())
-        self.assertNotIn('gen_pointer S SPEED',acf)
-        self.assertNotIn('gen_pointer F SPEED',acf)
+        for name,dataref in (('S SPEED','s_speed'),('F SPEED','f_speed')):
+            self.assertEqual(acf.count(f'gen_pointer {name}'),1)
+            marker=acf.split(f'gen_pointer {name}',1)[1].split('gen_rotary MDA/NADP',1)[0]
+            self.assertIn(f'SWS/{dataref}_delta[0]',marker)
+            self.assertIn(f'SWS/{dataref}_visible[0]',marker)
+            self.assertIn('KEY_FRAME -60.000000 -210.000000',marker)
+            self.assertIn('SHOW_GREATER -35.000000',marker)
+            self.assertIn('SHOW_LESS 35.000000',marker)
+            stem=dataref.replace('_delta','')
+            self.assertTrue((ROOT/f'cockpit_3d/generic/PFD/{stem}_marker.png').is_file())
+            self.assertTrue((ROOT/f'cockpit_3d/generic/PFD/{stem}_marker-1.png').is_file())
         avionics=(ROOT/'avionics.lua').read_text(encoding='utf-8-sig')
         self.assertIn('speed_reference{}',avionics)
         self.assertNotIn('pfd_speed_markers{',avionics)
+        self.assertEqual(acf.count('gen_pointer OVERSPEED'),18)
+        self.assertTrue((ROOT/'cockpit_3d/generic/PFD/overspeed_marker.png').is_file())
+        self.assertTrue((ROOT/'cockpit_3d/generic/PFD/overspeed_marker-1.png').is_file())
+        self.assertEqual(acf.count('gen_pointer STALL '),18)
+        for i in range(18):
+            marker=acf.split(f'gen_pointer STALL {i}',1)[1].split('\n\n',1)[0]
+            self.assertIn(f'DATAREF SWS/stall_delta[{i}]',marker)
+            self.assertIn('SHOW_EQUAL 1.000000 SWS/stall_visible[0]',marker)
+            self.assertIn('KEY_FRAME -60.000000 -210.000000',marker)
+            self.assertIn('KEY_FRAME 60.000000 210.000000',marker)
+        self.assertTrue((ROOT/'cockpit_3d/generic/PFD/stall_marker.png').is_file())
+        self.assertTrue((ROOT/'cockpit_3d/generic/PFD/stall_marker-1.png').is_file())
+
+    def test_stall_speed_tables_and_tape_segments(self):
+        lua,v=self.speed_references()
+        v['sim/flightmodel2/gear/on_ground[2]']=0
+        v['sim/flightmodel2/gear/on_ground[6]']=0
+        cases=[
+            (0,0,156.3913043478),
+            (.25,.1,118.0),
+            (.25,0,122.5),
+            (.5,.5,116.0),
+            (.75,.75,113.0),
+            (1,1,112.0),
+        ]
+        for handle,actual,stall in cases:
+            with self.subTest(handle=handle,actual=actual):
+                v['sim/cockpit2/controls/flap_ratio[0]']=handle
+                v['sim/flightmodel2/controls/flap1_deploy_ratio']=actual
+                lua.globals().update()
+                self.assertAlmostEqual(v['SWS/stall_speed'],stall)
+                self.assertEqual(v['SWS/stall_visible'],1)
+                for i in range(18):
+                    self.assertAlmostEqual(v[f'SWS/stall_delta[{i}]'],stall-200-i*4)
+        previous=v['SWS/stall_speed']
+        v['sim/cockpit2/gauges/indicators/airspeed_kts_pilot']=150
+        lua.globals().update()
+        self.assertEqual(v['SWS/stall_speed'],previous)
+        v['sim/flightmodel2/gear/on_ground[2]']=1
+        v['sim/flightmodel2/gear/on_ground[6]']=1
+        lua.globals().update()
+        self.assertEqual(v['SWS/stall_visible'],0)
+
+    def test_overspeed_limit_and_tape_segments(self):
+        lua,v=self.speed_references()
+        lua.globals().update()
+        self.assertAlmostEqual(v['SWS/overspeed_limit'],308)
+        for i in range(18):
+            self.assertAlmostEqual(v[f'SWS/overspeed_delta[{i}]'],108+i*4)
+        for handle,actual,limit in ((.25,.1,230),(.25,0,250),(.5,.5,200),(.75,.75,190),(1,1,180)):
+            v['sim/cockpit2/controls/flap_ratio[0]']=handle
+            v['sim/flightmodel2/controls/flap1_deploy_ratio']=actual
+            lua.globals().update()
+            self.assertAlmostEqual(v['SWS/overspeed_limit'],limit)
+        v['sim/cockpit2/controls/flap_ratio[0]']=0
+        v['sim/flightmodel2/controls/flap1_deploy_ratio']=0
+        v['sim/flightmodel2/position/pressure_altitude']=40000
+        lua.globals().update()
+        self.assertLess(v['SWS/overspeed_limit'],308)
+        self.assertGreater(v['SWS/overspeed_limit'],150)
 
     def test_clock_pause_and_reload(self):
         lua=runtime()

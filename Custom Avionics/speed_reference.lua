@@ -34,6 +34,18 @@ local fSpeedVisible = createGlobalPropertyi("SWS/f_speed_visible", 0)
 local speedPhase = createGlobalPropertyi("SWS/speed_phase", 0) -- 0 takeoff/climb, 1 approach, 2 go-around
 local cleanVsrOut = createGlobalPropertyf("SWS/vsr_clean", 0)
 local onePlusFVsrOut = createGlobalPropertyf("SWS/vsr_1_plus_f", 0)
+local overspeedLimit = createGlobalPropertyf("SWS/overspeed_limit", 308)
+local overspeedVisible = createGlobalPropertyi("SWS/overspeed_visible", 1)
+local overspeedDelta = {}
+for i = 0, 17 do
+    overspeedDelta[i] = createGlobalPropertyf("SWS/overspeed_delta[" .. i .. "]", 0)
+end
+local stallSpeed = createGlobalPropertyf("SWS/stall_speed", 150)
+local stallVisible = createGlobalPropertyi("SWS/stall_visible", 0)
+local stallDelta = {}
+for i = 0, 17 do
+    stallDelta[i] = createGlobalPropertyf("SWS/stall_delta[" .. i .. "]", 0)
+end
 
 local GD_MASS = {28000, 32000, 36000, 40000, 44000}
 local GD_KT = {215, 215, 215, 218, 225}
@@ -73,6 +85,55 @@ local function vsrOnePlusF(kg)
     return interpolate(kg, {30000, 50000}, {105, 136})
 end
 
+local function stallSpeedForConfiguration(kg, altitudeFt, handle, actual, phase)
+    -- RLE 1.02.20 p.5, <=11,000 ft, +1 g, interceptors retracted.
+    -- The graph is linear in mass; these are its digitized 30/50-ton endpoints.
+    -- Separate altitude charts for FLAPS 2/3/FULL are not published here, so
+    -- no undocumented correction is applied to those configurations.
+    if handle >= 0.875 then
+        return interpolate(kg, {30000, 50000}, {98, 126}) -- FULL, gear down
+    elseif handle >= 0.625 then
+        return interpolate(kg, {30000, 50000}, {99, 127}) -- FLAPS 3, gear down
+    elseif handle >= 0.375 then
+        return interpolate(kg, {30000, 50000}, {102, 130}) -- FLAPS 2
+    elseif handle >= 0.125 then
+        if phase == 0 and actual > 0.03 then
+            return interpolate(kg, {30000, 50000}, {105, 131}) -- take-off 1+F
+        end
+        return interpolate(kg, {30000, 50000}, {109, 136}) -- approach FLAPS 1
+    end
+    return vsrClean(kg, altitudeFt)
+end
+
+local function machToCas(mach, altitudeFt)
+    -- Standard-atmosphere impact pressure, converted to CAS. VMO/MMO is used
+    -- only in clean configuration; VFE takes precedence with flap selected.
+    local tropopause = 36089.24
+    local theta, delta
+    if altitudeFt <= tropopause then
+        theta = 1 - altitudeFt / 145366.45
+        delta = theta ^ 5.25588
+    else
+        theta = 0.751865
+        delta = 0.223361 * math.exp(-(altitudeFt - tropopause) / 20806.6)
+    end
+    local impactRatio = delta * ((1 + 0.2 * mach * mach) ^ 3.5 - 1)
+    return 661.478 * math.sqrt(5 * ((impactRatio + 1) ^ (2 / 7) - 1))
+end
+
+local function maximumSpeed(kg, altitudeFt, handle, actual, phase)
+    local structural = math.min(308, machToCas(0.81, altitudeFt))
+    if handle < 0.125 then return structural end
+    if handle < 0.375 then
+        -- FLAPS 1 is 250 kt; take-off 1+F is 230 kt in the R57 limitation set.
+        if phase == 0 and actual > 0.03 then return 230 end
+        return 250
+    end
+    if handle < 0.625 then return 200 end
+    if handle < 0.875 then return 190 end
+    return 180
+end
+
 function update()
     local kg = get(mass)
     local altitudeFt = get(pressureAltitude)
@@ -109,6 +170,21 @@ function update()
     set(greenDotDelta, gd - ias)
     set(sSpeedDelta, ss - ias)
     set(fSpeedDelta, fs - ias)
+
+    local actual = get(flapActual)
+    local maximum = maximumSpeed(kg, altitudeFt, handle, actual, phase)
+    set(overspeedLimit, maximum)
+    set(overspeedVisible, actual >= 0 and actual <= 1.001 and 1 or 0)
+    for i = 0, 17 do
+        set(overspeedDelta[i], maximum + i * 4 - ias)
+    end
+
+    local stall = stallSpeedForConfiguration(kg, altitudeFt, handle, actual, phase)
+    set(stallSpeed, stall)
+    set(stallVisible, airborne and actual >= 0 and actual <= 1.001 and 1 or 0)
+    for i = 0, 17 do
+        set(stallDelta[i], stall - i * 4 - ias)
+    end
 
     -- RLE 2.31.60 p.23 uses the handle, not actual surface travel. Read the
     -- actual ratio as a validity/failure guard without treating it as slats.

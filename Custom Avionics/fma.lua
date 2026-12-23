@@ -1,6 +1,6 @@
 --[[RRJ-95/SSJ-100
   Program Script Name	:	AP.lua
-  Editing Author Name :	Sergey Mironov "Mins", Andrey Bogomolov
+  Editing Author Name :	Sergey Mironov "Mins", Andrey Bogomolov, Nikita K.
   Revisions:
   DATE       REV NO        DESCRIPTION
   2022-05-20	0.01a				Start of Dev
